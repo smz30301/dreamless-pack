@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battlefields/battlefield_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+battlefield_id = "broken_star"
+display_name = "破碎星盘"
+layout_mode = 1
+layout_version = 2
+generator_version = 2
+map_archetype = "open"
+width = 11
+height = 13
+player_zone_end = 2
+enemy_zone_start = 8
+cell_coordinates = Array[Vector2i]([Vector2i(8, 0), Vector2i(9, 0), Vector2i(7, 1), Vector2i(8, 1), Vector2i(9, 1), Vector2i(3, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(8, 2), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3), Vector2i(6, 3), Vector2i(7, 3), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4), Vector2i(6, 4), Vector2i(-2, 5), Vector2i(-1, 5), Vector2i(0, 5), Vector2i(1, 5), Vector2i(2, 5), Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5), Vector2i(6, 5), Vector2i(-3, 6), Vector2i(-2, 6), Vector2i(-1, 6), Vector2i(0, 6), Vector2i(1, 6), Vector2i(2, 6), Vector2i(3, 6), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6), Vector2i(7, 6), Vector2i(-3, 7), Vector2i(-2, 7), Vector2i(-1, 7), Vector2i(0, 7), Vector2i(1, 7), Vector2i(2, 7), Vector2i(3, 7), Vector2i(4, 7), Vector2i(5, 7), Vector2i(0, 8), Vector2i(1, 8), Vector2i(2, 8), Vector2i(3, 8), Vector2i(4, 8), Vector2i(0, 9), Vector2i(1, 9), Vector2i(2, 9), Vector2i(3, 9), Vector2i(4, 9), Vector2i(-1, 10), Vector2i(2, 10), Vector2i(3, 10), Vector2i(4, 10), Vector2i(2, 11), Vector2i(3, 11), Vector2i(4, 11), Vector2i(2, 12), Vector2i(3, 12)])
+terrain_placements = {Vector2i(4, 3): "cover", Vector2i(3, 4): "cover", Vector2i(3, 5): "cover"}
+default_spawns = {"DogA": Vector2i(-3, 6), "DogB": Vector2i(0, 5)}
+spawn_slots = {0: [Vector2i(6, 6), Vector2i(8, 2), Vector2i(4, 10)], 1: [Vector2i(4, 10), Vector2i(9, 1), Vector2i(4, 11)], 2: [Vector2i(4, 11), Vector2i(9, 0), Vector2i(3, 12)], 3: [Vector2i(3, 12), Vector2i(5, 6), Vector2i(6, 5)], 4: [Vector2i(6, 5), Vector2i(5, 7), Vector2i(6, 4)]}
+objective_cells = Array[Vector2i]([Vector2i(2, 12)])
+mechanisms = []

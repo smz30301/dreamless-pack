@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+[sub_resource type="Resource" id="guard"]
+script = ExtResource("2")
+effect_type = 6
+status_id = "guard"
+[resource]
+script = ExtResource("1")
+trait_id = "tenacious"
+display_name = "顽强"
+description = "自身回合开始时，如果生命不超过上限的一半且没有护盾，则获得护盾。每次自身回合最多触发一次，不叠加已有护盾。"
+trait_family = 0
+trigger_type = 1
+once_scope = 1
+effects = Array[ExtResource("2")]([SubResource("guard")])
+modifier_data = {"hp_ratio_max": 0.5, "require_no_guard": true}
+setup_tags = Array[int]([0])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0])

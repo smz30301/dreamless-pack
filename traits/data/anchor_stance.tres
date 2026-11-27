@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="trait"]
+
+[resource]
+script = ExtResource("trait")
+trait_id = "anchor_stance"
+display_name = "锚定架势"
+description = "每轮第一次受到原路径合法的推或拉时，距离减少 1；1 格会降到 0 格。实际减距才消耗触发，阻挡、定身和强制位移免疫不消耗。稳固先减距，若已降至 0 格则保留锚定资格。"
+trait_family = 0
+availability_scope = 0
+trigger_type = 13
+once_scope = 2
+modifier_data = {"forced_distance_reduction": 1}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([5])
+package_tags = Array[int]([0, 3])

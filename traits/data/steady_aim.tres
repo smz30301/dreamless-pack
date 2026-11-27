@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="trait"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+
+[sub_resource type="Resource" id="no_active_movement"]
+script = ExtResource("condition")
+condition_type = 18
+threshold = 0.0
+read_timing = 0
+
+[sub_resource type="Resource" id="distance_at_least_two"]
+script = ExtResource("condition")
+condition_type = 10
+threshold = 2.0
+read_timing = 0
+
+[resource]
+script = ExtResource("trait")
+trait_id = "steady_aim"
+display_name = "稳准"
+description = "每次自身回合未进行主动移动时，第一次对至少 2 格外目标造成直接伤害，伤害 +1；实际造成正生命伤害才消耗。被推拉及移动友军不算自身主动移动，环境伤害不触发。"
+trait_family = 1
+availability_scope = 0
+trigger_type = 5
+once_scope = 1
+conditions = Array[ExtResource("condition")]([SubResource("no_active_movement"), SubResource("distance_at_least_two")])
+modifier_data = {"damage_dealt_bonus": 1}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([11])
+package_tags = Array[int]([1, 2])

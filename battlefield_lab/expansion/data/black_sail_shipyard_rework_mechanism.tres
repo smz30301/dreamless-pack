@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "black_sail_shipyard_rework_mechanism"
+display_name = "水平吊运货箱与固定链"
+description = "吊机只改变水平货箱位置，三组落点提前预警；货箱阻行并遮线，靠近可获掩体，第三位置开启显式临时货桥。南北栈桥保底，两链解除后仍须清空航道并实际撤离。"
+visual_kind = "expansion_crane"
+effect_type = "damage"
+center = Vector2i(-2, -1)
+phases = [{"cells": [Vector2i(-6, 0), Vector2i(3, 0), Vector2i(6, 0), Vector2i(-6, 1)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(1, -1), Vector2i(2, -1), Vector2i(3, 0), Vector2i(6, 0)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(-7, -2), Vector2i(-6, -2), Vector2i(3, 0), Vector2i(6, 0)], "direction": Vector2i(1, 0)}]
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 0

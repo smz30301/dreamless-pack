@@ -1,0 +1,1175 @@
+{
+	"maps": {
+		"M01": {
+			"name": "盐灯院",
+			"reference": "open_courtyard",
+			"size": [
+				8,
+				6
+			],
+			"description": "开阔中庭，利用两侧墙和掩体控制接敌。",
+			"walls": [
+				[
+					3,
+					1
+				],
+				[
+					4,
+					4
+				]
+			],
+			"cover": [
+				[
+					2,
+					1
+				],
+				[
+					3,
+					3
+				],
+				[
+					6,
+					4
+				]
+			],
+			"players": [
+				[
+					1,
+					2
+				],
+				[
+					1,
+					4
+				]
+			],
+			"enemies": [
+				[
+					5,
+					3
+				],
+				[
+					6,
+					1
+				]
+			],
+			"crates": [
+				[
+					2,
+					4,
+					"ration",
+					1
+				]
+			]
+		},
+		"M02": {
+			"name": "抄经窄口",
+			"reference": "corridor_gate",
+			"size": [
+				9,
+				7
+			],
+			"description": "踩开北闸可缩短路线，南口始终通行。",
+			"walls": [
+				[
+					4,
+					0
+				],
+				[
+					4,
+					1
+				],
+				[
+					4,
+					2
+				],
+				[
+					4,
+					3
+				],
+				[
+					4,
+					4
+				],
+				[
+					4,
+					6
+				]
+			],
+			"cover": [
+				[
+					5,
+					3
+				],
+				[
+					7,
+					2
+				]
+			],
+			"players": [
+				[
+					1,
+					2
+				],
+				[
+					1,
+					4
+				]
+			],
+			"enemies": [
+				[
+					6,
+					3
+				],
+				[
+					7,
+					1
+				]
+			],
+			"crates": [
+				[
+					2,
+					5,
+					"echoes",
+					6
+				],
+				[
+					6,
+					2,
+					"bandage",
+					1
+				]
+			],
+			"gate": {
+				"id": "north_gate",
+				"plate": [
+					3,
+					2
+				],
+				"targets": [
+					[
+						4,
+						2
+					]
+				]
+			}
+		},
+		"M03": {
+			"name": "针脚回廊",
+			"reference": "hazard_center",
+			"size": [
+				9,
+				7
+			],
+			"description": "中庭两组尖刺轮换，北侧踏板可关闭第一组。边道始终安全。",
+			"walls": [
+				[
+					3,
+					1
+				],
+				[
+					7,
+					5
+				]
+			],
+			"cover": [
+				[
+					2,
+					2
+				],
+				[
+					6,
+					4
+				]
+			],
+			"players": [
+				[
+					1,
+					2
+				],
+				[
+					1,
+					4
+				]
+			],
+			"enemies": [
+				[
+					6,
+					2
+				],
+				[
+					7,
+					4
+				]
+			],
+			"crates": [
+				[
+					6,
+					5,
+					"cleanser",
+					1
+				]
+			],
+			"cycles": [
+				[
+					[
+						4,
+						2
+					],
+					[
+						5,
+						2
+					],
+					[
+						4,
+						3
+					]
+				],
+				[
+					[
+						5,
+						3
+					],
+					[
+						4,
+						4
+					],
+					[
+						5,
+						4
+					]
+				]
+			],
+			"switches": [
+				{
+					"at": [
+						3,
+						0
+					],
+					"id": "cycle_a",
+					"label": "关闭北组尖刺"
+				}
+			]
+		},
+		"M04": {
+			"name": "钟摆庭",
+			"reference": "gear_ring",
+			"size": [
+				9,
+				8
+			],
+			"description": "钟柱遮断射线。踩东西踏板可停止对应钟摆，庭外边道始终连通。",
+			"walls": [
+				[
+					4,
+					3
+				],
+				[
+					4,
+					4
+				]
+			],
+			"cover": [
+				[
+					3,
+					2
+				],
+				[
+					5,
+					5
+				]
+			],
+			"players": [
+				[
+					1,
+					2
+				],
+				[
+					1,
+					6
+				]
+			],
+			"enemies": [
+				[
+					6,
+					3
+				],
+				[
+					7,
+					2
+				]
+			],
+			"crates": [
+				[
+					1,
+					5,
+					"echoes",
+					8
+				],
+				[
+					7,
+					5,
+					"sedative",
+					1
+				]
+			],
+			"switches": [
+				{
+					"at": [
+						2,
+						2
+					],
+					"id": "west",
+					"label": "停止西钟一轮"
+				},
+				{
+					"at": [
+						6,
+						5
+					],
+					"id": "east",
+					"label": "停止东钟一轮"
+				}
+			]
+		},
+		"M05": {
+			"name": "叠墙阶场",
+			"reference": "open_terrace",
+			"size": [
+				10,
+				7
+			],
+			"description": "从两处坡口登高，平地绕行始终畅通。踏板可以关掉反射桩。",
+			"walls": [
+				[
+					5,
+					3
+				],
+				[
+					5,
+					4
+				]
+			],
+			"cover": [
+				[
+					2,
+					3
+				],
+				[
+					7,
+					4
+				]
+			],
+			"players": [
+				[
+					1,
+					2
+				],
+				[
+					1,
+					4
+				]
+			],
+			"enemies": [
+				[
+					7,
+					2
+				],
+				[
+					8,
+					4
+				]
+			],
+			"crates": [
+				[
+					3,
+					5,
+					"ration",
+					1
+				]
+			],
+			"raised": [
+				[
+					4,
+					1
+				],
+				[
+					5,
+					1
+				],
+				[
+					6,
+					1
+				],
+				[
+					7,
+					1
+				],
+				[
+					4,
+					2
+				],
+				[
+					5,
+					2
+				],
+				[
+					6,
+					2
+				]
+			],
+			"ramps": [
+				[
+					3,
+					2
+				],
+				[
+					7,
+					2
+				]
+			],
+			"reflector": [
+				5,
+				2
+			],
+			"switches": [
+				{
+					"at": [
+						4,
+						3
+					],
+					"id": "reflector",
+					"label": "关闭反射桩"
+				}
+			]
+		},
+		"M06": {
+			"name": "病灯驿站",
+			"reference": "objective_fork",
+			"size": [
+				10,
+				8
+			],
+			"description": "踏上接应格启动救援，下一轮踏回出口即可胜利。也可清敌。",
+			"walls": [
+				[
+					3,
+					3
+				],
+				[
+					4,
+					3
+				],
+				[
+					5,
+					4
+				],
+				[
+					6,
+					4
+				]
+			],
+			"cover": [
+				[
+					3,
+					1
+				],
+				[
+					6,
+					1
+				],
+				[
+					7,
+					5
+				]
+			],
+			"players": [
+				[
+					1,
+					2
+				],
+				[
+					1,
+					4
+				]
+			],
+			"enemies": [
+				[
+					7,
+					4
+				],
+				[
+					8,
+					1
+				]
+			],
+			"crates": [
+				[
+					2,
+					6,
+					"echoes",
+					8
+				],
+				[
+					7,
+					2,
+					"bandage",
+					1
+				]
+			],
+			"rescue": [
+				6,
+				2
+			],
+			"exit": [
+				1,
+				5
+			]
+		},
+		"M07": {
+			"name": "雨针渡口",
+			"reference": "tidal_spikes",
+			"size": [
+				10,
+				8
+			],
+			"description": "两组潮汐尖刺交替，中间安全格和外沿留有绕行空间。",
+			"walls": [
+				[
+					3,
+					2
+				],
+				[
+					7,
+					5
+				]
+			],
+			"cover": [
+				[
+					3,
+					5
+				],
+				[
+					7,
+					2
+				]
+			],
+			"players": [
+				[
+					1,
+					2
+				],
+				[
+					1,
+					4
+				]
+			],
+			"enemies": [
+				[
+					7,
+					3
+				],
+				[
+					8,
+					5
+				]
+			],
+			"crates": [
+				[
+					5,
+					6,
+					"needle_score",
+					1
+				]
+			],
+			"cycles": [
+				[
+					[
+						4,
+						2
+					],
+					[
+						4,
+						3
+					],
+					[
+						4,
+						4
+					]
+				],
+				[
+					[
+						6,
+						3
+					],
+					[
+						6,
+						4
+					],
+					[
+						6,
+						5
+					]
+				]
+			],
+			"reflector": [
+				5,
+				1
+			],
+			"switches": [
+				{
+					"at": [
+						4,
+						1
+					],
+					"id": "reflector",
+					"label": "关闭北岸反射桩"
+				}
+			]
+		},
+		"M08": {
+			"name": "熄炉心室",
+			"reference": "twin_heart_court",
+			"size": [
+				11,
+				8
+			],
+			"description": "两座炉阀可以步行踩熄一侧预警。两根石柱与外环提供安全位。",
+			"walls": [
+				[
+					5,
+					3
+				],
+				[
+					5,
+					4
+				]
+			],
+			"cover": [
+				[
+					4,
+					2
+				],
+				[
+					6,
+					5
+				]
+			],
+			"players": [
+				[
+					1,
+					2
+				],
+				[
+					1,
+					5
+				]
+			],
+			"enemies": [
+				[
+					7,
+					3
+				],
+				[
+					9,
+					4
+				]
+			],
+			"crates": [
+				[
+					2,
+					6,
+					"cleanser",
+					1
+				],
+				[
+					8,
+					6,
+					"sedative",
+					1
+				]
+			],
+			"switches": [
+				{
+					"at": [
+						3,
+						2
+					],
+					"id": "west",
+					"label": "踩熄西炉阀"
+				},
+				{
+					"at": [
+						7,
+						5
+					],
+					"id": "east",
+					"label": "踩熄东炉阀"
+				}
+			]
+		}
+	},
+	"enemies": {
+		"EN01": [
+			"门槛獠兽",
+			46,
+			9,
+			5,
+			2,
+			1,
+			"bite_guard",
+			4
+		],
+		"EN02": [
+			"盐灰射螨",
+			32,
+			8,
+			6,
+			2,
+			4,
+			"beam",
+			5
+		],
+		"EN03": [
+			"线脚蛛",
+			28,
+			7,
+			6,
+			3,
+			2,
+			"root",
+			5
+		],
+		"EN04": [
+			"补皮菌",
+			34,
+			8,
+			4,
+			2,
+			2,
+			"heal",
+			3
+		],
+		"EN05": [
+			"回声卵",
+			40,
+			8,
+			3,
+			1,
+			2,
+			"hatch",
+			4
+		],
+		"EN06": [
+			"凿石鼹",
+			44,
+			9,
+			5,
+			2,
+			2,
+			"spike",
+			5
+		],
+		"EN07": [
+			"余语蛾",
+			26,
+			7,
+			7,
+			2,
+			3,
+			"stress",
+			7
+		],
+		"EN08": [
+			"铁索记账官",
+			84,
+			12,
+			5,
+			2,
+			3,
+			"lash",
+			7
+		],
+		"EN09": [
+			"熄火驮兽",
+			78,
+			11,
+			6,
+			3,
+			1,
+			"sweep",
+			6
+		],
+		"EN10": [
+			"折光甲虫",
+			34,
+			8,
+			8,
+			2,
+			5,
+			"reflect",
+			6
+		],
+		"EN11": [
+			"牵绳蟋蟀",
+			38,
+			8,
+			7,
+			3,
+			3,
+			"pull",
+			6
+		],
+		"EN12": [
+			"裂隙抄写员",
+			36,
+			8,
+			5,
+			2,
+			3,
+			"buff",
+			5
+		],
+		"EN13": [
+			"唱针母壳",
+			50,
+			8,
+			5,
+			2,
+			2,
+			"hatch_double",
+			6
+		],
+		"EN14": [
+			"煤渣管工",
+			46,
+			9,
+			5,
+			2,
+			2,
+			"tide",
+			6
+		],
+		"EN15": [
+			"照影蛭",
+			32,
+			8,
+			8,
+			3,
+			3,
+			"mark_stress",
+			9
+		],
+		"EN16": [
+			"余烬守炉人",
+			90,
+			13,
+			7,
+			2,
+			4,
+			"double_hit",
+			9
+		],
+		"B01": [
+			"断针钟尉",
+			160,
+			16,
+			4,
+			0,
+			4,
+			"clock_boss",
+			12
+		],
+		"B02": [
+			"不熄炉心",
+			240,
+			18,
+			4,
+			0,
+			5,
+			"furnace_boss",
+			16
+		],
+		"BROOD": [
+			"幼体",
+			24,
+			6,
+			3,
+			1,
+			1,
+			"basic",
+			0
+		],
+		"B03": [
+			"恐惧低语者",
+			270,
+			15,
+			6,
+			2,
+			4,
+			"dread",
+			10
+		]
+	},
+	"encounters": {
+		"salt": [
+			"M01",
+			"normal",
+			[
+				"EN01",
+				"EN02"
+			]
+		],
+		"salt_cover": [
+			"M01",
+			"normal",
+			[
+				"EN01",
+				"EN04"
+			]
+		],
+		"script_gate": [
+			"M02",
+			"normal",
+			[
+				"EN03",
+				"EN05"
+			]
+		],
+		"script_lurkers": [
+			"M02",
+			"normal",
+			[
+				"EN01",
+				"EN05"
+			]
+		],
+		"needle_hall": [
+			"M03",
+			"normal",
+			[
+				"EN06",
+				"EN07"
+			]
+		],
+		"needle_web": [
+			"M03",
+			"normal",
+			[
+				"EN03",
+				"EN07"
+			]
+		],
+		"chain_elite": [
+			"M04",
+			"elite",
+			[
+				"EN08"
+			]
+		],
+		"clock_boss": [
+			"M04",
+			"boss",
+			[
+				"B01"
+			]
+		],
+		"terrace": [
+			"M05",
+			"normal",
+			[
+				"EN09",
+				"EN10"
+			]
+		],
+		"terrace_scribe": [
+			"M05",
+			"normal",
+			[
+				"EN09",
+				"EN12"
+			]
+		],
+		"relay": [
+			"M06",
+			"normal",
+			[
+				"EN11",
+				"EN15"
+			]
+		],
+		"relay_nest": [
+			"M06",
+			"normal",
+			[
+				"EN11",
+				"EN13"
+			]
+		],
+		"flood": [
+			"M07",
+			"normal",
+			[
+				"EN13",
+				"EN14"
+			]
+		],
+		"flood_reflection": [
+			"M07",
+			"normal",
+			[
+				"EN10",
+				"EN14"
+			]
+		],
+		"furnace_elite": [
+			"M08",
+			"elite",
+			[
+				"EN16"
+			]
+		],
+		"furnace_boss": [
+			"M08",
+			"boss",
+			[
+				"B02"
+			]
+		],
+		"clock_patrol": [
+			"M04",
+			"normal",
+			[
+				"EN06",
+				"EN07"
+			]
+		],
+		"clock_relief": [
+			"M04",
+			"normal",
+			[
+				"EN01",
+				"EN04"
+			]
+		],
+		"furnace_patrol": [
+			"M08",
+			"normal",
+			[
+				"EN10",
+				"EN14"
+			]
+		],
+		"furnace_watch": [
+			"M08",
+			"normal",
+			[
+				"EN11",
+				"EN15"
+			]
+		]
+	},
+	"chapters": [
+		{
+			"name": "盐钟外廊",
+			"first": [
+				"salt",
+				"salt_cover",
+				"script_gate",
+				"script_lurkers"
+			],
+			"paths": [
+				[
+					"needle_hall",
+					"needle_web"
+				],
+				[
+					"clock_patrol",
+					"clock_relief"
+				]
+			],
+			"elites": [
+				"black_sail_shipyard",
+				"saint_nail_execution_ground"
+			],
+			"fixed_boss": "broken_clock_gallery",
+			"elite": "chain_elite",
+			"boss": "clock_boss",
+			"events": [
+				"E01",
+				"E02",
+				"E03"
+			],
+			"elite_relic": "R03",
+			"boss_relic": "R04"
+		},
+		{
+			"name": "沉炉深庭",
+			"first": [
+				"terrace",
+				"terrace_scribe",
+				"relay",
+				"relay_nest"
+			],
+			"paths": [
+				[
+					"flood",
+					"flood_reflection"
+				],
+				[
+					"furnace_patrol",
+					"furnace_watch"
+				]
+			],
+			"elites": [
+				"spine_thorn_altar",
+				"twin_altars_rift"
+			],
+			"fixed_boss": "molten_pipeworks",
+			"elite": "furnace_elite",
+			"boss": "furnace_boss",
+			"events": [
+				"E04",
+				"E05",
+				"E06"
+			],
+			"elite_relic": "R05",
+			"boss_relic": "R02"
+		},
+		{
+			"name": "噩梦回路",
+			"first": [
+				"salt",
+				"script_gate",
+				"terrace",
+				"relay"
+			],
+			"paths": [
+				[
+					"needle_hall",
+					"clock_patrol"
+				],
+				[
+					"flood",
+					"furnace_patrol"
+				],
+				[
+					"salt_cover",
+					"relay_nest"
+				]
+			],
+			"events": [
+				"E04",
+				"E05",
+				"E06"
+			],
+			"elite_relic": "R07",
+			"boss_relic": "R12",
+			"elites": [
+				"prison_moon_platform",
+				"winch_mine",
+				"folded_theatre"
+			],
+			"fixed_boss": "brain_chamber_circuit"
+		}
+	]
+}

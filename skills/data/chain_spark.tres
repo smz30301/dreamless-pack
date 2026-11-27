@@ -1,0 +1,57 @@
+[gd_resource type="Resource" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/scaling_term_data.gd" id="term"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="pattern"]
+
+[sub_resource type="Resource" id="term_0"]
+script = ExtResource("term")
+stat_type = 4
+coefficient = 0.5
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 2
+scaling_terms = Array[ExtResource("term")]([SubResource("term_0")])
+
+[sub_resource type="Resource" id="term_2"]
+script = ExtResource("term")
+stat_type = 4
+coefficient = 0.25
+
+[sub_resource type="Resource" id="effect_3"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 1
+scaling_terms = Array[ExtResource("term")]([SubResource("term_2")])
+
+[sub_resource type="Resource" id="pattern"]
+script = ExtResource("pattern")
+kind = 3
+max_secondary_targets = 1
+secondary_radius = 1
+secondary_effects = Array[ExtResource("effect")]([SubResource("effect_3")])
+
+[resource]
+script = ExtResource("skill")
+id = "chain_spark"
+display_name = "连锁电弧"
+description = "对 3 格内可见主目标造成基础 2 + 向下取整（0.5 × 法术强度）的伤害；从其相邻存活敌人中按生命比例、绝对生命、稳定编号选择最多 1 个副目标，造成基础 1 + 向下取整（0.25 × 法术强度）的伤害。"
+ap_cost = 1
+cooldown = 2
+range = 3
+target_type = 0
+requires_los = true
+require_effective_target = true
+skill_family = 3
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_1")])
+target_pattern = SubResource("pattern")
+setup_tags = Array[int]([6])
+payoff_tags = Array[int]([1, 9, 15])
+package_tags = Array[int]([1, 2, 6, 7])
+

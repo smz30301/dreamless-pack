@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_smoke_nautilus.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "smoke_nautilus"
+ecology_id = "smoke_nautilus"
+display_name = "烟幕鹦鹉螺"
+role = 3
+marker = "G4"
+max_hp = 10
+speed = 4
+move_range = 2
+attack_range = 3
+attack_damage = 1
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_smoke_nautilus"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

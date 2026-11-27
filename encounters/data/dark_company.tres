@@ -1,0 +1,48 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+[ext_resource type="Script" path="res://encounters/encounter_data.gd" id="data"]
+[ext_resource type="Script" path="res://encounters/enemy_spawn_data.gd" id="spawn"]
+
+[sub_resource type="Resource" id="spawn_0"]
+script = ExtResource("spawn")
+enemy_type = "guardian"
+spawn_role = 0
+spawn_coordinate = Vector2i(7, 2)
+optional_level = 1
+
+[sub_resource type="Resource" id="spawn_1"]
+script = ExtResource("spawn")
+enemy_type = "chain_warden"
+spawn_role = 1
+spawn_coordinate = Vector2i(6, 3)
+optional_level = 1
+
+[sub_resource type="Resource" id="spawn_2"]
+script = ExtResource("spawn")
+enemy_type = "hex_mage"
+spawn_role = 1
+spawn_coordinate = Vector2i(5, 2)
+optional_level = 1
+
+[sub_resource type="Resource" id="spawn_3"]
+script = ExtResource("spawn")
+enemy_type = "war_caller"
+spawn_role = 2
+spawn_coordinate = Vector2i(7, 1)
+optional_level = 1
+
+[sub_resource type="Resource" id="spawn_4"]
+script = ExtResource("spawn")
+enemy_type = "marksman"
+spawn_role = 2
+spawn_coordinate = Vector2i(6, 1)
+optional_level = 1
+
+[resource]
+script = ExtResource("data")
+encounter_id = "dark_company"
+display_name = "黑暗连队"
+battlefield_id = "rect_expanded_arena"
+difficulty = 4
+debug_description = "五敌高压综合功能测试，不作为正式平衡标准。"
+enemy_spawns = Array[ExtResource("spawn")]([SubResource("spawn_0"), SubResource("spawn_1"), SubResource("spawn_2"), SubResource("spawn_3"), SubResource("spawn_4")])
+formation_id = "SPREAD"

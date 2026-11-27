@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/plague_spit.tres" id="plague_spit"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/cluster_value.tres" id="p_cluster_value"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/lowest_hp.tres" id="p_lowest_hp"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="p_nearest"]
+
+[ext_resource type="Resource" path="res://enemy/abilities/spitter_attack.tres" id="spitter_attack"]
+
+[resource]
+script = ExtResource("data")
+enemy_id = "plague_spitter"
+display_name = "腐疫喷吐者"
+role = 7
+marker = "P"
+max_hp = 8
+speed = 4
+move_range = 2
+attack_range = 3
+attack_damage = 1
+abilities = Array[Resource]([ExtResource("plague_spit"), ExtResource("spitter_attack")])
+intent_priority = Array[String](["plague_spit", "spitter_attack"])
+player_target_rules = Array[Resource]([ExtResource("p_cluster_value"), ExtResource("p_lowest_hp"), ExtResource("p_nearest")])
+preferred_spawn_role = 2

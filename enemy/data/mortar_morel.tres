@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_mortar_morel.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "mortar_morel"
+ecology_id = "mortar_morel"
+display_name = "炮囊羊肚菌"
+role = 8
+marker = "C1"
+max_hp = 9
+speed = 3
+move_range = 1
+attack_range = 5
+attack_damage = 3
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_mortar_morel"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

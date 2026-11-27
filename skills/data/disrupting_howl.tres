@@ -1,0 +1,33 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="3"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("2")
+effect_type = 6
+status_id = "weak"
+
+[sub_resource type="Resource" id="pattern"]
+script = ExtResource("3")
+kind = 1
+radius = 2
+
+[resource]
+script = ExtResource("1")
+id = "disrupting_howl"
+display_name = "扰乱嚎叫"
+description = "向自身周围 2 格内的敌人施加虚弱，不造成伤害。这是声波控制，墙和木箱不阻挡效果；不影响友军。"
+ap_cost = 2
+cooldown = 3
+range = 2
+target_type = 3
+skill_family = 5
+allowed_character_id = ""
+require_effective_target = true
+requires_los = false
+target_pattern = SubResource("pattern")
+effects = Array[ExtResource("2")]([SubResource("effect_0")])
+setup_tags = Array[int]([2])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([4])

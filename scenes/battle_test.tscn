@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://buvhhxr6rj6s5"]
+
+[ext_resource type="Script" uid="uid://dmvtr2wikspjm" path="res://scripts/battle_test.gd" id="1_battle"]
+[ext_resource type="Script" uid="uid://evlkbngai6d7" path="res://scripts/hex_grid.gd" id="2_grid"]
+[ext_resource type="Script" uid="uid://dr56wpg53mdbv" path="res://scripts/test_unit.gd" id="3_unit"]
+[ext_resource type="Script" uid="uid://wdnylga7fgup" path="res://scripts/enemy_unit.gd" id="4_enemy"]
+[ext_resource type="Script" path="res://cards/deck_manager.gd" id="5_deck"]
+[ext_resource type="Script" path="res://ui/hand_ui.gd" id="6_hand"]
+
+
+[ext_resource type="Resource" path="res://characters/data/dog_a.tres" id="char_a"]
+[ext_resource type="Resource" path="res://characters/data/dog_b.tres" id="char_b"]
+[ext_resource type="Script" path="res://ui/skill_ui.gd" id="skills"]
+[ext_resource type="Script" path="res://cards/card_data.gd" id="card_data"]
+[ext_resource type="Resource" path="res://cards/data/strike.tres" id="card_strike"]
+[ext_resource type="Resource" path="res://cards/data/dash.tres" id="card_dash"]
+[ext_resource type="Resource" path="res://cards/data/tactical_step.tres" id="card_tactical_step"]
+[ext_resource type="Resource" path="res://cards/data/shove.tres" id="card_shove"]
+[ext_resource type="Resource" path="res://cards/data/first_aid.tres" id="card_first_aid"]
+[ext_resource type="Resource" path="res://cards/data/heavy_bite.tres" id="card_heavy_bite"]
+[ext_resource type="Resource" path="res://cards/data/stand_firm.tres" id="card_stand_firm"]
+[ext_resource type="Resource" path="res://cards/data/quick_shot.tres" id="card_quick_shot"]
+[ext_resource type="Resource" path="res://cards/data/distracting_bark.tres" id="card_distracting_bark"]
+
+[ext_resource type="Resource" path="res://battlefields/data/expanded_tactical_arena.tres" id="stage8_map"]
+[ext_resource type="Resource" path="res://enemy/data/guardian.tres" id="enemy_guardian"]
+[ext_resource type="Resource" path="res://enemy/data/assassin.tres" id="enemy_assassin"]
+[ext_resource type="Resource" path="res://enemy/data/hex_mage.tres" id="enemy_hex_mage"]
+[ext_resource type="Resource" path="res://enemy/data/war_caller.tres" id="enemy_war_caller"]
+
+[ext_resource type="Resource" path="res://encounters/data/dark_squad.tres" id="default_encounter"]
+
+[sub_resource type="SystemFont" id="Font_chinese"]
+font_names = PackedStringArray("Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC")
+font_weight = 400
+
+[sub_resource type="Theme" id="Theme_chinese"]
+default_font = SubResource("Font_chinese")
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.075, 0.105, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.38, 0.47, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+
+[node name="BattleTest" type="Node2D" unique_id=1464231273]
+script = ExtResource("1_battle")
+encounter_data = ExtResource("default_encounter")
+debug_tools_enabled = true
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=677649880]
+layer = -1
+
+[node name="DeckManager" type="Node" parent="."]
+script = ExtResource("5_deck")
+starting_deck = Array[ExtResource("card_data")]([ExtResource("card_strike"), ExtResource("card_strike"), ExtResource("card_dash"), ExtResource("card_tactical_step"), ExtResource("card_shove"), ExtResource("card_first_aid"), ExtResource("card_heavy_bite"), ExtResource("card_heavy_bite"), ExtResource("card_stand_firm"), ExtResource("card_quick_shot"), ExtResource("card_quick_shot"), ExtResource("card_distracting_bark")])
+
+[node name="Color" type="ColorRect" parent="Background" unique_id=649428088]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.045, 0.065, 0.095, 1)
+
+[node name="HexGrid" type="Node2D" parent="." unique_id=1773138165]
+script = ExtResource("2_grid")
+obstacle_hexes = Array[Vector2i]([Vector2i(4, 1), Vector2i(4, 2), Vector2i(4, 4), Vector2i(4, 5), Vector2i(1, 0), Vector2i(7, 6)])
+
+battlefield_data = ExtResource("stage8_map")
+
+[node name="DogA" type="Node2D" parent="HexGrid" unique_id=1739046388]
+z_index = 1
+script = ExtResource("3_unit")
+character_data = ExtResource("char_a")
+hex_coordinate = Vector2i(2, 2)
+
+[node name="DogB" type="Node2D" parent="HexGrid" unique_id=856132076]
+z_index = 1
+script = ExtResource("3_unit")
+character_data = ExtResource("char_b")
+hex_coordinate = Vector2i(2, 4)
+
+[node name="EnemyA" type="Node2D" parent="HexGrid" unique_id=836322819]
+z_index = 1
+script = ExtResource("4_enemy")
+enemy_data = ExtResource("enemy_guardian")
+hex_coordinate = Vector2i(6, 1)
+
+[node name="EnemyB" type="Node2D" parent="HexGrid" unique_id=231022823]
+z_index = 1
+script = ExtResource("4_enemy")
+enemy_data = ExtResource("enemy_assassin")
+display_name = "敌人 B"
+speed = 3
+marker = "B"
+hex_coordinate = Vector2i(6, 3)
+
+[node name="EnemyC" type="Node2D" parent="HexGrid" unique_id=606893726]
+z_index = 1
+script = ExtResource("4_enemy")
+enemy_data = ExtResource("enemy_hex_mage")
+display_name = "敌人 C"
+speed = 4
+marker = "C"
+hex_coordinate = Vector2i(6, 5)
+
+[node name="EnemyD" type="Node2D" parent="HexGrid"]
+z_index = 1
+script = ExtResource("4_enemy")
+enemy_data = ExtResource("enemy_war_caller")
+hex_coordinate = Vector2i(7, 3)
+
+[node name="DebugUI" type="CanvasLayer" parent="." unique_id=575496355]
+
+[node name="Title" type="Label" parent="DebugUI" unique_id=1049767297]
+theme = SubResource("Theme_chinese")
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 710.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 24
+text = "群犬无梦 / The Dreamless Pack / 战棋测试"
+
+[node name="Panel" type="PanelContainer" parent="DebugUI" unique_id=395302390]
+theme = SubResource("Theme_chinese")
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = 58.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Margin" type="MarginContainer" parent="DebugUI/Panel" unique_id=18256027]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="Info" type="VBoxContainer" parent="DebugUI/Panel/Margin" unique_id=1470793429]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Heading" type="Label" parent="DebugUI/Panel/Margin/Info" unique_id=33617868]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "玩家回合"
+
+[node name="Team" type="Label" parent="DebugUI/Panel/Margin/Info" unique_id=2049451690]
+layout_mode = 2
+text = "小狗 A\n小狗 B"
+
+[node name="SelectedUnit" type="Label" parent="DebugUI/Panel/Margin/Info" unique_id=1371509158]
+layout_mode = 2
+text = "已选单位：无"
+
+[node name="Stats" type="Label" parent="DebugUI/Panel/Margin/Info" unique_id=1136819096]
+layout_mode = 2
+text = "生命：—    行动点：—"
+
+[node name="Status" type="Label" parent="DebugUI/Panel/Margin/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "状态：无"
+
+[node name="Hex" type="Label" parent="DebugUI/Panel/Margin/Info" unique_id=267746385]
+layout_mode = 2
+text = "坐标：—"
+
+[node name="Separator" type="HSeparator" parent="DebugUI/Panel/Margin/Info" unique_id=754661641]
+layout_mode = 2
+
+[node name="IntentScroll" type="ScrollContainer" parent="DebugUI/Panel/Margin/Info"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="EnemyIntents" type="Label" parent="DebugUI/Panel/Margin/Info/IntentScroll" unique_id=1654500580]
+theme_override_font_sizes/font_size = 14
+layout_mode = 2
+size_flags_horizontal = 3
+text = "敌人意图（实时）"
+autowrap_mode = 2
+
+[node name="EndTurn" type="Button" parent="DebugUI/Panel/Margin/Info" unique_id=911565749]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "结束回合"
+
+[node name="LastAction" type="Label" parent="DebugUI/Panel/Margin/Info" unique_id=1503041115]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "战斗开始。"
+autowrap_mode = 2
+
+[node name="Legend" type="Label" parent="DebugUI/Panel/Margin/Info" unique_id=75172681]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "绿：移动 / 红：攻击 / 白：悬停\n橙框与红三角：敌意图 / Esc：取消"
+
+[node name="AttackPreview" type="Label" parent="DebugUI" unique_id=2052222537]
+autowrap_mode = 2
+theme = SubResource("Theme_chinese")
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -358.0
+offset_right = 764.0
+offset_bottom = -280.0
+theme_override_font_sizes/font_size = 15
+text = "攻击预览"
+
+[node name="HandUI" type="PanelContainer" parent="DebugUI"]
+theme = SubResource("Theme_chinese")
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -204.0
+offset_right = -370.0
+offset_bottom = -12.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("6_hand")
+
+[node name="TurnOrder" type="Label" parent="DebugUI"]
+theme = SubResource("Theme_chinese")
+offset_left = 24.0
+offset_top = 55.0
+offset_right = 780.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 14
+text = "行动顺序"
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="Skills" type="PanelContainer" parent="DebugUI"]
+theme = SubResource("Theme_chinese")
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -276.0
+offset_right = -370.0
+offset_bottom = -210.0
+script = ExtResource("skills")
+

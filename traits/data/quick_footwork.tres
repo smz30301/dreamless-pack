@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+trait_id = "quick_footwork"
+display_name = "轻足"
+description = "每次自身回合第一次成功主动移动时，允许的移动距离增加 1，适用于基础移动或移动自身的主动技能。不改变技能选敌范围，不影响推、拉、移动友军、强制位移或移动卡牌。"
+trait_family = 2
+trigger_type = 8
+once_scope = 1
+modifier_data = {"move_bonus": 1}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([4])
+package_tags = Array[int]([2])

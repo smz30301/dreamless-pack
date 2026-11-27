@@ -1,0 +1,1982 @@
+{
+  "schema_version": 1,
+  "group": "enemies",
+  "roots": [
+    {
+      "id": "grunt",
+      "path": "res://enemy/data/grunt.tres"
+    },
+    {
+      "id": "guardian",
+      "path": "res://enemy/data/guardian.tres"
+    },
+    {
+      "id": "assassin",
+      "path": "res://enemy/data/assassin.tres"
+    },
+    {
+      "id": "hex_mage",
+      "path": "res://enemy/data/hex_mage.tres"
+    },
+    {
+      "id": "war_caller",
+      "path": "res://enemy/data/war_caller.tres"
+    },
+    {
+      "id": "dread_whisperer",
+      "path": "res://enemy/data/dread_whisperer.tres"
+    },
+    {
+      "id": "chain_warden",
+      "path": "res://enemy/data/chain_warden.tres"
+    },
+    {
+      "id": "plague_spitter",
+      "path": "res://enemy/data/plague_spitter.tres"
+    },
+    {
+      "id": "marksman",
+      "path": "res://enemy/data/marksman.tres"
+    },
+    {
+      "id": "guard_ally",
+      "path": "res://enemy/abilities/guard_ally.tres"
+    },
+    {
+      "id": "shield_bash",
+      "path": "res://enemy/abilities/shield_bash.tres"
+    },
+    {
+      "id": "rage_chant",
+      "path": "res://enemy/abilities/rage_chant.tres"
+    },
+    {
+      "id": "hook",
+      "path": "res://enemy/abilities/hook.tres"
+    },
+    {
+      "id": "shackles",
+      "path": "res://enemy/abilities/shackles.tres"
+    },
+    {
+      "id": "basic_strike",
+      "path": "res://enemy/abilities/basic_strike.tres"
+    },
+    {
+      "id": "nightmare",
+      "path": "res://enemy/abilities/nightmare.tres"
+    },
+    {
+      "id": "whisper",
+      "path": "res://enemy/abilities/whisper.tres"
+    },
+    {
+      "id": "plague_spit",
+      "path": "res://enemy/abilities/plague_spit.tres"
+    },
+    {
+      "id": "root_curse",
+      "path": "res://enemy/abilities/root_curse.tres"
+    },
+    {
+      "id": "spitter_attack",
+      "path": "res://enemy/abilities/spitter_attack.tres"
+    },
+    {
+      "id": "cinder_ram",
+      "path": "res://enemy/data/cinder_ram.tres"
+    },
+    {
+      "id": "eco_cinder_ram",
+      "path": "res://enemy/abilities/eco_cinder_ram.tres"
+    },
+    {
+      "id": "blood_tick",
+      "path": "res://enemy/data/blood_tick.tres"
+    },
+    {
+      "id": "eco_blood_tick",
+      "path": "res://enemy/abilities/eco_blood_tick.tres"
+    },
+    {
+      "id": "pack_jackal",
+      "path": "res://enemy/data/pack_jackal.tres"
+    },
+    {
+      "id": "eco_pack_jackal",
+      "path": "res://enemy/abilities/eco_pack_jackal.tres"
+    },
+    {
+      "id": "bore_boar",
+      "path": "res://enemy/data/bore_boar.tres"
+    },
+    {
+      "id": "eco_bore_boar",
+      "path": "res://enemy/abilities/eco_bore_boar.tres"
+    },
+    {
+      "id": "grave_mole",
+      "path": "res://enemy/data/grave_mole.tres"
+    },
+    {
+      "id": "eco_grave_mole",
+      "path": "res://enemy/abilities/eco_grave_mole.tres"
+    },
+    {
+      "id": "shell_notary",
+      "path": "res://enemy/data/shell_notary.tres"
+    },
+    {
+      "id": "eco_shell_notary",
+      "path": "res://enemy/abilities/eco_shell_notary.tres"
+    },
+    {
+      "id": "revenant_bell",
+      "path": "res://enemy/data/revenant_bell.tres"
+    },
+    {
+      "id": "eco_revenant_bell",
+      "path": "res://enemy/abilities/eco_revenant_bell.tres"
+    },
+    {
+      "id": "gate_tortoise",
+      "path": "res://enemy/data/gate_tortoise.tres"
+    },
+    {
+      "id": "eco_gate_tortoise",
+      "path": "res://enemy/abilities/eco_gate_tortoise.tres"
+    },
+    {
+      "id": "quill_abbot",
+      "path": "res://enemy/data/quill_abbot.tres"
+    },
+    {
+      "id": "eco_quill_abbot",
+      "path": "res://enemy/abilities/eco_quill_abbot.tres"
+    },
+    {
+      "id": "coffin_slug",
+      "path": "res://enemy/data/coffin_slug.tres"
+    },
+    {
+      "id": "eco_coffin_slug",
+      "path": "res://enemy/abilities/eco_coffin_slug.tres"
+    },
+    {
+      "id": "mortar_morel",
+      "path": "res://enemy/data/mortar_morel.tres"
+    },
+    {
+      "id": "eco_mortar_morel",
+      "path": "res://enemy/abilities/eco_mortar_morel.tres"
+    },
+    {
+      "id": "needle_organ",
+      "path": "res://enemy/data/needle_organ.tres"
+    },
+    {
+      "id": "eco_needle_organ",
+      "path": "res://enemy/abilities/eco_needle_organ.tres"
+    },
+    {
+      "id": "lantern_eel",
+      "path": "res://enemy/data/lantern_eel.tres"
+    },
+    {
+      "id": "eco_lantern_eel",
+      "path": "res://enemy/abilities/eco_lantern_eel.tres"
+    },
+    {
+      "id": "ricochet_scarab",
+      "path": "res://enemy/data/ricochet_scarab.tres"
+    },
+    {
+      "id": "eco_ricochet_scarab",
+      "path": "res://enemy/abilities/eco_ricochet_scarab.tres"
+    },
+    {
+      "id": "siege_urchin",
+      "path": "res://enemy/data/siege_urchin.tres"
+    },
+    {
+      "id": "eco_siege_urchin",
+      "path": "res://enemy/abilities/eco_siege_urchin.tres"
+    },
+    {
+      "id": "mirror_ferret",
+      "path": "res://enemy/data/mirror_ferret.tres"
+    },
+    {
+      "id": "eco_mirror_ferret",
+      "path": "res://enemy/abilities/eco_mirror_ferret.tres"
+    },
+    {
+      "id": "stitch_flea",
+      "path": "res://enemy/data/stitch_flea.tres"
+    },
+    {
+      "id": "eco_stitch_flea",
+      "path": "res://enemy/abilities/eco_stitch_flea.tres"
+    },
+    {
+      "id": "ash_gecko",
+      "path": "res://enemy/data/ash_gecko.tres"
+    },
+    {
+      "id": "eco_ash_gecko",
+      "path": "res://enemy/abilities/eco_ash_gecko.tres"
+    },
+    {
+      "id": "mask_leech",
+      "path": "res://enemy/data/mask_leech.tres"
+    },
+    {
+      "id": "eco_mask_leech",
+      "path": "res://enemy/abilities/eco_mask_leech.tres"
+    },
+    {
+      "id": "clock_mantis",
+      "path": "res://enemy/data/clock_mantis.tres"
+    },
+    {
+      "id": "eco_clock_mantis",
+      "path": "res://enemy/abilities/eco_clock_mantis.tres"
+    },
+    {
+      "id": "moss_nurse",
+      "path": "res://enemy/data/moss_nurse.tres"
+    },
+    {
+      "id": "eco_moss_nurse",
+      "path": "res://enemy/abilities/eco_moss_nurse.tres"
+    },
+    {
+      "id": "war_drum_cricket",
+      "path": "res://enemy/data/war_drum_cricket.tres"
+    },
+    {
+      "id": "eco_war_drum_cricket",
+      "path": "res://enemy/abilities/eco_war_drum_cricket.tres"
+    },
+    {
+      "id": "suture_orchid",
+      "path": "res://enemy/data/suture_orchid.tres"
+    },
+    {
+      "id": "eco_suture_orchid",
+      "path": "res://enemy/abilities/eco_suture_orchid.tres"
+    },
+    {
+      "id": "rally_snail",
+      "path": "res://enemy/data/rally_snail.tres"
+    },
+    {
+      "id": "eco_rally_snail",
+      "path": "res://enemy/abilities/eco_rally_snail.tres"
+    },
+    {
+      "id": "chorus_polyp",
+      "path": "res://enemy/data/chorus_polyp.tres"
+    },
+    {
+      "id": "eco_chorus_polyp",
+      "path": "res://enemy/abilities/eco_chorus_polyp.tres"
+    },
+    {
+      "id": "harpoon_worm",
+      "path": "res://enemy/data/harpoon_worm.tres"
+    },
+    {
+      "id": "eco_harpoon_worm",
+      "path": "res://enemy/abilities/eco_harpoon_worm.tres"
+    },
+    {
+      "id": "bellows_toad",
+      "path": "res://enemy/data/bellows_toad.tres"
+    },
+    {
+      "id": "eco_bellows_toad",
+      "path": "res://enemy/abilities/eco_bellows_toad.tres"
+    },
+    {
+      "id": "web_widow",
+      "path": "res://enemy/data/web_widow.tres"
+    },
+    {
+      "id": "eco_web_widow",
+      "path": "res://enemy/abilities/eco_web_widow.tres"
+    },
+    {
+      "id": "torsion_centipede",
+      "path": "res://enemy/data/torsion_centipede.tres"
+    },
+    {
+      "id": "eco_torsion_centipede",
+      "path": "res://enemy/abilities/eco_torsion_centipede.tres"
+    },
+    {
+      "id": "hush_moth",
+      "path": "res://enemy/data/hush_moth.tres"
+    },
+    {
+      "id": "eco_hush_moth",
+      "path": "res://enemy/abilities/eco_hush_moth.tres"
+    },
+    {
+      "id": "brood_mother",
+      "path": "res://enemy/data/brood_mother.tres"
+    },
+    {
+      "id": "eco_brood_mother",
+      "path": "res://enemy/abilities/eco_brood_mother.tres"
+    },
+    {
+      "id": "resin_beaver",
+      "path": "res://enemy/data/resin_beaver.tres"
+    },
+    {
+      "id": "eco_resin_beaver",
+      "path": "res://enemy/abilities/eco_resin_beaver.tres"
+    },
+    {
+      "id": "spore_mine",
+      "path": "res://enemy/data/spore_mine.tres"
+    },
+    {
+      "id": "eco_spore_mine",
+      "path": "res://enemy/abilities/eco_spore_mine.tres"
+    },
+    {
+      "id": "smoke_nautilus",
+      "path": "res://enemy/data/smoke_nautilus.tres"
+    },
+    {
+      "id": "eco_smoke_nautilus",
+      "path": "res://enemy/abilities/eco_smoke_nautilus.tres"
+    },
+    {
+      "id": "bell_moth",
+      "path": "res://enemy/data/bell_moth.tres"
+    },
+    {
+      "id": "eco_bell_moth",
+      "path": "res://enemy/abilities/eco_bell_moth.tres"
+    },
+    {
+      "id": "gear_rat",
+      "path": "res://enemy/data/gear_rat.tres"
+    },
+    {
+      "id": "eco_gear_rat",
+      "path": "res://enemy/abilities/eco_gear_rat.tres"
+    },
+    {
+      "id": "ferry_limpet",
+      "path": "res://enemy/data/ferry_limpet.tres"
+    },
+    {
+      "id": "eco_ferry_limpet",
+      "path": "res://enemy/abilities/eco_ferry_limpet.tres"
+    },
+    {
+      "id": "lens_magpie",
+      "path": "res://enemy/data/lens_magpie.tres"
+    },
+    {
+      "id": "eco_lens_magpie",
+      "path": "res://enemy/abilities/eco_lens_magpie.tres"
+    },
+    {
+      "id": "cargo_woodlouse",
+      "path": "res://enemy/data/cargo_woodlouse.tres"
+    },
+    {
+      "id": "eco_cargo_woodlouse",
+      "path": "res://enemy/abilities/eco_cargo_woodlouse.tres"
+    },
+    {
+      "id": "relic_hound",
+      "path": "res://enemy/data/relic_hound.tres"
+    },
+    {
+      "id": "eco_relic_hound",
+      "path": "res://enemy/abilities/eco_relic_hound.tres"
+    }
+  ],
+  "resources": [
+    {
+      "path": "res://enemy/abilities/aim.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 6,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/backstab.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/backstab.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 6,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/basic_strike.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/basic_strike.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 2,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/guard_ally.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/guard_ally.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/hex.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/hex.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 2,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/hook.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/hook.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 2,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/marksman_attack.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/marksman_attack.tres::damage",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 2,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/nightmare.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/nightmare.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 2,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/nightmare.tres::e1",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 3,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/plague_spit.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/plague_spit.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 1,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/plague_spit.tres::e1",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/plague_spit.tres::radius",
+      "script": "res://combat/target_pattern.gd",
+      "values": {
+        "radius": 1,
+        "length": 3,
+        "max_secondary_targets": 1,
+        "secondary_radius": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/rage_chant.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/rage_chant.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 2,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/reinforce.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/reinforce.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 3,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/root_curse.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/root_curse.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/shackles.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 2,
+        "cooldown": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/shackles.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/shadow_step.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/shadow_step.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 3,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/shield_bash.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/shield_bash.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 3,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/shield_bash.tres::e1",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/snipe.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 6,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/snipe.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 5,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/spitter_attack.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/spitter_attack.tres::damage",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 1,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/whisper.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/whisper.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 2,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/whisperer_attack.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 2,
+        "cooldown": 0
+      }
+    },
+    {
+      "path": "res://enemy/abilities/whisperer_attack.tres::damage",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 1,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://enemy/data/assassin.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 8,
+        "move_range": 4,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/data/chain_warden.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 14,
+        "speed": 3,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/data/dread_whisperer.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 9,
+        "speed": 5,
+        "move_range": 2,
+        "attack_range": 2,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/grunt.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 5,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/data/guardian.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 18,
+        "speed": 2,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_damage": 3
+      }
+    },
+    {
+      "path": "res://enemy/data/hex_mage.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 10,
+        "speed": 5,
+        "move_range": 2,
+        "attack_range": 4,
+        "attack_damage": 0
+      }
+    },
+    {
+      "path": "res://enemy/data/marksman.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 7,
+        "speed": 5,
+        "move_range": 2,
+        "attack_range": 4,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/data/plague_spitter.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 4,
+        "move_range": 2,
+        "attack_range": 3,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/war_caller.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 12,
+        "speed": 4,
+        "move_range": 3,
+        "attack_range": 3,
+        "attack_damage": 0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/backline.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 1.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/cluster_value.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 100.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/damage_tiebreak.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 1.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/hazard_pull_value.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 100.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/highest_ap.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 100.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/highest_damage.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 100.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/highest_stress.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 100.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/los_exposed.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 1.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/lowest_hp.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 100.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/melee_ally_proximity_after_move.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 10.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/nearest.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 1.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/no_guard.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 10.0
+      }
+    },
+    {
+      "path": "res://enemy/priority_rules/not_panicked.tres",
+      "script": "res://enemy/target_priority_rule.gd",
+      "values": {
+        "weight": 100.0
+      }
+    },
+    {
+      "path": "res://enemy/data/cinder_ram.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 12,
+        "speed": 6,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_damage": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_cinder_ram.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 3,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/blood_tick.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 7,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_blood_tick.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/pack_jackal.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 9,
+        "speed": 7,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_pack_jackal.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/bore_boar.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 14,
+        "speed": 4,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_damage": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_bore_boar.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 3,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/grave_mole.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 10,
+        "speed": 8,
+        "move_range": 4,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_grave_mole.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/shell_notary.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 18,
+        "speed": 3,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_shell_notary.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 1,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/revenant_bell.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 16,
+        "speed": 3,
+        "move_range": 1,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_revenant_bell.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/gate_tortoise.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 20,
+        "speed": 2,
+        "move_range": 1,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_gate_tortoise.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/quill_abbot.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 15,
+        "speed": 4,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_quill_abbot.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/coffin_slug.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 17,
+        "speed": 2,
+        "move_range": 1,
+        "attack_range": 2,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_coffin_slug.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 2,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/mortar_morel.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 9,
+        "speed": 3,
+        "move_range": 1,
+        "attack_range": 5,
+        "attack_damage": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_mortar_morel.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 5,
+        "cooldown": 2,
+        "ecology_power": 3,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/needle_organ.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 10,
+        "speed": 4,
+        "move_range": 2,
+        "attack_range": 5,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_needle_organ.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 5,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/lantern_eel.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 6,
+        "move_range": 2,
+        "attack_range": 4,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_lantern_eel.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 1,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/ricochet_scarab.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 11,
+        "speed": 5,
+        "move_range": 2,
+        "attack_range": 4,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_ricochet_scarab.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/siege_urchin.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 14,
+        "speed": 2,
+        "move_range": 1,
+        "attack_range": 6,
+        "attack_damage": 5
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_siege_urchin.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 6,
+        "cooldown": 2,
+        "ecology_power": 5,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/mirror_ferret.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 9,
+        "move_range": 4,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_mirror_ferret.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/stitch_flea.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 7,
+        "speed": 9,
+        "move_range": 4,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_stitch_flea.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/ash_gecko.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 8,
+        "move_range": 3,
+        "attack_range": 2,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_ash_gecko.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 2,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/mask_leech.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 9,
+        "speed": 7,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_mask_leech.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/clock_mantis.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 10,
+        "speed": 8,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_damage": 3
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_clock_mantis.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 3,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/moss_nurse.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 9,
+        "speed": 5,
+        "move_range": 2,
+        "attack_range": 3,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_moss_nurse.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 1,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/war_drum_cricket.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 8,
+        "move_range": 3,
+        "attack_range": 3,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_war_drum_cricket.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 1,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/suture_orchid.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 11,
+        "speed": 4,
+        "move_range": 1,
+        "attack_range": 3,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_suture_orchid.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 1,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/rally_snail.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 13,
+        "speed": 3,
+        "move_range": 2,
+        "attack_range": 3,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_rally_snail.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/chorus_polyp.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 12,
+        "speed": 4,
+        "move_range": 1,
+        "attack_range": 2,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_chorus_polyp.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 2,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/harpoon_worm.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 12,
+        "speed": 4,
+        "move_range": 2,
+        "attack_range": 4,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_harpoon_worm.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 1,
+        "ecology_power": 2,
+        "ecology_distance": 2
+      }
+    },
+    {
+      "path": "res://enemy/data/bellows_toad.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 13,
+        "speed": 4,
+        "move_range": 2,
+        "attack_range": 2,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_bellows_toad.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 2,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/web_widow.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 9,
+        "speed": 6,
+        "move_range": 2,
+        "attack_range": 4,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_web_widow.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 1,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/torsion_centipede.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 11,
+        "speed": 6,
+        "move_range": 3,
+        "attack_range": 2,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_torsion_centipede.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 2,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/hush_moth.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 7,
+        "move_range": 3,
+        "attack_range": 3,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_hush_moth.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 1,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/brood_mother.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 14,
+        "speed": 3,
+        "move_range": 1,
+        "attack_range": 2,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_brood_mother.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 2,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/resin_beaver.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 12,
+        "speed": 4,
+        "move_range": 2,
+        "attack_range": 3,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_resin_beaver.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/spore_mine.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 5,
+        "move_range": 2,
+        "attack_range": 3,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_spore_mine.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/smoke_nautilus.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 10,
+        "speed": 4,
+        "move_range": 2,
+        "attack_range": 3,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_smoke_nautilus.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/bell_moth.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 10,
+        "speed": 5,
+        "move_range": 3,
+        "attack_range": 4,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_bell_moth.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 4,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/gear_rat.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 8,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_damage": 1
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_gear_rat.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 1,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/ferry_limpet.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 12,
+        "speed": 4,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_ferry_limpet.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/lens_magpie.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 8,
+        "speed": 7,
+        "move_range": 3,
+        "attack_range": 3,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_lens_magpie.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 3,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/cargo_woodlouse.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 16,
+        "speed": 3,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_cargo_woodlouse.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 1
+      }
+    },
+    {
+      "path": "res://enemy/data/relic_hound.tres",
+      "script": "res://enemy/enemy_data.gd",
+      "values": {
+        "max_hp": 11,
+        "speed": 7,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_damage": 2
+      }
+    },
+    {
+      "path": "res://enemy/abilities/eco_relic_hound.tres",
+      "script": "res://enemy/enemy_ability_data.gd",
+      "values": {
+        "cost": 1,
+        "range": 1,
+        "cooldown": 2,
+        "ecology_power": 2,
+        "ecology_distance": 2
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "chapter_1_elite_prototype",
+      "phase_hp_ratio": 0.5,
+      "reward_food": 2,
+      "reward_currency": 3
+    },
+    {
+      "id": "chapter_1_boss_placeholder",
+      "phase_hp_ratio": 0.5,
+      "reward_food": 0,
+      "reward_currency": 0
+    },
+    {
+      "id": "chapter_2_elite_prototype",
+      "phase_hp_ratio": 0.5,
+      "reward_food": 2,
+      "reward_currency": 3
+    },
+    {
+      "id": "chapter_2_boss_placeholder",
+      "phase_hp_ratio": 0.5,
+      "reward_food": 0,
+      "reward_currency": 0
+    },
+    {
+      "id": "chapter_3_elite_prototype",
+      "phase_hp_ratio": 0.5,
+      "reward_food": 2,
+      "reward_currency": 3
+    },
+    {
+      "id": "chapter_3_boss_placeholder",
+      "phase_hp_ratio": 0.5,
+      "reward_food": 0,
+      "reward_currency": 0
+    },
+    {
+      "id": "chapter_4_elite_prototype",
+      "phase_hp_ratio": 0.5,
+      "reward_food": 2,
+      "reward_currency": 3
+    },
+    {
+      "id": "secret_boss_placeholder",
+      "phase_hp_ratio": 0.5,
+      "reward_food": 0,
+      "reward_currency": 0
+    }
+  ]
+}

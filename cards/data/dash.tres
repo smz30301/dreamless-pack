@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://cards/card_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+effect_type = 2
+amount = 0
+distance = 3
+
+[resource]
+script = ExtResource("1")
+id = "dash"
+display_name = "冲刺"
+description = "移动最多 3 格。\n不能穿过障碍或单位"
+ap_cost = 1
+range = 3
+target_type = 1
+allowed_character_id = ""
+require_push_destination = false
+effects = Array[ExtResource("2")]([SubResource("e0")])
+setup_tags = Array[int]([9, 16])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([2, 7])

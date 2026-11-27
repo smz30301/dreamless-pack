@@ -1,0 +1,39 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+[ext_resource type="Script" path="res://combat/scaling_term_data.gd" id="3"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="4"]
+
+[sub_resource type="Resource" id="term_0_0"]
+script = ExtResource("3")
+stat_type = 4
+coefficient = 0.5
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("2")
+effect_type = 0
+amount = 1
+scaling_terms = Array[ExtResource("3")]([SubResource("term_0_0")])
+
+[sub_resource type="Resource" id="pattern"]
+script = ExtResource("4")
+kind = 1
+radius = 1
+
+[resource]
+script = ExtResource("1")
+id = "arcane_burst"
+display_name = "奥术爆裂"
+description = "选择 3 格内可见敌人所在格，对该格周围 1 格内的敌人分别造成直接伤害：基础 1，加上向下取整的 0.5 × 法术强度。不伤害友军或木箱。"
+ap_cost = 2
+cooldown = 3
+range = 3
+target_type = 0
+skill_family = 3
+allowed_character_id = ""
+require_effective_target = true
+target_pattern = SubResource("pattern")
+effects = Array[ExtResource("2")]([SubResource("effect_0")])
+setup_tags = Array[int]([6])
+payoff_tags = Array[int]([1, 9, 15])
+package_tags = Array[int]([1, 2, 6, 7])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("2")
+effect_type = 2
+distance = 2
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("2")
+effect_type = 6
+status_id = "guard"
+
+[resource]
+script = ExtResource("1")
+id = "protector_step"
+display_name = "护阵步"
+description = "选择 2 格内的队友，再选择其相邻合法空格；自身最多移动 2 格到目的地，然后给予该队友护盾。定身时不可使用；取消不消耗行动点或冷却。"
+ap_cost = 1
+cooldown = 2
+range = 2
+target_type = 6
+skill_family = 0
+allowed_character_id = ""
+require_effective_target = true
+allow_self = false
+effects = Array[ExtResource("2")]([SubResource("effect_0"), SubResource("effect_1")])
+setup_tags = Array[int]([0, 4, 9])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0, 2])

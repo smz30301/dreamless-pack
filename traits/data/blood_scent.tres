@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trait_id = "blood_scent"
+display_name = "嗜血嗅觉"
+description = "每次自身回合，首次对伤害前生命不高于最大生命 50% 的敌人实际造成直接伤害时，伤害增加 1。"
+trait_family = 2
+availability_scope = 1
+trigger_type = 5
+once_scope = 1
+modifier_data = {"damage_dealt_bonus": 1, "target_enemy_only": true, "target_hp_ratio_max": 0.5}

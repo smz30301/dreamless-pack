@@ -1,0 +1,9 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/map_definition.gd" id="1"]
+[ext_resource type="Resource" path="res://battlefield_lab/maps/brain_chamber_circuit.tres" id="2"]
+[ext_resource type="Resource" path="res://battlefield_lab/mechanisms/brain_chamber_circuit.tres" id="3"]
+[resource]
+script = ExtResource("1")
+battlefield = ExtResource("2")
+mechanism = ExtResource("3")
+presets = {"默认": [{"enemy_id": "dread_whisperer", "hex": Vector2i(11, 3)}, {"enemy_id": "guardian", "hex": Vector2i(11, 2)}, {"enemy_id": "hex_mage", "hex": Vector2i(10, 4)}], "均衡防守": [{"enemy_id": "guardian", "hex": Vector2i(11, 3)}, {"enemy_id": "grunt", "hex": Vector2i(11, 2)}, {"enemy_id": "marksman", "hex": Vector2i(10, 4)}], "远程压制": [{"enemy_id": "marksman", "hex": Vector2i(11, 3)}, {"enemy_id": "hex_mage", "hex": Vector2i(11, 2)}, {"enemy_id": "grunt", "hex": Vector2i(10, 4)}], "侧翼突袭": [{"enemy_id": "assassin", "hex": Vector2i(11, 3)}, {"enemy_id": "assassin", "hex": Vector2i(11, 2)}, {"enemy_id": "grunt", "hex": Vector2i(10, 4)}], "精英守卫": [{"enemy_id": "guardian", "hex": Vector2i(11, 3)}, {"enemy_id": "war_caller", "hex": Vector2i(11, 2)}, {"enemy_id": "dread_whisperer", "hex": Vector2i(10, 4)}, {"enemy_id": "marksman", "hex": Vector2i(10, 3)}]}

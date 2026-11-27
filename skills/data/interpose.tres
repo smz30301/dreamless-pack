@@ -1,0 +1,37 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 10
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("effect")
+effect_type = 6
+status_id = "guard"
+recipient = 1
+
+[resource]
+script = ExtResource("skill")
+id = "interpose"
+display_name = "介入"
+description = "与相邻队友原子交换位置，随后自身获得护盾；双方分别结算落点地形。任何一方定身时不可用，不能选择自身。"
+ap_cost = 1
+cooldown = 2
+range = 1
+target_type = 1
+allow_self = false
+requires_los = true
+require_all_effects = false
+require_effective_target = true
+skill_family = 0
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0"), SubResource("effect_1")])
+setup_tags = Array[int]([0, 9])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0, 2])
+

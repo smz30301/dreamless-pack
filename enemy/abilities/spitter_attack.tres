@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_ability_data.gd" id="ability"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[sub_resource type="Resource" id="damage"]
+script = ExtResource("effect")
+amount = 1
+[resource]
+script = ExtResource("ability")
+ability_id = "spitter_attack"
+ability_kind = 1
+ability_name = "普通攻击"
+range = 3
+intent_type = 1
+effects = Array[Resource]([SubResource("damage")])

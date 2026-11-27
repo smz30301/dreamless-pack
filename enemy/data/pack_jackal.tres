@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_pack_jackal.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "pack_jackal"
+ecology_id = "pack_jackal"
+display_name = "裂笑豺"
+role = 3
+marker = "A3"
+max_hp = 9
+speed = 7
+move_range = 3
+attack_range = 1
+attack_damage = 2
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_pack_jackal"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

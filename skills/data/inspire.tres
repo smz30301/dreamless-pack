@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 6
+status_id = "inspired"
+
+[resource]
+script = ExtResource("skill")
+id = "inspire"
+display_name = "鼓舞"
+description = "给予 2 格内可见友军鼓舞，使其下一次成功主动技能行动中的伤害、治疗、降压数字均 +1；每次行动只消耗一次。已有鼓舞不可重复施加，未触发在下次自身回合结束到期。"
+ap_cost = 1
+cooldown = 2
+range = 2
+target_type = 1
+requires_los = true
+reject_existing_status = "inspired"
+require_effective_target = true
+skill_family = 4
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0")])
+setup_tags = Array[int]([15])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([6, 7])
+

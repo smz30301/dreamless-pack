@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://cards/card_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+effect_type = 0
+amount = 2
+
+[resource]
+script = ExtResource("1")
+id = "quick_shot"
+display_name = "速射"
+description = "射程3\n2伤害；易伤时3\n易伤目标：0行动点"
+ap_cost = 1
+range = 3
+target_type = 0
+requires_los = true
+allowed_character_id = ""
+require_push_destination = false
+free_target_status = "vulnerable"
+effects = Array[ExtResource("2")]([SubResource("e0")])
+setup_tags = Array[int]([6, 16])
+payoff_tags = Array[int]([1])
+package_tags = Array[int]([1, 7])

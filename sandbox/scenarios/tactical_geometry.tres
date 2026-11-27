@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://sandbox/sandbox_scenario.gd" id="1"]
+
+[ext_resource type="Resource" path="res://characters/data/dog_a.tres" id="char_a"]
+[ext_resource type="Resource" path="res://characters/data/dog_b.tres" id="char_b"]
+
+[ext_resource type="Resource" path="res://skills/data/ground_slam_test.tres" id="slam"]
+[ext_resource type="Resource" path="res://skills/data/line_attack_test.tres" id="line"]
+
+[resource]
+script = ExtResource("1")
+scenario_name = "9 · 战术几何"
+description = "墙壁与木箱阻挡速射；A用地面猛击测试三敌。蓝色U形格为掩体。"
+player_setup = Array[Dictionary]([{"id": "DogA", "character": ExtResource("char_a"), "hex": Vector2i(2, 2), "hp": 12, "ap": 3},
+{"id": "DogB", "character": ExtResource("char_b"), "hex": Vector2i(2, 3), "hp": 8, "ap": 3}])
+enemy_setup = Array[Dictionary]([{"id": "EnemyA", "display_name": "敌人 A", "marker": "A", "hex": Vector2i(3, 2), "max_hp": 8, "hp": 8, "speed": 5, "move_range": 2, "attack_damage": 2, "attack_range": 1},
+{"id": "EnemyB", "display_name": "敌人 B", "marker": "B", "hex": Vector2i(6, 2), "max_hp": 8, "hp": 8, "speed": 4, "move_range": 2, "attack_damage": 2, "attack_range": 1},
+{"id": "EnemyC", "display_name": "敌人 C", "marker": "C", "hex": Vector2i(7, 5), "max_hp": 8, "hp": 8, "speed": 3, "move_range": 2, "attack_damage": 2, "attack_range": 1}])
+obstacles = Array[Vector2i]([Vector2i(4, 3)])
+starting_hand = Array[String](["heavy_bite", "quick_shot", "stand_firm", "distracting_bark", "dash"])
+draw_order = Array[String]([])
+rng_seed = 64
+starting_deck = Array[String](["strike", "strike", "dash", "tactical_step", "shove", "first_aid", "heavy_bite", "heavy_bite", "stand_firm", "quick_shot", "quick_shot", "distracting_bark"])
+
+default_battlefield_id = "compact_test_arena"
+debug_skills = Array[Resource]([ExtResource("slam"),ExtResource("line")])
+battlefield_setups = {
+"compact_test_arena": {"spawns": [Vector2i(3,3),Vector2i(2,2),Vector2i(4,2),Vector2i(4,3),Vector2i(2,4)], "terrain": {Vector2i(3,2): "wall",Vector2i(4,2): "floor",Vector2i(4,3): "cover"}, "objects": [Vector2i(2,3),Vector2i(5,4)]},
+"expanded_tactical_arena": {"spawns": [Vector2i(6,4),Vector2i(5,3),Vector2i(7,3),Vector2i(7,4),Vector2i(5,5)], "terrain": {Vector2i(6,3): "wall",Vector2i(7,4): "cover",Vector2i(6,4): "floor",Vector2i(5,4): "floor"}, "objects": [Vector2i(5,4),Vector2i(8,4)]}
+}

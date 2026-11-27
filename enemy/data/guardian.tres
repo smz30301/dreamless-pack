@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/guard_ally.tres" id="guard_ally"]
+[ext_resource type="Resource" path="res://enemy/abilities/shield_bash.tres" id="shield_bash"]
+
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority_nearest"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/lowest_hp.tres" id="priority_lowest_hp"]
+
+[resource]
+script = ExtResource("data")
+enemy_id = "guardian"
+display_name = "守护者"
+role = 1
+marker = "T"
+max_hp = 18
+speed = 2
+move_range = 2
+attack_range = 1
+attack_damage = 3
+abilities = Array[Resource]([ExtResource("guard_ally"), ExtResource("shield_bash")])
+intent_priority = Array[String](["guard_ally", "shield_bash"])
+player_target_rules = Array[Resource]([ExtResource("priority_nearest")])
+ally_target_rules = Array[Resource]([ExtResource("priority_lowest_hp"), ExtResource("priority_nearest")])
+preferred_spawn_role = 0

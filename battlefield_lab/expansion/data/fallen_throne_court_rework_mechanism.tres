@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "fallen_throne_court_rework_mechanism"
+display_name = "王座控制权与双侧弩机"
+description = "王座为可争夺高地；玩家控制并守住王座时关闭西侧弩机，敌人夺回或失守即恢复。东侧弩机仍按预警射击；双侧楼梯、绕廊与声明坠落边维持合法高差。"
+visual_kind = "expansion_throne"
+effect_type = "damage"
+center = Vector2i(37, 0)
+phases = [{"cells": [Vector2i(33, -3), Vector2i(34, -3), Vector2i(35, -3), Vector2i(36, -3), Vector2i(37, -3)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(33, 3), Vector2i(34, 3), Vector2i(35, 3), Vector2i(36, 3), Vector2i(37, 3)], "direction": Vector2i(1, 0)}]
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 0

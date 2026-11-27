@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefields/battlefield_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+battlefield_id = "lighthouse_tide_ring_rework"
+display_name = "灯塔围潮"
+layout_mode = 1
+layout_version = 2
+generator_version = 2
+map_archetype = "stage16dd_beacon"
+width = 73
+height = 13
+player_zone_end = 2
+enemy_zone_start = 9
+cell_coordinates = Array[Vector2i]([Vector2i(0, -6), Vector2i(1, -6), Vector2i(2, -6), Vector2i(3, -6), Vector2i(4, -6), Vector2i(5, -6), Vector2i(6, -6), Vector2i(-1, -5), Vector2i(0, -5), Vector2i(1, -5), Vector2i(2, -5), Vector2i(3, -5), Vector2i(4, -5), Vector2i(5, -5), Vector2i(6, -5), Vector2i(-2, -4), Vector2i(-1, -4), Vector2i(5, -4), Vector2i(6, -4), Vector2i(-3, -3), Vector2i(-2, -3), Vector2i(5, -3), Vector2i(6, -3), Vector2i(-4, -2), Vector2i(-3, -2), Vector2i(5, -2), Vector2i(6, -2), Vector2i(-5, -1), Vector2i(-4, -1), Vector2i(5, -1), Vector2i(6, -1), Vector2i(-6, 0), Vector2i(-5, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(-6, 1), Vector2i(-5, 1), Vector2i(4, 1), Vector2i(5, 1), Vector2i(-6, 2), Vector2i(-5, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(-6, 3), Vector2i(-5, 3), Vector2i(2, 3), Vector2i(3, 3), Vector2i(-6, 4), Vector2i(-5, 4), Vector2i(1, 4), Vector2i(2, 4), Vector2i(-6, 5), Vector2i(-5, 5), Vector2i(-4, 5), Vector2i(-3, 5), Vector2i(-2, 5), Vector2i(-1, 5), Vector2i(0, 5), Vector2i(1, 5), Vector2i(-6, 6), Vector2i(-5, 6), Vector2i(-4, 6), Vector2i(-3, 6), Vector2i(-2, 6), Vector2i(-1, 6), Vector2i(0, 6), Vector2i(32, -4), Vector2i(33, -4), Vector2i(34, -4), Vector2i(35, -4), Vector2i(36, -4), Vector2i(31, -3), Vector2i(32, -3), Vector2i(33, -3), Vector2i(34, -3), Vector2i(35, -3), Vector2i(36, -3), Vector2i(30, -2), Vector2i(31, -2), Vector2i(35, -2), Vector2i(36, -2), Vector2i(29, -1), Vector2i(30, -1), Vector2i(35, -1), Vector2i(36, -1), Vector2i(28, 0), Vector2i(29, 0), Vector2i(35, 0), Vector2i(36, 0), Vector2i(28, 1), Vector2i(29, 1), Vector2i(34, 1), Vector2i(35, 1), Vector2i(28, 2), Vector2i(29, 2), Vector2i(33, 2), Vector2i(34, 2), Vector2i(28, 3), Vector2i(29, 3), Vector2i(30, 3), Vector2i(31, 3), Vector2i(32, 3), Vector2i(33, 3), Vector2i(28, 4), Vector2i(29, 4), Vector2i(30, 4), Vector2i(31, 4), Vector2i(32, 4), Vector2i(64, -2), Vector2i(65, -2), Vector2i(66, -2), Vector2i(63, -1), Vector2i(64, -1), Vector2i(65, -1), Vector2i(66, -1), Vector2i(62, 0), Vector2i(63, 0), Vector2i(64, 0), Vector2i(65, 0), Vector2i(66, 0), Vector2i(62, 1), Vector2i(63, 1), Vector2i(64, 1), Vector2i(65, 1), Vector2i(62, 2), Vector2i(63, 2), Vector2i(64, 2)])
+terrain_placements = {Vector2i(32, -4): "wall", Vector2i(-5, 1): "cover", Vector2i(63, -1): "cover"}
+default_spawns = {"DogA": Vector2i(-6, 1), "DogB": Vector2i(-6, 0)}
+objective_cells = Array[Vector2i]([Vector2i(6, 0), Vector2i(6, -6)])

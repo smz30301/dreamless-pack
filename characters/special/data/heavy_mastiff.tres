@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://characters/character_data.gd" id="1"]
+[ext_resource type="Resource" path="res://characters/special/data/heavy_mastiff_stats.tres" id="stats"]
+[ext_resource type="Resource" path="res://characters/special/data/heavy_mastiff_loadout.tres" id="loadout"]
+[ext_resource type="Resource" path="res://characters/special/data/heavy_mastiff_profile.tres" id="profile"]
+
+[resource]
+script = ExtResource("1")
+character_id = "HEAVY_MASTIFF"
+display_name = "重型獒犬"
+marker = "M"
+character_kind = 1
+stats = ExtResource("stats")
+default_loadout = ExtResource("loadout")
+special_profile = ExtResource("profile")
+max_ap = 3
+move_range = 1
+attack_range = 1
+attack_ap_cost = 1

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+[ext_resource type="Script" path="res://encounters/encounter_data.gd" id="data"]
+[ext_resource type="Script" path="res://encounters/enemy_spawn_data.gd" id="spawn"]
+
+[sub_resource type="Resource" id="spawn_0"]
+script = ExtResource("spawn")
+enemy_type = "hex_mage"
+spawn_role = 1
+spawn_coordinate = Vector2i(7, 2)
+optional_level = 1
+
+[sub_resource type="Resource" id="spawn_1"]
+script = ExtResource("spawn")
+enemy_type = "marksman"
+spawn_role = 2
+spawn_coordinate = Vector2i(6, 3)
+optional_level = 1
+
+[sub_resource type="Resource" id="spawn_2"]
+script = ExtResource("spawn")
+enemy_type = "grunt"
+spawn_role = 0
+spawn_coordinate = Vector2i(5, 2)
+optional_level = 1
+
+[resource]
+script = ExtResource("data")
+encounter_id = "cursed_shot"
+display_name = "诅咒射线"
+battlefield_id = "rect_expanded_arena"
+difficulty = 3
+debug_description = "定身、削弱与公开狙击。"
+enemy_spawns = Array[ExtResource("spawn")]([SubResource("spawn_0"), SubResource("spawn_1"), SubResource("spawn_2")])
+formation_id = "BACKLINE_SUPPORT"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://battlefields/battlefield_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+battlefield_id = "fan_ruins"
+display_name = "折扇遗迹"
+layout_mode = 1
+layout_version = 2
+generator_version = 2
+map_archetype = "ruins"
+width = 12
+height = 11
+player_zone_end = 1
+enemy_zone_start = 9
+cell_coordinates = Array[Vector2i]([Vector2i(6, 0), Vector2i(7, 0), Vector2i(5, 1), Vector2i(6, 1), Vector2i(7, 1), Vector2i(4, 2), Vector2i(5, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3), Vector2i(6, 3), Vector2i(7, 3), Vector2i(1, 4), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4), Vector2i(6, 4), Vector2i(7, 4), Vector2i(0, 5), Vector2i(1, 5), Vector2i(2, 5), Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5), Vector2i(6, 5), Vector2i(7, 5), Vector2i(-2, 6), Vector2i(-1, 6), Vector2i(0, 6), Vector2i(1, 6), Vector2i(2, 6), Vector2i(3, 6), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6), Vector2i(7, 6), Vector2i(-3, 7), Vector2i(-2, 7), Vector2i(-1, 7), Vector2i(0, 7), Vector2i(1, 7), Vector2i(2, 7), Vector2i(3, 7), Vector2i(4, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7), Vector2i(-4, 8), Vector2i(-3, 8), Vector2i(-2, 8), Vector2i(-1, 8), Vector2i(0, 8), Vector2i(1, 8), Vector2i(2, 8), Vector2i(3, 8), Vector2i(4, 8), Vector2i(5, 8), Vector2i(6, 8), Vector2i(7, 8), Vector2i(-4, 9), Vector2i(-3, 9), Vector2i(-2, 9), Vector2i(-1, 9), Vector2i(0, 9), Vector2i(1, 9), Vector2i(2, 9), Vector2i(3, 9), Vector2i(4, 9), Vector2i(5, 9), Vector2i(6, 9), Vector2i(-4, 10), Vector2i(-3, 10), Vector2i(-2, 10)])
+terrain_placements = {Vector2i(6, 0): "cover", Vector2i(6, 1): "cover", Vector2i(5, 2): "cover"}
+default_spawns = {"DogA": Vector2i(-3, 7), "DogB": Vector2i(-4, 10)}
+spawn_slots = {0: [Vector2i(7, 8), Vector2i(7, 6), Vector2i(7, 7)], 1: [Vector2i(7, 7), Vector2i(6, 8), Vector2i(6, 9)], 2: [Vector2i(6, 9), Vector2i(7, 5), Vector2i(7, 4)], 3: [Vector2i(7, 4), Vector2i(6, 6), Vector2i(6, 7)], 4: [Vector2i(6, 7), Vector2i(5, 8), Vector2i(5, 9)]}
+objective_cells = Array[Vector2i]([Vector2i(5, 9)])
+mechanisms = []

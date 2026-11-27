@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/character_stats_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+max_hp = 50
+attack_power = 5
+agility = 1
+spell_power = 0
+composure = 8

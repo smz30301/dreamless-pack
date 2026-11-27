@@ -1,0 +1,798 @@
+{
+	"roles": {
+		"IRON_JAW": {
+			"name": "铁颚",
+			"job": "近战投掷",
+			"stats": [
+				72,
+				11,
+				3,
+				1,
+				4
+			],
+			"move": 2,
+			"breed": "DOBERMAN",
+			"intro": "抄经窄口的门轴滚了一地。铁颚正咬着最后一扇倒下的门。",
+			"growth": [
+				"重型抱摔",
+				"长臂投掷"
+			],
+			"cost": 6,
+			"kit": [
+				"p3_hook",
+				"p3_throw",
+				"p3_crush"
+			]
+		},
+		"MIND_GAP": {
+			"name": "念隙",
+			"job": "远程控物",
+			"stats": [
+				44,
+				7,
+				6,
+				8,
+				4
+			],
+			"move": 2,
+			"breed": "BORDER_COLLIE",
+			"intro": "念隙在回廊尽头举起一块石片，自己的脚却在发抖。",
+			"growth": [
+				"重物操控",
+				"远距牵引"
+			],
+			"cost": 8,
+			"kit": [
+				"p3_lift",
+				"p3_psychic_throw",
+				"p3_gravity"
+			]
+		},
+		"HALBERD": {
+			"name": "赤戟卫",
+			"job": "前排连招",
+			"stats": [
+				70,
+				10,
+				4,
+				2,
+				5
+			],
+			"move": 2,
+			"breed": "CORGI",
+			"intro": "赤戟卫打开落满灰尘的武器架，取出一把比自己高三倍的戟。",
+			"growth": [
+				"破阵锋刃",
+				"沉稳反击"
+			],
+			"cost": 10,
+			"kit": [
+				"p3_thrust",
+				"p3_sweep",
+				"p3_stance"
+			]
+		},
+		"SHADOW": {
+			"name": "影刃武士",
+			"job": "连斩追击",
+			"stats": [
+				50,
+				10,
+				9,
+				1,
+				4
+			],
+			"move": 3,
+			"breed": "DOBERMAN",
+			"intro": "影刃武士在石板上擦净刀背，旁边的烛火直到他站直才应声熄灭。",
+			"growth": [
+				"不断刃",
+				"舍身终式"
+			],
+			"cost": 6,
+			"kit": [
+				"p3_draw",
+				"p3_crescent",
+				"p3_finisher"
+			]
+		},
+		"ROCK_TAMER": {
+			"name": "岩伴驯师",
+			"job": "长期伙伴",
+			"stats": [
+				58,
+				9,
+				5,
+				3,
+				5
+			],
+			"move": 2,
+			"breed": "GOLDEN_RETRIEVER",
+			"intro": "驯师吹了一声口哨。脚旁披着灰的石块抬起头。",
+			"growth": [
+				"堡垒形态",
+				"猎杀形态"
+			],
+			"cost": 8,
+			"kit": [
+				"p3_pet_raid",
+				"p3_pet_guard",
+				"p3_pet_duet"
+			]
+		},
+		"BONE_PRIEST": {
+			"name": "骨灯祭司",
+			"job": "临时召唤",
+			"stats": [
+				44,
+				7,
+				5,
+				8,
+				5
+			],
+			"move": 2,
+			"breed": "BORDER_COLLIE",
+			"intro": "祭司把碎骨按形状排好，骨阵里有一条线默默挪动。",
+			"growth": [
+				"深骨傀儡",
+				"献祭余焰"
+			],
+			"cost": 10,
+			"kit": [
+				"p3_summon",
+				"p3_order_bone",
+				"p3_sacrifice"
+			]
+		},
+		"ASH_MEDIC": {
+			"name": "灰袍医师",
+			"job": "治疗与急救",
+			"stats": [
+				50,
+				7,
+				5,
+				7,
+				6
+			],
+			"move": 2,
+			"breed": "GOLDEN_RETRIEVER",
+			"intro": "灰袍医师撕下干净的袖口，回身指了指队伍里第一双沾血的爪子。",
+			"growth": [
+				"纯化注射",
+				"夹板防护"
+			],
+			"cost": 6,
+			"kit": [
+				"p3_injection",
+				"p3_scissors",
+				"p3_dressing"
+			]
+		},
+		"ASH_FIRE": {
+			"name": "灰烬消防犬",
+			"job": "水流与击退",
+			"stats": [
+				68,
+				10,
+				4,
+				4,
+				4
+			],
+			"move": 2,
+			"breed": "CORGI",
+			"intro": "消防犬带来一段回收的水管，接头上还粘着焦黑的木耳。",
+			"growth": [
+				"强压水泵",
+				"持久水幕"
+			],
+			"cost": 8,
+			"kit": [
+				"p3_water_cannon",
+				"p3_water_fan",
+				"p3_water_ring"
+			]
+		},
+		"DEMOLITION": {
+			"name": "震矿工兵",
+			"job": "定时爆破",
+			"stats": [
+				56,
+				9,
+				4,
+				4,
+				5
+			],
+			"move": 2,
+			"breed": "CORGI",
+			"intro": "工兵在坍塌口画下警戒线，随后小心地把铃铛绑在石头上。",
+			"growth": [
+				"扩散装药",
+				"加强防爆"
+			],
+			"cost": 10,
+			"kit": [
+				"p3_mine",
+				"p3_detonate",
+				"p3_blast_guard"
+			]
+		},
+		"PENDULUM": {
+			"name": "钟摆师",
+			"job": "行动顺序与残影",
+			"stats": [
+				42,
+				7,
+				6,
+				7,
+				6
+			],
+			"move": 2,
+			"breed": "BORDER_COLLIE",
+			"intro": "钟摆师的小钟停在半拍。他示意队伍先站定，再把拨针轻轻往后一推。",
+			"growth": [
+				"两拍修正",
+				"稳态残影"
+			],
+			"cost": 6,
+			"kit": [
+				"p3_delay",
+				"p3_echo",
+				"p3_advance"
+			]
+		},
+		"THUNDER": {
+			"name": "雷核犬",
+			"job": "雷击与连锁",
+			"stats": [
+				62,
+				8,
+				5,
+				7,
+				4
+			],
+			"move": 2,
+			"breed": "DOBERMAN",
+			"intro": "雷核犬把耳朵压平，湿地上的细砂仍随着每一次呼吸跳动。",
+			"growth": [
+				"蓄电回路",
+				"长距分流"
+			],
+			"cost": 8,
+			"kit": [
+				"p3_mark",
+				"p3_bolt",
+				"p3_chain"
+			]
+		},
+		"CARTER": {
+			"name": "地图师卡特",
+			"job": "路线勘察",
+			"stats": [
+				55,
+				8,
+				6,
+				3,
+				5
+			],
+			"move": 2,
+			"breed": "BORDER_COLLIE",
+			"intro": "卡特从湿漉漉的图卷里抽出一页干纸，指给队伍看一条没画在原图上的岔路。",
+			"growth": [
+				"深层勘察",
+				"备用图卷"
+			],
+			"cost": 10,
+			"kit": [
+				"arcane_bolt",
+				"bodyguard",
+				"cleave"
+			]
+		}
+	},
+	"skills": {
+		"p3_hook": {
+			"label": "铁钩擒抱",
+			"desc": "相邻敌人 · 抓住轻、中型敌人至下一次自身回合。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 1,
+			"target": "enemy",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_throw": {
+			"label": "过肩摔",
+			"desc": "选择被抓住的敌人，再选择投掷落点。撞上单位或障碍时传递冲击。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 3,
+			"target": "throw",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 5,
+				"scaling": {
+					"attack_power": 0.9
+				}
+			}
+		},
+		"p3_crush": {
+			"label": "地狱压制",
+			"desc": "打击被抓住或倒地的敌人。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 1,
+			"target": "held_or_down",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 6,
+				"scaling": {
+					"attack_power": 1.1
+				}
+			}
+		},
+		"p3_lift": {
+			"label": "万物悬浮",
+			"desc": "远程悬浮轻型敌人或轻质物件。重物需要专精。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 4,
+			"target": "lift",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_psychic_throw": {
+			"label": "念力投掷",
+			"desc": "对悬浮物或友军抓住的敌人选择落点，撞击造成冲击。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 4,
+			"target": "psychic_throw",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 5,
+				"scaling": {
+					"spell_power": 1
+				}
+			}
+		},
+		"p3_gravity": {
+			"label": "重力坍缩",
+			"desc": "对目标发动远程冲击。可受控敌人失衡。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 4,
+			"target": "enemy",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 5,
+				"scaling": {
+					"spell_power": 1
+				}
+			}
+		},
+		"p3_thrust": {
+			"label": "长戟突刺",
+			"desc": "沿直线刺击；轻、中型敌人失衡。",
+			"ap": 1,
+			"cooldown": 1,
+			"range": 3,
+			"target": "line_enemy",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 5,
+				"scaling": {
+					"attack_power": 0.9
+				}
+			}
+		},
+		"p3_sweep": {
+			"label": "断阵横扫",
+			"desc": "横扫前方相邻区域。失衡敌人倒地并额外受伤。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 2,
+			"target": "enemy",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 3,
+				"scaling": {
+					"attack_power": 0.7
+				}
+			}
+		},
+		"p3_stance": {
+			"label": "铁壁架戟",
+			"desc": "本轮进入减伤姿态，近身直接攻击可触发一次反击。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 0,
+			"target": "self",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 2,
+				"scaling": {
+					"attack_power": 0.6
+				}
+			}
+		},
+		"p3_draw": {
+			"label": "瞬影拔刀",
+			"desc": "选择敌人后选择可达的相邻格，突进打击并建立连斩。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 4,
+			"target": "dash",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 3,
+				"scaling": {
+					"agility": 0.9
+				}
+			}
+		},
+		"p3_crescent": {
+			"label": "残月回旋",
+			"desc": "旋斩附近敌人。每个命中积累连斩，收割倒地目标额外积累。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 2,
+			"target": "near_self",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 3,
+				"scaling": {
+					"attack_power": 0.4,
+					"agility": 0.4
+				}
+			}
+		},
+		"p3_finisher": {
+			"label": "百鬼终式",
+			"desc": "消耗全部连斩，命中相邻敌人，每点增加终结伤害。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 1,
+			"target": "combo",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 4,
+				"scaling": {
+					"agility": 1
+				}
+			}
+		},
+		"p3_pet_raid": {
+			"label": "伙伴突袭",
+			"desc": "岩伴沿合法路线接近并攻击目标，命令每轮一次。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 5,
+			"target": "pet_enemy",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 5,
+				"scaling": {
+					"attack_power": 0.9
+				}
+			}
+		},
+		"p3_pet_guard": {
+			"label": "岩壳守护",
+			"desc": "岩伴移动至目标身旁并保护目标。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 5,
+			"target": "pet_friend",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_pet_duet": {
+			"label": "共鸣合击",
+			"desc": "主人攻击目标，邻近岩伴追加一次攻击。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 3,
+			"target": "pet_enemy",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 4,
+				"scaling": {
+					"attack_power": 0.9
+				}
+			}
+		},
+		"p3_summon": {
+			"label": "骨犬召来",
+			"desc": "消耗一份骨骸，在空格召唤骨犬，最多两只。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 3,
+			"target": "summon",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_order_bone": {
+			"label": "亡者号令",
+			"desc": "选择敌人，最近可达的骨犬攻击；选择骨犬则戒备。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 5,
+			"target": "bone_order",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 3,
+				"scaling": {
+					"spell_power": 0.6
+				}
+			}
+		},
+		"p3_sacrifice": {
+			"label": "骨骸献祭",
+			"desc": "牺牲一只骨犬，冲击其周围敌人。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 4,
+			"target": "own_bone",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 6,
+				"scaling": {
+					"spell_power": 1
+				}
+			}
+		},
+		"p3_injection": {
+			"label": "止血注射",
+			"desc": "消耗医疗库存，治疗存活队友并清除流血。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 4,
+			"target": "heal",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 5,
+				"scaling": {
+					"spell_power": 1.2
+				}
+			}
+		},
+		"p3_scissors": {
+			"label": "手术剪",
+			"desc": "打击相邻敌人并暴露破绽。",
+			"ap": 1,
+			"cooldown": 1,
+			"range": 1,
+			"target": "enemy",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 4,
+				"scaling": {
+					"attack_power": 0.9
+				}
+			}
+		},
+		"p3_dressing": {
+			"label": "紧急包扎",
+			"desc": "消耗医疗库存，对存活队友治疗并加护盾。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 4,
+			"target": "heal_or_guard",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 3,
+				"scaling": {
+					"spell_power": 1
+				}
+			}
+		},
+		"p3_water_cannon": {
+			"label": "高压水炮",
+			"desc": "沿直线伤害并推动目标。重甲与锚定会削弱推力。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 4,
+			"target": "line_enemy",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 4,
+				"scaling": {
+					"attack_power": 0.7
+				}
+			}
+		},
+		"p3_water_fan": {
+			"label": "扇形喷射",
+			"desc": "向指定方向喷射，敌人潮湿并熄灭范围内火格。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 3,
+			"target": "direction",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 3,
+				"scaling": {
+					"spell_power": 0.7
+				}
+			}
+		},
+		"p3_water_ring": {
+			"label": "水压冲击",
+			"desc": "命中并推开周围敌人，同时扑灭附近火格。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 1,
+			"target": "near_self",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 4,
+				"scaling": {
+					"attack_power": 0.8
+				}
+			}
+		},
+		"p3_mine": {
+			"label": "埋设地雷",
+			"desc": "给空格放置可跨越的地雷，每只工兵最多两枚。引信经过一轮后可引爆。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 3,
+			"target": "mine",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_detonate": {
+			"label": "遥控爆破",
+			"desc": "引爆一枚准备好的地雷，伤害范围内双方和物件。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 6,
+			"target": "ready_mine",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 6,
+				"scaling": {
+					"attack_power": 1
+				}
+			}
+		},
+		"p3_blast_guard": {
+			"label": "防爆姿态",
+			"desc": "至下次自身回合，周围队友受到的爆炸伤害降低。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 0,
+			"target": "self",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_delay": {
+			"label": "时间迟滞",
+			"desc": "将一个尚未行动的敌人向后调整，首领与锚定单位抵抗。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 6,
+			"target": "future_enemy",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_echo": {
+			"label": "残影复演",
+			"desc": "为队友下次单次伤害保留残影。下轮一次性结算部分伤害。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 4,
+			"target": "echo",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_advance": {
+			"label": "抢先一步",
+			"desc": "将一名尚未行动的队友向前调整，每轮每目标一次。",
+			"ap": 1,
+			"cooldown": 3,
+			"range": 6,
+			"target": "future_ally",
+			"formula": {
+				"formula_type": "fixed",
+				"base_damage": 0,
+				"scaling": {}
+			}
+		},
+		"p3_mark": {
+			"label": "雷霆标记",
+			"desc": "标记敌人并充能一格。击败敌人也可蓄能。",
+			"ap": 1,
+			"cooldown": 1,
+			"range": 5,
+			"target": "mark",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 2,
+				"scaling": {
+					"spell_power": 0.5
+				}
+			}
+		},
+		"p3_bolt": {
+			"label": "天降落雷",
+			"desc": "消耗一格雷能攻击。标记和潮湿增加雷击伤害。",
+			"ap": 1,
+			"cooldown": 2,
+			"range": 5,
+			"target": "bolt",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 6,
+				"scaling": {
+					"spell_power": 1.1
+				}
+			}
+		},
+		"p3_chain": {
+			"label": "风暴链爆",
+			"desc": "消耗两格雷能。连锁选择邻近敌人，各目标每次最多命中一次。",
+			"ap": 2,
+			"cooldown": 3,
+			"range": 5,
+			"target": "chain",
+			"formula": {
+				"formula_type": "attribute_scaled",
+				"base_damage": 5,
+				"scaling": {
+					"spell_power": 1
+				}
+			}
+		}
+	},
+	"encounters": {
+		"E01": [
+			"IRON_JAW",
+			"MIND_GAP"
+		],
+		"E02": [
+			"HALBERD",
+			"SHADOW"
+		],
+		"E03": [
+			"ROCK_TAMER",
+			"BONE_PRIEST"
+		],
+		"E04": [
+			"ASH_MEDIC",
+			"ASH_FIRE"
+		],
+		"E05": [
+			"DEMOLITION",
+			"PENDULUM"
+		],
+		"E06": [
+			"THUNDER",
+			"CARTER"
+		]
+	}
+}

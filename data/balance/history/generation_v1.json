@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "generation": {
+    "version": 1,
+    "minimum": [
+      8,
+      2,
+      3,
+      0,
+      0
+    ],
+    "maximum": [
+      16,
+      6,
+      8,
+      8,
+      8
+    ],
+    "minimum_budget": 48,
+    "maximum_budget": 52,
+    "weight_scale": 64,
+    "budget_weights": [
+      1,
+      3,
+      2,
+      2,
+      2
+    ],
+    "movement_weight": 5,
+    "range_weight": 5,
+    "base_movement": 2,
+    "base_range": 1,
+    "calm_thresholds": [
+      [
+        5,
+        2
+      ],
+      [
+        8,
+        4
+      ]
+    ]
+  },
+  "breeds": {
+    "DOG_A": {
+      "stats": {
+        "max_hp": 12,
+        "attack_power": 4,
+        "agility": 4,
+        "spell_power": 0,
+        "composure": 0
+      },
+      "max_ap": 3,
+      "move_range": 2,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "DOG_B": {
+      "stats": {
+        "max_hp": 8,
+        "attack_power": 2,
+        "agility": 6,
+        "spell_power": 0,
+        "composure": 0
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 2,
+      "attack_ap_cost": 1
+    },
+    "TIANYUAN_HOUND": {
+      "stats": {
+        "max_hp": 12,
+        "attack_power": 4,
+        "agility": 4,
+        "spell_power": 4,
+        "composure": 4
+      },
+      "max_ap": 3,
+      "move_range": 2,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "GERMAN_SHEPHERD": {
+      "stats": {
+        "max_hp": 15,
+        "attack_power": 5,
+        "agility": 4,
+        "spell_power": 1,
+        "composure": 5
+      },
+      "max_ap": 3,
+      "move_range": 2,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "BORDER_COLLIE": {
+      "stats": {
+        "max_hp": 10,
+        "attack_power": 3,
+        "agility": 6,
+        "spell_power": 5,
+        "composure": 6
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "GREYHOUND": {
+      "stats": {
+        "max_hp": 8,
+        "attack_power": 3,
+        "agility": 8,
+        "spell_power": 1,
+        "composure": 3
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "LABRADOR": {
+      "stats": {
+        "max_hp": 14,
+        "attack_power": 3,
+        "agility": 3,
+        "spell_power": 4,
+        "composure": 7
+      },
+      "max_ap": 3,
+      "move_range": 2,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "GOLDEN_RETRIEVER": {
+      "stats": {
+        "max_hp": 13,
+        "attack_power": 3,
+        "agility": 4,
+        "spell_power": 5,
+        "composure": 8
+      },
+      "max_ap": 3,
+      "move_range": 2,
+      "attack_range": 2,
+      "attack_ap_cost": 1
+    },
+    "CORGI": {
+      "stats": {
+        "max_hp": 13,
+        "attack_power": 4,
+        "agility": 3,
+        "spell_power": 3,
+        "composure": 6
+      },
+      "max_ap": 3,
+      "move_range": 2,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "POODLE": {
+      "stats": {
+        "max_hp": 9,
+        "attack_power": 2,
+        "agility": 5,
+        "spell_power": 8,
+        "composure": 7
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 2,
+      "attack_ap_cost": 1
+    },
+    "HUSKY": {
+      "stats": {
+        "max_hp": 16,
+        "attack_power": 5,
+        "agility": 5,
+        "spell_power": 1,
+        "composure": 1
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "BEAGLE": {
+      "stats": {
+        "max_hp": 10,
+        "attack_power": 5,
+        "agility": 6,
+        "spell_power": 2,
+        "composure": 4
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "JACK_RUSSELL": {
+      "stats": {
+        "max_hp": 9,
+        "attack_power": 6,
+        "agility": 7,
+        "spell_power": 1,
+        "composure": 2
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "SHIBA": {
+      "stats": {
+        "max_hp": 11,
+        "attack_power": 5,
+        "agility": 5,
+        "spell_power": 3,
+        "composure": 5
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    },
+    "SCHNAUZER": {
+      "stats": {
+        "max_hp": 11,
+        "attack_power": 3,
+        "agility": 4,
+        "spell_power": 6,
+        "composure": 6
+      },
+      "max_ap": 3,
+      "move_range": 2,
+      "attack_range": 2,
+      "attack_ap_cost": 1
+    },
+    "DOBERMAN": {
+      "stats": {
+        "max_hp": 12,
+        "attack_power": 6,
+        "agility": 6,
+        "spell_power": 1,
+        "composure": 3
+      },
+      "max_ap": 3,
+      "move_range": 3,
+      "attack_range": 1,
+      "attack_ap_cost": 1
+    }
+  }
+}

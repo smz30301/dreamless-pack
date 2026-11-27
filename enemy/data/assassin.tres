@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=9 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/backstab.tres" id="backstab"]
+[ext_resource type="Resource" path="res://enemy/abilities/basic_strike.tres" id="basic_strike"]
+[ext_resource type="Resource" path="res://enemy/abilities/shadow_step.tres" id="shadow_step"]
+
+[ext_resource type="Resource" path="res://enemy/priority_rules/lowest_hp.tres" id="priority_lowest_hp"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/no_guard.tres" id="priority_no_guard"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/backline.tres" id="priority_backline"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority_nearest"]
+
+[resource]
+script = ExtResource("data")
+enemy_id = "assassin"
+display_name = "暗影刺客"
+role = 2
+marker = "S"
+max_hp = 8
+speed = 8
+move_range = 4
+attack_range = 1
+attack_damage = 2
+abilities = Array[Resource]([ExtResource("backstab"), ExtResource("basic_strike"), ExtResource("shadow_step")])
+intent_priority = Array[String](["backstab", "basic_strike", "shadow_step"])
+player_target_rules = Array[Resource]([ExtResource("priority_lowest_hp"), ExtResource("priority_no_guard"), ExtResource("priority_backline"), ExtResource("priority_nearest")])
+preferred_spawn_role = 3

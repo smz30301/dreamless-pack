@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="trait"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+
+[sub_resource type="Resource" id="active_move_at_least_two"]
+script = ExtResource("condition")
+condition_type = 4
+threshold = 2.0
+read_timing = 0
+
+[resource]
+script = ExtResource("trait")
+trait_id = "momentum"
+display_name = "动量"
+description = "每次自身回合，在累计主动移动至少 2 格后，第一次用主动技能对目标造成直接伤害时，伤害 +1。技能中先移动再攻击也可触发；卡牌、基础攻击及强制位移不触发，实际正生命伤害才消耗。"
+trait_family = 1
+availability_scope = 0
+trigger_type = 5
+once_scope = 1
+source_types = Array[String](["SKILL"])
+conditions = Array[ExtResource("condition")]([SubResource("active_move_at_least_two")])
+modifier_data = {"damage_dealt_bonus": 1}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([4])
+package_tags = Array[int]([1, 2])

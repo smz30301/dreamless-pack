@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+trait_id = "field_medic"
+display_name = "战地医护"
+description = "该角色产生的所有治疗效果增加 1，包括急救卡牌；仍不超过目标生命上限，不改变非治疗效果。"
+trait_family = 4
+trigger_type = 10
+once_scope = 0
+modifier_data = {"heal_bonus": 1}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([8])
+package_tags = Array[int]([5])

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/survival_campaign.tscn" id="1"]
+[ext_resource type="Script" path="res://content_integration/adventure_controller.gd" id="2"]
+
+[node name="ContentIntegrationAdventure" instance=ExtResource("1")]
+script = ExtResource("2")

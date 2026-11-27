@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefields/battlefield_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+battlefield_id = "compact_test_arena"
+display_name = "紧凑测试场"
+width = 9
+height = 7
+terrain_placements = {Vector2i(4, 1): "wall", Vector2i(4, 2): "wall", Vector2i(4, 4): "wall", Vector2i(4, 5): "wall", Vector2i(1, 0): "wall", Vector2i(7, 6): "wall"}
+object_placements = Array[Vector2i]([])
+default_spawns = {"DogA": Vector2i(2, 2), "DogB": Vector2i(2, 3), "EnemyA": Vector2i(6, 2), "EnemyB": Vector2i(5, 2), "EnemyC": Vector2i(6, 3), "EnemyD": Vector2i(7, 3)}

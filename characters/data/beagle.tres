@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://characters/character_data.gd" id="1"]
+[ext_resource type="Resource" path="res://characters/data/beagle_stats.tres" id="stats"]
+[ext_resource type="Resource" path="res://characters/data/beagle_loadout.tres" id="loadout"]
+
+[resource]
+script = ExtResource("1")
+character_id = "BEAGLE"
+display_name = "比格犬"
+marker = "BG"
+character_kind = 0
+stats = ExtResource("stats")
+default_loadout = ExtResource("loadout")
+max_ap = 3
+move_range = 3
+attack_range = 1
+attack_ap_cost = 1
+

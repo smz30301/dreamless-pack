@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/special/special_character_profile_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+special_id = "HEAVY_MASTIFF"
+display_name = "重型獒犬"
+description = "厚重体格抵挡推拉，并以固定守护技能保护队友；低机动限制追击。远征代价：食物消耗×3（Run系统接入后生效）。"
+fixed_skill_ids = Array[String](["bodyguard", "hold_the_line", "battering_ram"])
+fixed_trait_id = ""
+special_rule_ids = Array[String](["massive_frame"])
+liability_ids = Array[String](["sluggish_frame", "heavy_appetite", "run_bound_only"])
+acquisition_policy = 0
+persistence_policy = 0
+unlock_key = ""

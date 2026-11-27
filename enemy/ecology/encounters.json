@@ -1,0 +1,795 @@
+{
+  "version": 1,
+  "weights": {
+    "quantity": 0.6,
+    "role_diversity": 0.6,
+    "control": 0.8,
+    "ranged": 0.5,
+    "backline": 0.8,
+    "objective": 0.8,
+    "synergy": 1.5
+  },
+  "enemy_scores": {
+    "cinder_ram": 6.04,
+    "blood_tick": 4.98,
+    "pack_jackal": 5.1,
+    "bore_boar": 6.04,
+    "grave_mole": 5.34,
+    "shell_notary": 5.7,
+    "revenant_bell": 5.46,
+    "gate_tortoise": 5.82,
+    "quill_abbot": 4.76,
+    "coffin_slug": 5.04,
+    "mortar_morel": 6.44,
+    "needle_organ": 5.98,
+    "lantern_eel": 5.7,
+    "ricochet_scarab": 5.94,
+    "siege_urchin": 8.6,
+    "mirror_ferret": 5.22,
+    "stitch_flea": 5.1,
+    "ash_gecko": 5.38,
+    "mask_leech": 5.1,
+    "clock_mantis": 6.04,
+    "moss_nurse": 5.72,
+    "war_drum_cricket": 5.96,
+    "suture_orchid": 5.84,
+    "rally_snail": 5.96,
+    "chorus_polyp": 5.68,
+    "harpoon_worm": 6.94,
+    "bellows_toad": 5.8,
+    "web_widow": 6.12,
+    "torsion_centipede": 6.5,
+    "hush_moth": 5.84,
+    "brood_mother": 5.8,
+    "resin_beaver": 5.96,
+    "spore_mine": 6.3,
+    "smoke_nautilus": 5.72,
+    "bell_moth": 6.82,
+    "gear_rat": 5.4,
+    "ferry_limpet": 6.1,
+    "lens_magpie": 6.54,
+    "cargo_woodlouse": 6.46,
+    "relic_hound": 6.34,
+    "assassin": 5.1,
+    "chain_warden": 5.22,
+    "dread_whisperer": 4.44,
+    "grunt": 4.74,
+    "guardian": 6.28,
+    "hex_mage": 4.42,
+    "marksman": 5.46,
+    "plague_spitter": 4.48,
+    "war_caller": 4.26
+  },
+  "synergies": [
+    {
+      "id": "guard_battery",
+      "a": "shell_notary",
+      "b": "needle_organ",
+      "goal": "护盾保护贯穿射手",
+      "counter": "先消耗护盾或绕线",
+      "order": "先护卫后射击"
+    },
+    {
+      "id": "rage_flank",
+      "a": "war_drum_cricket",
+      "b": "stitch_flea",
+      "goal": "狂怒强化侧翼突袭",
+      "counter": "扰乱鼓手或封侧翼",
+      "order": "鼓蟋先于跳蚤"
+    },
+    {
+      "id": "hook_charge",
+      "a": "harpoon_worm",
+      "b": "cinder_ram",
+      "goal": "拉到六轴后冲锋",
+      "counter": "稳固或堵住拉拽路径",
+      "order": "先拉后冲"
+    },
+    {
+      "id": "mark_pack",
+      "a": "lantern_eel",
+      "b": "pack_jackal",
+      "goal": "易伤与孤立惩罚叠加",
+      "counter": "保持队形并消除易伤",
+      "order": "先标记后追猎"
+    },
+    {
+      "id": "heal_counter",
+      "a": "moss_nurse",
+      "b": "revenant_bell",
+      "goal": "治疗延长反击守卫存续",
+      "counter": "远程集火护士",
+      "order": "先反击架势后治疗"
+    },
+    {
+      "id": "root_siege",
+      "a": "web_widow",
+      "b": "siege_urchin",
+      "goal": "定身限制躲避蓄力射击",
+      "counter": "净化或切断射线",
+      "order": "定身与炮台释放相配"
+    },
+    {
+      "id": "wall_mortar",
+      "a": "coffin_slug",
+      "b": "mortar_morel",
+      "goal": "棺板封路限制炮区避让",
+      "counter": "破板或提前离区",
+      "order": "先预告后封路"
+    },
+    {
+      "id": "brood_chorus",
+      "a": "brood_mother",
+      "b": "chorus_polyp",
+      "goal": "新召唤物获得群体狂怒",
+      "counter": "先杀母体或珊瑚",
+      "order": "召唤后强化，召唤物下轮行动"
+    },
+    {
+      "id": "trap_isolate",
+      "a": "spore_mine",
+      "b": "pack_jackal",
+      "goal": "陷阱固定落单者供追猎",
+      "counter": "绕雷或击碎",
+      "order": "布雷后驱赶追击"
+    },
+    {
+      "id": "smoke_retreat",
+      "a": "smoke_nautilus",
+      "b": "ash_gecko",
+      "goal": "烟囊遮线保护撤步射手",
+      "counter": "贴近破烟或侧射",
+      "order": "先遮线后撤步"
+    },
+    {
+      "id": "clean_charge",
+      "a": "suture_orchid",
+      "b": "bore_boar",
+      "goal": "净化恢复突击者机动",
+      "counter": "双重控制或先杀兰花",
+      "order": "先解缚后突进"
+    },
+    {
+      "id": "push_zone",
+      "a": "bellows_toad",
+      "b": "bell_moth",
+      "goal": "推入固定预告危险区域",
+      "counter": "稳固或避开同向站位",
+      "order": "先预告后推，最后释放"
+    },
+    {
+      "id": "lens_sniper",
+      "a": "lens_magpie",
+      "b": "siege_urchin",
+      "goal": "旋转机关施压与狙击分工",
+      "counter": "守机关邻格并躲射线",
+      "order": "先夺控再锁定"
+    },
+    {
+      "id": "cargo_battery",
+      "a": "cargo_woodlouse",
+      "b": "mortar_morel",
+      "goal": "护送阻路迫使队伍停留炮区",
+      "counter": "击退拦货者并离开预告",
+      "order": "先阻路后预告"
+    }
+  ],
+  "encounters": [
+    {
+      "id": "n01",
+      "tier": "普通",
+      "chapter": 1,
+      "composition": [
+        {
+          "enemy_id": "cinder_ram",
+          "count": 1
+        },
+        {
+          "enemy_id": "blood_tick",
+          "count": 1
+        }
+      ],
+      "seed": 16000,
+      "description": "普通实验遭遇"
+    },
+    {
+      "id": "n02",
+      "tier": "普通",
+      "chapter": 1,
+      "composition": [
+        {
+          "enemy_id": "pack_jackal",
+          "count": 1
+        },
+        {
+          "enemy_id": "lantern_eel",
+          "count": 1
+        }
+      ],
+      "seed": 16001,
+      "description": "普通实验遭遇"
+    },
+    {
+      "id": "n03",
+      "tier": "普通",
+      "chapter": 1,
+      "composition": [
+        {
+          "enemy_id": "shell_notary",
+          "count": 1
+        },
+        {
+          "enemy_id": "needle_organ",
+          "count": 1
+        }
+      ],
+      "seed": 16002,
+      "description": "普通实验遭遇"
+    },
+    {
+      "id": "n04",
+      "tier": "普通",
+      "chapter": 1,
+      "composition": [
+        {
+          "enemy_id": "war_drum_cricket",
+          "count": 1
+        },
+        {
+          "enemy_id": "stitch_flea",
+          "count": 1
+        }
+      ],
+      "seed": 16003,
+      "description": "普通实验遭遇"
+    },
+    {
+      "id": "n05",
+      "tier": "普通",
+      "chapter": 2,
+      "composition": [
+        {
+          "enemy_id": "web_widow",
+          "count": 1
+        },
+        {
+          "enemy_id": "grave_mole",
+          "count": 1
+        },
+        {
+          "enemy_id": "lantern_eel",
+          "count": 1
+        }
+      ],
+      "seed": 16004,
+      "description": "普通实验遭遇"
+    },
+    {
+      "id": "n06",
+      "tier": "普通",
+      "chapter": 2,
+      "composition": [
+        {
+          "enemy_id": "moss_nurse",
+          "count": 1
+        },
+        {
+          "enemy_id": "gate_tortoise",
+          "count": 1
+        },
+        {
+          "enemy_id": "needle_organ",
+          "count": 1
+        }
+      ],
+      "seed": 16005,
+      "description": "普通实验遭遇"
+    },
+    {
+      "id": "n07",
+      "tier": "普通",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "revenant_bell",
+          "count": 1
+        },
+        {
+          "enemy_id": "moss_nurse",
+          "count": 1
+        },
+        {
+          "enemy_id": "clock_mantis",
+          "count": 1
+        },
+        {
+          "enemy_id": "spore_mine",
+          "count": 1
+        }
+      ],
+      "seed": 16006,
+      "description": "普通实验遭遇"
+    },
+    {
+      "id": "n08",
+      "tier": "普通",
+      "chapter": 4,
+      "composition": [
+        {
+          "enemy_id": "brood_mother",
+          "count": 1
+        },
+        {
+          "enemy_id": "chorus_polyp",
+          "count": 1
+        },
+        {
+          "enemy_id": "mortar_morel",
+          "count": 1
+        },
+        {
+          "enemy_id": "web_widow",
+          "count": 1
+        },
+        {
+          "enemy_id": "coffin_slug",
+          "count": 1
+        }
+      ],
+      "seed": 16007,
+      "description": "普通实验遭遇"
+    },
+    {
+      "id": "h01",
+      "tier": "高难",
+      "chapter": 2,
+      "composition": [
+        {
+          "enemy_id": "harpoon_worm",
+          "count": 1
+        },
+        {
+          "enemy_id": "cinder_ram",
+          "count": 1
+        },
+        {
+          "enemy_id": "suture_orchid",
+          "count": 1
+        }
+      ],
+      "seed": 16008,
+      "description": "高难实验遭遇"
+    },
+    {
+      "id": "h02",
+      "tier": "高难",
+      "chapter": 2,
+      "composition": [
+        {
+          "enemy_id": "ricochet_scarab",
+          "count": 1
+        },
+        {
+          "enemy_id": "quill_abbot",
+          "count": 1
+        },
+        {
+          "enemy_id": "rally_snail",
+          "count": 1
+        }
+      ],
+      "seed": 16009,
+      "description": "高难实验遭遇"
+    },
+    {
+      "id": "h03",
+      "tier": "高难",
+      "chapter": 2,
+      "composition": [
+        {
+          "enemy_id": "smoke_nautilus",
+          "count": 1
+        },
+        {
+          "enemy_id": "ash_gecko",
+          "count": 1
+        },
+        {
+          "enemy_id": "blood_tick",
+          "count": 1
+        }
+      ],
+      "seed": 16010,
+      "description": "高难实验遭遇"
+    },
+    {
+      "id": "h04",
+      "tier": "高难",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "coffin_slug",
+          "count": 1
+        },
+        {
+          "enemy_id": "mortar_morel",
+          "count": 1
+        },
+        {
+          "enemy_id": "torsion_centipede",
+          "count": 1
+        }
+      ],
+      "seed": 16011,
+      "description": "高难实验遭遇"
+    },
+    {
+      "id": "h05",
+      "tier": "高难",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "bellows_toad",
+          "count": 1
+        },
+        {
+          "enemy_id": "bell_moth",
+          "count": 1
+        },
+        {
+          "enemy_id": "grave_mole",
+          "count": 1
+        }
+      ],
+      "seed": 16012,
+      "description": "高难实验遭遇"
+    },
+    {
+      "id": "h06",
+      "tier": "高难",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "lens_magpie",
+          "count": 1
+        },
+        {
+          "enemy_id": "mirror_ferret",
+          "count": 1
+        },
+        {
+          "enemy_id": "hush_moth",
+          "count": 1
+        },
+        {
+          "enemy_id": "ferry_limpet",
+          "count": 1
+        }
+      ],
+      "seed": 16013,
+      "description": "高难实验遭遇"
+    },
+    {
+      "id": "e01",
+      "tier": "精英",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "revenant_bell",
+          "count": 1
+        },
+        {
+          "enemy_id": "moss_nurse",
+          "count": 1
+        },
+        {
+          "enemy_id": "clock_mantis",
+          "count": 1
+        },
+        {
+          "enemy_id": "lantern_eel",
+          "count": 1
+        }
+      ],
+      "seed": 16014,
+      "description": "精英实验遭遇"
+    },
+    {
+      "id": "e02",
+      "tier": "精英",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "siege_urchin",
+          "count": 1
+        },
+        {
+          "enemy_id": "web_widow",
+          "count": 1
+        },
+        {
+          "enemy_id": "shell_notary",
+          "count": 1
+        },
+        {
+          "enemy_id": "mask_leech",
+          "count": 1
+        }
+      ],
+      "seed": 16015,
+      "description": "精英实验遭遇"
+    },
+    {
+      "id": "e03",
+      "tier": "精英",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "brood_mother",
+          "count": 1
+        },
+        {
+          "enemy_id": "chorus_polyp",
+          "count": 1
+        },
+        {
+          "enemy_id": "resin_beaver",
+          "count": 1
+        },
+        {
+          "enemy_id": "needle_organ",
+          "count": 1
+        }
+      ],
+      "seed": 16016,
+      "description": "精英实验遭遇"
+    },
+    {
+      "id": "e04",
+      "tier": "精英",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "bore_boar",
+          "count": 1
+        },
+        {
+          "enemy_id": "suture_orchid",
+          "count": 1
+        },
+        {
+          "enemy_id": "war_drum_cricket",
+          "count": 1
+        },
+        {
+          "enemy_id": "pack_jackal",
+          "count": 1
+        }
+      ],
+      "seed": 16017,
+      "description": "精英实验遭遇"
+    },
+    {
+      "id": "e05",
+      "tier": "精英",
+      "chapter": 4,
+      "composition": [
+        {
+          "enemy_id": "cargo_woodlouse",
+          "count": 1
+        },
+        {
+          "enemy_id": "mortar_morel",
+          "count": 1
+        },
+        {
+          "enemy_id": "relic_hound",
+          "count": 1
+        },
+        {
+          "enemy_id": "hush_moth",
+          "count": 1
+        }
+      ],
+      "seed": 16018,
+      "description": "精英实验遭遇"
+    },
+    {
+      "id": "e06",
+      "tier": "精英",
+      "chapter": 4,
+      "composition": [
+        {
+          "enemy_id": "torsion_centipede",
+          "count": 1
+        },
+        {
+          "enemy_id": "bellows_toad",
+          "count": 1
+        },
+        {
+          "enemy_id": "ricochet_scarab",
+          "count": 1
+        },
+        {
+          "enemy_id": "mirror_ferret",
+          "count": 1
+        }
+      ],
+      "seed": 16019,
+      "description": "精英实验遭遇"
+    },
+    {
+      "id": "b01",
+      "tier": "Boss配套",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "gate_tortoise",
+          "count": 1
+        },
+        {
+          "enemy_id": "moss_nurse",
+          "count": 1
+        },
+        {
+          "enemy_id": "needle_organ",
+          "count": 1
+        },
+        {
+          "enemy_id": "quill_abbot",
+          "count": 1
+        },
+        {
+          "enemy_id": "gear_rat",
+          "count": 1
+        }
+      ],
+      "seed": 16020,
+      "description": "Boss配套实验遭遇"
+    },
+    {
+      "id": "b02",
+      "tier": "Boss配套",
+      "chapter": 3,
+      "composition": [
+        {
+          "enemy_id": "coffin_slug",
+          "count": 1
+        },
+        {
+          "enemy_id": "mortar_morel",
+          "count": 1
+        },
+        {
+          "enemy_id": "lens_magpie",
+          "count": 1
+        },
+        {
+          "enemy_id": "brood_mother",
+          "count": 1
+        },
+        {
+          "enemy_id": "chorus_polyp",
+          "count": 1
+        }
+      ],
+      "seed": 16021,
+      "description": "Boss配套实验遭遇"
+    },
+    {
+      "id": "b03",
+      "tier": "Boss配套",
+      "chapter": 4,
+      "composition": [
+        {
+          "enemy_id": "siege_urchin",
+          "count": 1
+        },
+        {
+          "enemy_id": "web_widow",
+          "count": 1
+        },
+        {
+          "enemy_id": "relic_hound",
+          "count": 1
+        },
+        {
+          "enemy_id": "cargo_woodlouse",
+          "count": 1
+        },
+        {
+          "enemy_id": "resin_beaver",
+          "count": 1
+        }
+      ],
+      "seed": 16022,
+      "description": "Boss配套实验遭遇"
+    }
+  ],
+  "profiles": [
+    {
+      "chapter": 1,
+      "normal_budget": [
+        10,
+        16
+      ],
+      "high_budget": [
+        16,
+        22
+      ],
+      "elite_budget": [
+        22,
+        30
+      ],
+      "boss_budget": [
+        30,
+        40
+      ],
+      "theme": "识别基础威胁与单协同"
+    },
+    {
+      "chapter": 2,
+      "normal_budget": [
+        16,
+        24
+      ],
+      "high_budget": [
+        18,
+        28
+      ],
+      "elite_budget": [
+        24,
+        34
+      ],
+      "boss_budget": [
+        32,
+        44
+      ],
+      "theme": "多职责与位置控制"
+    },
+    {
+      "chapter": 3,
+      "normal_budget": [
+        24,
+        34
+      ],
+      "high_budget": [
+        22,
+        32
+      ],
+      "elite_budget": [
+        26,
+        40
+      ],
+      "boss_budget": [
+        32,
+        48
+      ],
+      "theme": "支援链、蓄力与目标压力"
+    },
+    {
+      "chapter": 4,
+      "normal_budget": [
+        30,
+        42
+      ],
+      "high_budget": [
+        28,
+        40
+      ],
+      "elite_budget": [
+        28,
+        46
+      ],
+      "boss_budget": [
+        38,
+        56
+      ],
+      "theme": "可选组合核心挑战"
+    }
+  ],
+  "scope": "EXPERIMENTAL_ONLY",
+  "map_factor_default": 0,
+  "natural_balance_certified": false
+}

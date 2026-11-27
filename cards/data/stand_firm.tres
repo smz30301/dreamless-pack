@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://cards/card_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+effect_type = 6
+amount = 0
+status_id = "guard"
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2")
+effect_type = 6
+amount = 0
+status_id = "rooted"
+
+[resource]
+script = ExtResource("1")
+id = "stand_firm"
+display_name = "站稳"
+description = "自身\n护盾：下次减伤2\n定身：不可位移"
+ap_cost = 1
+range = 0
+target_type = 3
+allowed_character_id = ""
+require_push_destination = false
+effects = Array[ExtResource("2")]([SubResource("e0"), SubResource("e1")])
+setup_tags = Array[int]([0, 3, 16])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0, 7])

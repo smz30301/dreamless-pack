@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy_ability_data.gd" id="ability"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("effect")
+effect_type = 6
+amount = 0
+status_id = "rooted"
+
+[resource]
+script = ExtResource("ability")
+ability_id = "root_curse"
+ability_name = "束缚咒"
+cost = 1
+range = 3
+target_type = 0
+cooldown = 2
+intent_type = 4
+effects = Array[Resource]([SubResource("e0")])

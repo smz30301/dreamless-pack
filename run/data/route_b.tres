@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://run/run_definition_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+run_definition_id = "ROUTE_B"
+display_name = "阴影狩猎"
+battle_nodes = Array[String](["iron_wall", "nightmare_hunt", "kill_zone", "split_formation"])
+reward_after_battle = true
+final_node_index = 3

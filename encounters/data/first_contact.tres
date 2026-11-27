@@ -1,0 +1,27 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://encounters/encounter_data.gd" id="data"]
+[ext_resource type="Script" path="res://encounters/enemy_spawn_data.gd" id="spawn"]
+
+[sub_resource type="Resource" id="spawn_0"]
+script = ExtResource("spawn")
+enemy_type = "grunt"
+spawn_role = 0
+spawn_coordinate = Vector2i(7, 2)
+optional_level = 1
+
+[sub_resource type="Resource" id="spawn_1"]
+script = ExtResource("spawn")
+enemy_type = "grunt"
+spawn_role = 0
+spawn_coordinate = Vector2i(6, 3)
+optional_level = 1
+
+[resource]
+script = ExtResource("data")
+encounter_id = "first_contact"
+display_name = "初次接触"
+battlefield_id = "rect_expanded_arena"
+difficulty = 1
+enemy_spawns = Array[ExtResource("spawn")]([SubResource("spawn_0"), SubResource("spawn_1")])
+formation_id = "LINE"

@@ -1,0 +1,54 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+
+[sub_resource type="Resource" id="condition_0"]
+script = ExtResource("condition")
+condition_type = 1
+status_id = "vulnerable"
+threshold = 0
+read_timing = 1
+negate = false
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("effect")
+effect_type = 6
+status_id = "rooted"
+conditions = Array[ExtResource("condition")]([SubResource("condition_0")])
+
+[sub_resource type="Resource" id="condition_2"]
+script = ExtResource("condition")
+condition_type = 1
+status_id = "vulnerable"
+threshold = 0
+read_timing = 1
+negate = true
+
+[sub_resource type="Resource" id="effect_3"]
+script = ExtResource("effect")
+effect_type = 6
+status_id = "weak"
+conditions = Array[ExtResource("condition")]([SubResource("condition_2")])
+
+[resource]
+script = ExtResource("skill")
+id = "pin_down"
+display_name = "钉制"
+description = "对 3 格内可见敌人施加控制：行动开始时已有易伤则定身，否则施加虚弱；不造成伤害，也不移除易伤。"
+ap_cost = 1
+cooldown = 2
+range = 3
+target_type = 0
+requires_los = true
+require_effective_target = true
+skill_family = 5
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_1"), SubResource("effect_3")])
+setup_tags = Array[int]([2, 3])
+payoff_tags = Array[int]([1])
+package_tags = Array[int]([1, 4])
+

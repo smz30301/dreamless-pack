@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://sandbox/sandbox_scenario.gd" id="scenario"]
+[ext_resource type="Resource" path="res://characters/data/dog_a.tres" id="a"]
+[ext_resource type="Resource" path="res://characters/data/dog_b.tres" id="b"]
+
+[resource]
+script = ExtResource("scenario")
+scenario_name = "15 · 角色构筑实验室"
+description = "点击角色配置，选择 16 个普通模板、36 个技能中的 3 个和 16 个特质中的 1 个。四测试属性覆盖独立；协同观察与三选一仅为调试。应用后整局重启，切图保留配置，不修改正式资源。"
+default_battlefield_id = "compact_test_arena"
+player_setup = Array[Dictionary]([{"id":"DogA", "character":ExtResource("a"), "hex":Vector2i(2,2)}, {"id":"DogB", "character":ExtResource("b"), "hex":Vector2i(2,3)}])
+enemy_setup = Array[Dictionary]([{"id":"EnemyA", "enemy_type":"grunt", "hex":Vector2i(3,2)}])
+starting_deck = Array[String](["strike", "strike", "dash", "tactical_step", "shove", "first_aid", "heavy_bite", "heavy_bite", "stand_firm", "quick_shot", "quick_shot", "distracting_bark"])
+starting_hand = Array[String](["heavy_bite", "quick_shot", "stand_firm", "distracting_bark", "dash"])
+rng_seed = 64
+battlefield_setups = {"compact_test_arena": {"spawns":[Vector2i(2,2),Vector2i(2,3),Vector2i(3,2)]}, "expanded_tactical_arena": {"spawns":[Vector2i(3,3),Vector2i(3,4),Vector2i(4,3)]}}

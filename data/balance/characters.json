@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "group": "characters",
+  "roots": [
+    {
+      "id": "DOG_A",
+      "path": "res://characters/data/dog_a.tres"
+    },
+    {
+      "id": "DOG_B",
+      "path": "res://characters/data/dog_b.tres"
+    },
+    {
+      "id": "TIANYUAN_HOUND",
+      "path": "res://characters/data/tianyuan_hound.tres"
+    },
+    {
+      "id": "GERMAN_SHEPHERD",
+      "path": "res://characters/data/german_shepherd.tres"
+    },
+    {
+      "id": "BORDER_COLLIE",
+      "path": "res://characters/data/border_collie.tres"
+    },
+    {
+      "id": "GREYHOUND",
+      "path": "res://characters/data/greyhound.tres"
+    },
+    {
+      "id": "LABRADOR",
+      "path": "res://characters/data/labrador.tres"
+    },
+    {
+      "id": "GOLDEN_RETRIEVER",
+      "path": "res://characters/data/golden_retriever.tres"
+    },
+    {
+      "id": "CORGI",
+      "path": "res://characters/data/corgi.tres"
+    },
+    {
+      "id": "POODLE",
+      "path": "res://characters/data/poodle.tres"
+    },
+    {
+      "id": "HUSKY",
+      "path": "res://characters/data/husky.tres"
+    },
+    {
+      "id": "BEAGLE",
+      "path": "res://characters/data/beagle.tres"
+    },
+    {
+      "id": "JACK_RUSSELL",
+      "path": "res://characters/data/jack_russell.tres"
+    },
+    {
+      "id": "SHIBA",
+      "path": "res://characters/data/shiba.tres"
+    },
+    {
+      "id": "SCHNAUZER",
+      "path": "res://characters/data/schnauzer.tres"
+    },
+    {
+      "id": "DOBERMAN",
+      "path": "res://characters/data/doberman.tres"
+    },
+    {
+      "id": "HEAVY_MASTIFF",
+      "path": "res://characters/special/data/heavy_mastiff.tres"
+    },
+    {
+      "id": "KILLER_HOUND",
+      "path": "res://characters/special/data/killer_hound.tres"
+    },
+    {
+      "id": "massive_frame",
+      "path": "res://characters/special/rules/massive_frame.tres"
+    },
+    {
+      "id": "sluggish_frame",
+      "path": "res://characters/special/rules/sluggish_frame.tres"
+    },
+    {
+      "id": "heavy_appetite",
+      "path": "res://characters/special/rules/heavy_appetite.tres"
+    },
+    {
+      "id": "run_bound_only",
+      "path": "res://characters/special/rules/run_bound_only.tres"
+    },
+    {
+      "id": "blood_scent",
+      "path": "res://characters/special/rules/blood_scent.tres"
+    },
+    {
+      "id": "predatory_instinct",
+      "path": "res://characters/special/rules/predatory_instinct.tres"
+    },
+    {
+      "id": "low_food_predatory_trigger",
+      "path": "res://characters/special/rules/low_food_predatory_trigger.tres"
+    }
+  ],
+  "resources": [
+    {
+      "path": "res://characters/data/beagle.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/beagle_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 10,
+        "attack_power": 5,
+        "agility": 6,
+        "spell_power": 2,
+        "composure": 4
+      }
+    },
+    {
+      "path": "res://characters/data/border_collie.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/border_collie_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 10,
+        "attack_power": 3,
+        "agility": 6,
+        "spell_power": 5,
+        "composure": 6
+      }
+    },
+    {
+      "path": "res://characters/data/corgi.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/corgi_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 13,
+        "attack_power": 4,
+        "agility": 3,
+        "spell_power": 3,
+        "composure": 6
+      }
+    },
+    {
+      "path": "res://characters/data/doberman.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/doberman_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 12,
+        "attack_power": 6,
+        "agility": 6,
+        "spell_power": 1,
+        "composure": 3
+      }
+    },
+    {
+      "path": "res://characters/data/dog_a.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/dog_a_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 12,
+        "attack_power": 4,
+        "agility": 4,
+        "spell_power": 0,
+        "composure": 0
+      }
+    },
+    {
+      "path": "res://characters/data/dog_b.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 2,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/dog_b_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 8,
+        "attack_power": 2,
+        "agility": 6,
+        "spell_power": 0,
+        "composure": 0
+      }
+    },
+    {
+      "path": "res://characters/data/german_shepherd.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/german_shepherd_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 15,
+        "attack_power": 5,
+        "agility": 4,
+        "spell_power": 1,
+        "composure": 5
+      }
+    },
+    {
+      "path": "res://characters/data/golden_retriever.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 2,
+        "attack_range": 2,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/golden_retriever_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 13,
+        "attack_power": 3,
+        "agility": 4,
+        "spell_power": 5,
+        "composure": 8
+      }
+    },
+    {
+      "path": "res://characters/data/greyhound.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/greyhound_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 8,
+        "attack_power": 3,
+        "agility": 8,
+        "spell_power": 1,
+        "composure": 3
+      }
+    },
+    {
+      "path": "res://characters/data/husky.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/husky_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 16,
+        "attack_power": 5,
+        "agility": 5,
+        "spell_power": 1,
+        "composure": 1
+      }
+    },
+    {
+      "path": "res://characters/data/jack_russell.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/jack_russell_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 9,
+        "attack_power": 6,
+        "agility": 7,
+        "spell_power": 1,
+        "composure": 2
+      }
+    },
+    {
+      "path": "res://characters/data/labrador.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/labrador_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 14,
+        "attack_power": 3,
+        "agility": 3,
+        "spell_power": 4,
+        "composure": 7
+      }
+    },
+    {
+      "path": "res://characters/data/poodle.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 2,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/poodle_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 9,
+        "attack_power": 2,
+        "agility": 5,
+        "spell_power": 8,
+        "composure": 7
+      }
+    },
+    {
+      "path": "res://characters/data/schnauzer.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 2,
+        "attack_range": 2,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/schnauzer_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 11,
+        "attack_power": 3,
+        "agility": 4,
+        "spell_power": 6,
+        "composure": 6
+      }
+    },
+    {
+      "path": "res://characters/data/shiba.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/shiba_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 11,
+        "attack_power": 5,
+        "agility": 5,
+        "spell_power": 3,
+        "composure": 5
+      }
+    },
+    {
+      "path": "res://characters/data/tianyuan_hound.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 2,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/data/tianyuan_hound_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 12,
+        "attack_power": 4,
+        "agility": 4,
+        "spell_power": 4,
+        "composure": 4
+      }
+    },
+    {
+      "path": "res://characters/special/data/heavy_mastiff.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 1,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/special/data/heavy_mastiff_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 50,
+        "attack_power": 5,
+        "agility": 1,
+        "spell_power": 0,
+        "composure": 8
+      }
+    },
+    {
+      "path": "res://characters/special/data/killer_hound.tres",
+      "script": "res://characters/character_data.gd",
+      "values": {
+        "max_ap": 3,
+        "move_range": 3,
+        "attack_range": 1,
+        "attack_ap_cost": 1
+      }
+    },
+    {
+      "path": "res://characters/special/data/killer_hound_stats.tres",
+      "script": "res://characters/character_stats_data.gd",
+      "values": {
+        "max_hp": 10,
+        "attack_power": 8,
+        "agility": 8,
+        "spell_power": 0,
+        "composure": 1
+      }
+    },
+    {
+      "path": "res://characters/special/rules/heavy_appetite.tres",
+      "script": "res://characters/special/special_rule_data.gd",
+      "values": {
+        "parameters.food_consumption_multiplier": 3.0
+      }
+    },
+    {
+      "path": "res://characters/special/rules/predatory_instinct.tres",
+      "script": "res://characters/special/special_rule_data.gd",
+      "values": {
+        "parameters.stress_threshold": 4
+      }
+    },
+    {
+      "path": "res://characters/special/rules/sluggish_frame.tres",
+      "script": "res://characters/special/special_rule_data.gd",
+      "values": {
+        "parameters.move_range": 1,
+        "parameters.agility": 1
+      }
+    }
+  ],
+  "generation": {
+    "version": 1,
+    "minimum": [
+      8,
+      2,
+      3,
+      0,
+      0
+    ],
+    "maximum": [
+      16,
+      6,
+      8,
+      8,
+      8
+    ],
+    "minimum_budget": 48,
+    "maximum_budget": 52,
+    "weight_scale": 64,
+    "budget_weights": [
+      1,
+      3,
+      2,
+      2,
+      2
+    ],
+    "movement_weight": 5,
+    "range_weight": 5,
+    "base_movement": 2,
+    "base_range": 1,
+    "calm_thresholds": [
+      [
+        5,
+        2
+      ],
+      [
+        8,
+        4
+      ]
+    ]
+  },
+  "generation_archives": []
+}

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 10
+
+[resource]
+script = ExtResource("skill")
+id = "phase_exchange"
+display_name = "相位互换"
+description = "与 3 格内可见队友原子交换位置；按自身、目标的稳定顺序分别结算落点地形。任何一方定身时不可用，不能选择自身。"
+ap_cost = 1
+cooldown = 2
+range = 3
+target_type = 1
+allow_self = false
+requires_los = true
+require_effective_target = true
+skill_family = 3
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0")])
+setup_tags = Array[int]([9])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([2, 6])
+

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://sandbox/sandbox_scenario.gd" id="scenario"]
+[ext_resource type="Resource" path="res://characters/data/dog_a.tres" id="a"]
+[ext_resource type="Resource" path="res://characters/data/dog_b.tres" id="b"]
+
+[resource]
+script = ExtResource("scenario")
+scenario_name = "13 · 范围压力实验室"
+description = "聚集／分散按钮会完整重开。腐疫喷吐只影响小狗，范围预览来自相同半径规则；分散后命中人数下降。"
+default_battlefield_id = "compact_test_arena"
+player_setup = Array[Dictionary]([{"id":"DogA","character":ExtResource("a"),"hex":Vector2i(2,2)},{"id":"DogB","character":ExtResource("b"),"hex":Vector2i(2,3)}])
+enemy_setup = Array[Dictionary]([{"id":"Spitter","enemy_type":"plague_spitter","hex":Vector2i(5,2)}])
+starting_deck = Array[String](["strike","strike","dash","tactical_step","shove","first_aid","heavy_bite","heavy_bite","stand_firm","quick_shot","quick_shot","distracting_bark"])
+starting_hand = Array[String](["heavy_bite","quick_shot","stand_firm","distracting_bark","dash"])
+rng_seed = 64
+battlefield_setups = {"compact_test_arena":{"spawns":[Vector2i(2,2),Vector2i(2,3),Vector2i(5,2)],"split_spawns":[Vector2i(2,2),Vector2i(2,5),Vector2i(5,2)],"terrain":{Vector2i(4,2):"floor"},"objects":[]},"expanded_tactical_arena":{"spawns":[Vector2i(3,3),Vector2i(3,4),Vector2i(6,3)],"split_spawns":[Vector2i(3,3),Vector2i(3,6),Vector2i(6,3)],"terrain":{Vector2i(5,3):"floor",Vector2i(6,3):"floor"},"objects":[]}}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy_ability_data.gd" id="ability"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 2
+
+[resource]
+script = ExtResource("ability")
+ability_id = "basic_strike"
+ability_kind = 1
+ability_name = "普通攻击"
+cost = 1
+range = 1
+target_type = 0
+cooldown = 0
+intent_type = 1
+effects = Array[Resource]([SubResource("e0")])

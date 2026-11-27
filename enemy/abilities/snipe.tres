@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy_ability_data.gd" id="ability"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 5
+
+[resource]
+script = ExtResource("ability")
+ability_id = "snipe"
+ability_name = "狙击"
+range = 6
+cooldown = 0
+intent_type = 7
+requires_los = true
+effects = Array[Resource]([SubResource("e0")])

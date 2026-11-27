@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_war_drum_cricket.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "war_drum_cricket"
+ecology_id = "war_drum_cricket"
+display_name = "征兵鼓蟋"
+role = 4
+marker = "E2"
+max_hp = 8
+speed = 8
+move_range = 3
+attack_range = 3
+attack_damage = 1
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_war_drum_cricket"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

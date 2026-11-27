@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "threshold": 100,
+  "death_threshold": 200,
+  "virtue_chance": 25,
+  "virtue_recovery": 50,
+  "virtues": [
+    {
+      "id": "stalwart",
+      "name": "坚毅",
+      "attack": 2,
+      "stress_resist": 30,
+      "team_calm": 5,
+      "unique": "guard",
+      "text": "攻击 +2，精神抗性 +30%；触发时全队压力 −5；戒备护盾 +2。"
+    },
+    {
+      "id": "tenacious",
+      "name": "顽强",
+      "attack": 2,
+      "stress_resist": 30,
+      "team_calm": 5,
+      "unique": "regen",
+      "text": "攻击 +2，精神抗性 +30%；触发时全队压力 −5；每个自身回合开始恢复 2 生命。"
+    },
+    {
+      "id": "inspiring",
+      "name": "鼓舞",
+      "attack": 2,
+      "stress_resist": 30,
+      "team_calm": 5,
+      "unique": "aura",
+      "text": "攻击 +2，精神抗性 +30%；触发时全队压力 −5；存活时全队普攻与技能伤害 +1。"
+    }
+  ],
+  "afflictions": [
+    {
+      "id": "selfish",
+      "name": "自私",
+      "attack": -2,
+      "stress_resist": -25,
+      "team_calm": -5,
+      "unique": "refuse",
+      "text": "攻击 −2，精神抗性 −25%；触发时全队压力 +5；拒绝队友的治疗与增益。"
+    },
+    {
+      "id": "fearful",
+      "name": "恐惧",
+      "attack": -2,
+      "stress_resist": -25,
+      "team_calm": -5,
+      "unique": "dread",
+      "text": "攻击 −2，精神抗性 −25%；触发时全队压力 +5；每个自身回合开始 +3 压力。"
+    },
+    {
+      "id": "hysterical",
+      "name": "慌乱",
+      "attack": -2,
+      "stress_resist": -25,
+      "team_calm": -5,
+      "unique": "frenzy",
+      "text": "攻击 −2，精神抗性 −25%；触发时全队压力 +5；每个自身回合少恢复 1 AP。"
+    }
+  ]
+}

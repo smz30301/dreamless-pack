@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://sandbox/sandbox_scenario.gd" id="scenario"]
+[ext_resource type="Resource" path="res://characters/special/data/heavy_mastiff.tres" id="special"]
+[ext_resource type="Resource" path="res://characters/data/dog_a.tres" id="ally"]
+
+[resource]
+script = ExtResource("scenario")
+scenario_name = "16 · 特殊角色实验室"
+description = "SPECIAL 使用固定属性、固定技能和公开负面。特殊角色配置提供铁钩、伤害+推开、猛撞及血猎犬压力/站位测试；切换角色、地图或遭遇后整局重启，保留调试选择。"
+default_battlefield_id = "rect_compact_arena"
+supported_battlefields = Array[String](["rect_compact_arena", "rect_expanded_arena"])
+player_setup = Array[Dictionary]([{"id":"SpecialDog", "character":ExtResource("special"), "hex":Vector2i(0,3)}, {"id":"DogA", "character":ExtResource("ally"), "hex":Vector2i(0,2)}])
+enemy_setup = Array[Dictionary]([{"id":"EnemyA", "enemy_type":"chain_warden", "hex":Vector2i(2,3)}])
+starting_deck = Array[String](["strike", "strike", "dash", "tactical_step", "shove", "first_aid", "heavy_bite", "heavy_bite", "stand_firm", "quick_shot", "quick_shot", "distracting_bark"])
+starting_hand = Array[String](["heavy_bite", "quick_shot", "stand_firm", "distracting_bark", "first_aid"])
+rng_seed = 64

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="trait"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+
+[sub_resource type="Resource" id="successful_card_this_turn"]
+script = ExtResource("condition")
+condition_type = 14
+read_timing = 0
+
+[resource]
+script = ExtResource("trait")
+trait_id = "tactical_relay"
+display_name = "战术接力"
+description = "每次自身回合成功使用卡牌后，下一次含伤害、治疗或减压效果的主动技能，其全部这些数字效果 +1；同次范围行动所有目标共享加成，行动结束只消耗一次。卡牌本身、取消和非法操作不触发。"
+trait_family = 6
+availability_scope = 0
+trigger_type = 14
+once_scope = 1
+source_types = Array[String](["SKILL"])
+conditions = Array[ExtResource("condition")]([SubResource("successful_card_this_turn")])
+modifier_data = {"active_numeric_bonus": 1}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([16])
+package_tags = Array[int]([7])

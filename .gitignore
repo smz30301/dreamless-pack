@@ -1,0 +1,39 @@
+# Godot 4+
+.godot/
+/android/
+.ds_backup/
+
+# 导出与构建产物
+export/
+build/
+*.exe
+*.pck
+*.zip
+
+# Python 缓存（tools/）
+__pycache__/
+*.pyc
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
+
+# 内部维护报告
+BACKUP_CLEANUP_REPORT.md
+
+# 导出预设可能含本地绝对路径；需要提交时先脱敏
+export_presets.cfg
+
+# 第三方编辑器插件：Funplay MCP
+# 仓库内没有它的分发许可文件。
+# 私有仓库：可以保留注释，把插件一起提交，工程开箱即用。
+# 公开仓库：取消下面这行注释，并删除 project.godot 的 [editor_plugins] 段。
+# addons/funplay_mcp/

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="3"]
+[sub_resource type="Resource" id="damage"]
+script = ExtResource("2")
+effect_type = 0
+amount = 2
+[sub_resource type="Resource" id="pattern"]
+script = ExtResource("3")
+kind = 1
+radius = 1
+length = 3
+[resource]
+script = ExtResource("1")
+id = "ground_slam_test"
+display_name = "地面猛击"
+description = "沙盒测试：敌方伤害2。点击自身，影响周围1格。"
+ap_cost = 2
+cooldown = 0
+range = 1
+target_type = 3
+requires_los = false
+target_pattern = SubResource("pattern")
+allowed_character_id = "DOG_A"
+sandbox_only = true
+availability_scope = 2
+effects = Array[ExtResource("2")]([SubResource("damage")])

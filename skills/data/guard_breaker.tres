@@ -1,0 +1,52 @@
+[gd_resource type="Resource" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/scaling_term_data.gd" id="term"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+
+[sub_resource type="Resource" id="term_0"]
+script = ExtResource("term")
+stat_type = 2
+coefficient = 0.5
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 2
+scaling_terms = Array[ExtResource("term")]([SubResource("term_0")])
+
+[sub_resource type="Resource" id="condition_2"]
+script = ExtResource("condition")
+condition_type = 1
+status_id = "guard"
+threshold = 0
+read_timing = 1
+negate = false
+
+[sub_resource type="Resource" id="effect_3"]
+script = ExtResource("effect")
+effect_type = 6
+status_id = "vulnerable"
+conditions = Array[ExtResource("condition")]([SubResource("condition_2")])
+
+[resource]
+script = ExtResource("skill")
+id = "guard_breaker"
+display_name = "破阵击"
+description = "对相邻敌人造成基础 2 + 向下取整（0.5 × 攻击力）的直接伤害。行动开始时目标有护盾：伤害仍正常扣除护盾，目标存活后获得易伤。"
+ap_cost = 1
+cooldown = 2
+range = 1
+target_type = 0
+requires_los = true
+require_effective_target = true
+skill_family = 1
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_1"), SubResource("effect_3")])
+setup_tags = Array[int]([1, 6])
+payoff_tags = Array[int]([1, 15])
+package_tags = Array[int]([0, 1, 7])
+

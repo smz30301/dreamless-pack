@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/root_curse.tres" id="root_curse"]
+[ext_resource type="Resource" path="res://enemy/abilities/hex.tres" id="hex"]
+
+[ext_resource type="Resource" path="res://enemy/priority_rules/highest_ap.tres" id="priority_highest_ap"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/damage_tiebreak.tres" id="priority_damage_tiebreak"]
+
+[resource]
+script = ExtResource("data")
+enemy_id = "hex_mage"
+display_name = "咒术法师"
+role = 3
+marker = "H"
+max_hp = 10
+speed = 5
+move_range = 2
+attack_range = 4
+attack_damage = 0
+abilities = Array[Resource]([ExtResource("root_curse"), ExtResource("hex")])
+intent_priority = Array[String](["root_curse", "hex"])
+player_target_rules = Array[Resource]([ExtResource("priority_highest_ap"), ExtResource("priority_damage_tiebreak")])
+preferred_spawn_role = 1

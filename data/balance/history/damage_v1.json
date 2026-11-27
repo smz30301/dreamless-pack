@@ -1,0 +1,140 @@
+{
+  "damage_rules_version": 1,
+  "formulas": {
+    "res://cards/data/strike.tres::e0": {
+      "formula_type": "fixed",
+      "base_damage": 4,
+      "scaling": {}
+    },
+    "res://cards/data/heavy_bite.tres::e0": {
+      "formula_type": "fixed",
+      "base_damage": 3,
+      "scaling": {}
+    },
+    "res://cards/data/quick_shot.tres::e0": {
+      "formula_type": "fixed",
+      "base_damage": 2,
+      "scaling": {}
+    },
+    "res://skills/data/battering_ram.tres::e0": {
+      "formula_type": "fixed",
+      "base_damage": 2,
+      "scaling": {}
+    },
+    "res://skills/data/heavy_blow.tres::effect_0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 3,
+      "scaling": {
+        "attack_power": 0.5
+      }
+    },
+    "res://skills/data/cleave.tres::effect_0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "attack_power": 0.5
+      }
+    },
+    "res://skills/data/backstab.tres::effect_0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "attack_power": 0.5,
+        "agility": 0.5
+      }
+    },
+    "res://skills/data/pounce.tres::effect_1": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "attack_power": 0.25,
+        "agility": 0.5
+      }
+    },
+    "res://skills/data/execute.tres::effect_0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 2,
+      "scaling": {
+        "attack_power": 0.75
+      }
+    },
+    "res://skills/data/arcane_bolt.tres::effect_0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 2,
+      "scaling": {
+        "spell_power": 0.75
+      }
+    },
+    "res://skills/data/gravity_grip.tres::effect_0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "spell_power": 0.5
+      }
+    },
+    "res://skills/data/arcane_burst.tres::effect_0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "spell_power": 0.5
+      }
+    },
+    "res://skills/data/shield_bash.tres::effect_2": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "attack_power": 0.5
+      }
+    },
+    "res://skills/data/guard_breaker.tres::effect_1": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 2,
+      "scaling": {
+        "attack_power": 0.5
+      }
+    },
+    "res://skills/data/follow_through.tres::effect_2": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 2,
+      "scaling": {
+        "attack_power": 0.5
+      }
+    },
+    "res://skills/data/overrun.tres::effect_1": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 3,
+      "scaling": {
+        "attack_power": 0.5
+      }
+    },
+    "res://skills/data/ambush.tres::effect_3": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "attack_power": 0.5,
+        "agility": 0.25
+      }
+    },
+    "res://skills/data/hamstring.tres::effect_1": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "attack_power": 0.5
+      }
+    },
+    "res://skills/data/chain_spark.tres::effect_1": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 2,
+      "scaling": {
+        "spell_power": 0.5
+      }
+    },
+    "res://skills/data/chain_spark.tres::effect_3": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "spell_power": 0.25
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/scaling_term_data.gd" id="term"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+
+[sub_resource type="Resource" id="term_0"]
+script = ExtResource("term")
+stat_type = 2
+coefficient = 0.5
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 3
+scaling_terms = Array[ExtResource("term")]([SubResource("term_0")])
+
+[sub_resource type="Resource" id="condition_2"]
+script = ExtResource("condition")
+condition_type = 15
+status_id = ""
+threshold = 0
+read_timing = 0
+negate = false
+
+[sub_resource type="Resource" id="effect_3"]
+script = ExtResource("effect")
+effect_type = 12
+recipient = 1
+conditions = Array[ExtResource("condition")]([SubResource("condition_2")])
+
+[sub_resource type="Resource" id="condition_4"]
+script = ExtResource("condition")
+condition_type = 16
+status_id = ""
+threshold = 0
+read_timing = 0
+negate = false
+
+[sub_resource type="Resource" id="effect_5"]
+script = ExtResource("effect")
+effect_type = 6
+recipient = 1
+status_id = "guard"
+conditions = Array[ExtResource("condition")]([SubResource("condition_4")])
+
+[resource]
+script = ExtResource("skill")
+id = "overrun"
+display_name = "越阵"
+description = "对相邻敌人造成基础 3 + 向下取整（0.5 × 攻击力）的直接伤害。本行动击杀目标后，若其原格仍合法则移动进入并获得护盾；推进失败不撤销击杀。"
+ap_cost = 2
+cooldown = 3
+range = 1
+target_type = 0
+requires_los = true
+require_all_effects = false
+require_effective_target = true
+skill_family = 1
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_1"), SubResource("effect_3"), SubResource("effect_5")])
+setup_tags = Array[int]([0, 4, 6, 9])
+payoff_tags = Array[int]([1, 15])
+package_tags = Array[int]([0, 1, 2, 7])
+

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/hook.tres" id="hook"]
+[ext_resource type="Resource" path="res://enemy/abilities/shackles.tres" id="shackles"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/hazard_pull_value.tres" id="p_hazard_pull_value"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/melee_ally_proximity_after_move.tres" id="p_melee_ally_proximity_after_move"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="p_nearest"]
+
+[ext_resource type="Resource" path="res://enemy/abilities/basic_strike.tres" id="basic_strike"]
+
+[resource]
+script = ExtResource("data")
+enemy_id = "chain_warden"
+display_name = "锁链看守"
+role = 6
+marker = "C"
+max_hp = 14
+speed = 3
+move_range = 2
+attack_range = 1
+attack_damage = 2
+abilities = Array[Resource]([ExtResource("hook"), ExtResource("shackles"), ExtResource("basic_strike")])
+intent_priority = Array[String](["hook", "shackles", "basic_strike"])
+player_target_rules = Array[Resource]([ExtResource("p_hazard_pull_value"), ExtResource("p_melee_ally_proximity_after_move"), ExtResource("p_nearest")])
+preferred_spawn_role = 1

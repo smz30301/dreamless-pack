@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy_ability_data.gd" id="ability"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("effect")
+effect_type = 5
+amount = 0
+distance = 2
+
+[resource]
+script = ExtResource("ability")
+ability_id = "hook"
+ability_name = "铁钩"
+range = 3
+cooldown = 0
+intent_type = 4
+requires_los = true
+effects = Array[Resource]([SubResource("e0")])

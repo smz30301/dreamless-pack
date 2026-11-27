@@ -1,0 +1,38 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+[ext_resource type="Script" path="res://combat/scaling_term_data.gd" id="3"]
+
+[sub_resource type="Resource" id="term_0_0"]
+script = ExtResource("3")
+stat_type = 4
+coefficient = 0.5
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("2")
+effect_type = 0
+amount = 1
+scaling_terms = Array[ExtResource("3")]([SubResource("term_0_0")])
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("2")
+effect_type = 5
+distance = 1
+
+[resource]
+script = ExtResource("1")
+id = "gravity_grip"
+display_name = "引力牵引"
+description = "对 3 格内可见敌人造成直接伤害：基础 1，加上向下取整的 0.5 × 法术强度；随后尝试拉近 1 格。拉拽受阻或目标定身时，伤害仍正常结算。"
+ap_cost = 1
+cooldown = 2
+range = 3
+target_type = 0
+skill_family = 3
+allowed_character_id = ""
+require_effective_target = true
+require_all_effects = false
+effects = Array[ExtResource("2")]([SubResource("effect_0"), SubResource("effect_1")])
+setup_tags = Array[int]([5, 6, 9])
+payoff_tags = Array[int]([1, 15, 17])
+package_tags = Array[int]([1, 3, 6, 7])

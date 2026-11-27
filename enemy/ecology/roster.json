@@ -1,0 +1,1457 @@
+{
+  "version": 1,
+  "enemies": [
+    {
+      "id": "cinder_ram",
+      "name": "炉灰冲角羊",
+      "english": "Cinder Ram",
+      "category": "A",
+      "hp": 12,
+      "attack": 3,
+      "speed": 6,
+      "move": 3,
+      "range": 1,
+      "selector": "lane",
+      "action": "charge",
+      "skill": "冲角突进",
+      "commands": [
+        "advance",
+        "damage",
+        "push"
+      ],
+      "description": "沿合法路径接近后冲撞并击退",
+      "concept": "角中塞满炉灰的无毛羊；沿直线冲撞并推开目标",
+      "counter": "错开六轴或定身，冲锋不能穿过占位",
+      "partners": [
+        "harpoon_worm"
+      ],
+      "chapters": [
+        1,
+        2
+      ],
+      "tier": "普通",
+      "cooldown": 2,
+      "power": 3,
+      "distance": 1,
+      "threat": 6.04,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "blood_tick",
+      "name": "饥账血蜱",
+      "english": "Blood Tick",
+      "category": "A",
+      "hp": 8,
+      "attack": 2,
+      "speed": 7,
+      "move": 3,
+      "range": 1,
+      "selector": "wounded",
+      "action": "drain",
+      "skill": "催账吸血",
+      "commands": [
+        "damage",
+        "drain"
+      ],
+      "description": "造成实际伤害后等量回复自身",
+      "concept": "背着欠条的血蜱；攻击残血目标并按实际伤害吸血",
+      "counter": "护盾降低吸血量，先集火脆弱本体",
+      "partners": [
+        "moss_nurse"
+      ],
+      "chapters": [
+        1,
+        2
+      ],
+      "tier": "普通",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 4.98,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "pack_jackal",
+      "name": "裂笑豺",
+      "english": "Grinning Jackal",
+      "category": "A",
+      "hp": 9,
+      "attack": 2,
+      "speed": 7,
+      "move": 3,
+      "range": 1,
+      "selector": "isolated",
+      "action": "isolate",
+      "skill": "孤身罚款",
+      "commands": [
+        "isolated_damage"
+      ],
+      "description": "目标无相邻同伴时额外伤害",
+      "concept": "裂嘴地豺；对没有相邻伙伴的目标施加额外伤害",
+      "counter": "保持相邻编队，不能只堆单体防御",
+      "partners": [
+        "web_widow"
+      ],
+      "chapters": [
+        1,
+        2
+      ],
+      "tier": "普通",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.1,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "bore_boar",
+      "name": "钻鼻疣猪",
+      "english": "Bore Boar",
+      "category": "A",
+      "hp": 14,
+      "attack": 3,
+      "speed": 4,
+      "move": 3,
+      "range": 1,
+      "selector": "lane",
+      "action": "trample",
+      "skill": "钻道践踏",
+      "commands": [
+        "trample"
+      ],
+      "description": "直线逐格移动并攻击线上的玩家",
+      "concept": "鼻端是报废钻头；沿可达直线穿刺路径上的玩家",
+      "counter": "离开轴线、用障碍截断直道",
+      "partners": [
+        "resin_beaver"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "高难",
+      "cooldown": 2,
+      "power": 3,
+      "distance": 1,
+      "threat": 6.04,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "grave_mole",
+      "name": "换班墓鼹",
+      "english": "Grave Mole",
+      "category": "A",
+      "hp": 10,
+      "attack": 2,
+      "speed": 8,
+      "move": 4,
+      "range": 1,
+      "selector": "moved",
+      "action": "pursuit",
+      "skill": "换班追袭",
+      "commands": [
+        "advance",
+        "damage"
+      ],
+      "description": "接近已移动目标后攻击",
+      "concept": "戴旧矿工帽的鼹鼠；追逐本轮主动移动最多者并攻击",
+      "counter": "停步防守可改变其优先目标，定身阻止追击",
+      "partners": [
+        "bell_moth"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "高难",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.34,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "shell_notary",
+      "name": "甲壳公证蟹",
+      "english": "Shell Notary",
+      "category": "B",
+      "hp": 18,
+      "attack": 2,
+      "speed": 3,
+      "move": 2,
+      "range": 1,
+      "selector": "ally_core",
+      "action": "guard_link",
+      "skill": "公证护卫",
+      "commands": [
+        "guard",
+        "brace"
+      ],
+      "description": "给关键友军护盾及稳固",
+      "concept": "甲壳盖满公章；护盾和稳固优先保护组合核心",
+      "counter": "先消耗护盾或用扰乱，绕开它攻击其他目标",
+      "partners": [
+        "lantern_eel"
+      ],
+      "chapters": [
+        1,
+        2
+      ],
+      "tier": "普通",
+      "cooldown": 1,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.7,
+      "role": 1,
+      "target_ally": true
+    },
+    {
+      "id": "revenant_bell",
+      "name": "回敬丧钟",
+      "english": "Revenant Bell",
+      "category": "B",
+      "hp": 16,
+      "attack": 2,
+      "speed": 3,
+      "move": 1,
+      "range": 1,
+      "selector": "nearest",
+      "action": "counter",
+      "skill": "回敬架势",
+      "commands": [
+        "self_guard",
+        "counter"
+      ],
+      "description": "自身护盾并预告一次近战反击",
+      "concept": "四足铜钟；预告反击架势，仅对下一次相邻直接攻击反击一次",
+      "counter": "使用远程或环境伤害，先扰乱再近战",
+      "partners": [
+        "moss_nurse"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "精英",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.46,
+      "role": 1,
+      "target_ally": false
+    },
+    {
+      "id": "gate_tortoise",
+      "name": "关隘石龟",
+      "english": "Gate Tortoise",
+      "category": "B",
+      "hp": 20,
+      "attack": 2,
+      "speed": 2,
+      "move": 1,
+      "range": 1,
+      "selector": "choke",
+      "action": "bastion",
+      "skill": "关隘拒止",
+      "commands": [
+        "push",
+        "self_guard"
+      ],
+      "description": "击退邻敌并护盾自身",
+      "concept": "背负断门的石龟；守窄路，推退邻敌并给自己护盾",
+      "counter": "从宽路绕行或先消耗护盾再位移",
+      "partners": [
+        "needle_organ"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "tier": "高难",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.82,
+      "role": 1,
+      "target_ally": false
+    },
+    {
+      "id": "quill_abbot",
+      "name": "刺冠修士",
+      "english": "Quill Abbot",
+      "category": "B",
+      "hp": 15,
+      "attack": 1,
+      "speed": 4,
+      "move": 2,
+      "range": 1,
+      "selector": "cluster",
+      "action": "quill_aura",
+      "skill": "刺冠压制",
+      "commands": [
+        "weak_area",
+        "self_brace"
+      ],
+      "description": "相邻一圈敌对单位虚弱，自身稳固",
+      "concept": "刺猬状诅咒菌；近身环形施加虚弱并稳固自身",
+      "counter": "保持一格外火力，拆开近战包围",
+      "partners": [
+        "pack_jackal"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "高难",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 4.76,
+      "role": 1,
+      "target_ally": false
+    },
+    {
+      "id": "coffin_slug",
+      "name": "棺材蛞蝓",
+      "english": "Coffin Slug",
+      "category": "B",
+      "hp": 17,
+      "attack": 1,
+      "speed": 2,
+      "move": 1,
+      "range": 2,
+      "selector": "choke",
+      "action": "wall",
+      "skill": "棺板封路",
+      "commands": [
+        "wall"
+      ],
+      "description": "放置一块可破坏临时挡板",
+      "concept": "拖着空棺的蛞蝓；在合法空格放临时棺板遮线封路",
+      "counter": "打碎3HP棺板或等它下次行动前过期",
+      "partners": [
+        "mortar_morel"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "组合核心",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.04,
+      "role": 1,
+      "target_ally": false
+    },
+    {
+      "id": "mortar_morel",
+      "name": "炮囊羊肚菌",
+      "english": "Mortar Morel",
+      "category": "C",
+      "hp": 9,
+      "attack": 3,
+      "speed": 3,
+      "move": 1,
+      "range": 5,
+      "selector": "cluster",
+      "action": "mortar",
+      "skill": "孢炮预告",
+      "commands": [
+        "windup",
+        "blast"
+      ],
+      "description": "固定区域蓄力一轮再爆破",
+      "concept": "孢囊隆起的真菌；先预告固定格，下次行动爆破该格周围",
+      "counter": "离开固定预告区，定身不影响避让之外的队友",
+      "partners": [
+        "gate_tortoise"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "精英",
+      "cooldown": 2,
+      "power": 3,
+      "distance": 1,
+      "threat": 6.44,
+      "role": 8,
+      "target_ally": false
+    },
+    {
+      "id": "needle_organ",
+      "name": "针管风琴",
+      "english": "Needle Organ",
+      "category": "C",
+      "hp": 10,
+      "attack": 2,
+      "speed": 4,
+      "move": 2,
+      "range": 5,
+      "selector": "lane",
+      "action": "line",
+      "skill": "穿针长音",
+      "commands": [
+        "line"
+      ],
+      "description": "沿六轴直线攻击，墙体截断",
+      "concept": "蜈蚣形旧风琴；射出受墙体阻挡的六轴贯穿针线",
+      "counter": "横向错位或借墙遮线",
+      "partners": [
+        "shell_notary"
+      ],
+      "chapters": [
+        1,
+        2
+      ],
+      "tier": "普通",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.98,
+      "role": 8,
+      "target_ally": false
+    },
+    {
+      "id": "lantern_eel",
+      "name": "灯囊鳗",
+      "english": "Lantern Eel",
+      "category": "C",
+      "hp": 8,
+      "attack": 2,
+      "speed": 6,
+      "move": 2,
+      "range": 4,
+      "selector": "exposed",
+      "action": "expose",
+      "skill": "灯刺标记",
+      "commands": [
+        "damage",
+        "vulnerable"
+      ],
+      "description": "造成伤害并施加易伤",
+      "concept": "灯囊异常鳗；先用光刺造成易伤，再供队友集火",
+      "counter": "利用遮挡、尽早击杀施标者",
+      "partners": [
+        "pack_jackal"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "tier": "普通",
+      "cooldown": 1,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.7,
+      "role": 8,
+      "target_ally": false
+    },
+    {
+      "id": "ricochet_scarab",
+      "name": "折针圣甲虫",
+      "english": "Ricochet Scarab",
+      "category": "C",
+      "hp": 11,
+      "attack": 2,
+      "speed": 5,
+      "move": 2,
+      "range": 4,
+      "selector": "cluster",
+      "action": "ricochet",
+      "skill": "折针连弹",
+      "commands": [
+        "chain"
+      ],
+      "description": "主目标与邻近第二目标各受伤害",
+      "concept": "金属壳甲虫；主目标后再打距其一格内第二目标",
+      "counter": "分散至少两格，次级弹不会穿越楼层",
+      "partners": [
+        "harpoon_worm"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "高难",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.94,
+      "role": 8,
+      "target_ally": false
+    },
+    {
+      "id": "siege_urchin",
+      "name": "蓄雷海胆",
+      "english": "Siege Urchin",
+      "category": "C",
+      "hp": 14,
+      "attack": 5,
+      "speed": 2,
+      "move": 1,
+      "range": 6,
+      "selector": "healthy",
+      "action": "siege",
+      "skill": "蓄雷狙击",
+      "commands": [
+        "aim",
+        "snipe"
+      ],
+      "description": "锁定单位预告一次，视线断开则失效",
+      "concept": "干涸海胆炮台；预告锁定目标后射击，失去视线则失败",
+      "counter": "预告后躲墙或扰乱，不能临时换目标",
+      "partners": [
+        "web_widow"
+      ],
+      "chapters": [
+        3,
+        4
+      ],
+      "tier": "组合核心",
+      "cooldown": 2,
+      "power": 5,
+      "distance": 1,
+      "threat": 8.6,
+      "role": 8,
+      "target_ally": false
+    },
+    {
+      "id": "mirror_ferret",
+      "name": "窃影镜鼬",
+      "english": "Mirror Ferret",
+      "category": "D",
+      "hp": 8,
+      "attack": 2,
+      "speed": 9,
+      "move": 4,
+      "range": 1,
+      "selector": "backline",
+      "action": "ally_swap",
+      "skill": "窃影接替",
+      "commands": [
+        "ally_swap",
+        "adjacent_hit"
+      ],
+      "description": "合法交换友军位置再攻击邻近目标",
+      "concept": "碎镜皮鼬；与邻近受威胁友军合法换位后袭击",
+      "counter": "封住换位对象或远程击杀，换位受定身限制",
+      "partners": [
+        "shell_notary"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "高难",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.22,
+      "role": 2,
+      "target_ally": true
+    },
+    {
+      "id": "stitch_flea",
+      "name": "缝口跳蚤",
+      "english": "Stitch Flea",
+      "category": "D",
+      "hp": 7,
+      "attack": 2,
+      "speed": 9,
+      "move": 4,
+      "range": 1,
+      "selector": "backline",
+      "action": "flank",
+      "skill": "缝隙绕后",
+      "commands": [
+        "flank",
+        "adjacent_hit"
+      ],
+      "description": "选背离队友的合法侧翼格接近并攻击",
+      "concept": "针脚巨蚤；沿合法路径绕到目标背离队友的一侧",
+      "counter": "收紧后排落点、定身，不能非法跨墙跳跃",
+      "partners": [
+        "war_drum_cricket"
+      ],
+      "chapters": [
+        1,
+        2
+      ],
+      "tier": "普通",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.1,
+      "role": 2,
+      "target_ally": false
+    },
+    {
+      "id": "ash_gecko",
+      "name": "熄烛壁虎",
+      "english": "Ash Gecko",
+      "category": "D",
+      "hp": 8,
+      "attack": 2,
+      "speed": 8,
+      "move": 3,
+      "range": 2,
+      "selector": "exposed",
+      "action": "retreat",
+      "skill": "熄烛撤步",
+      "commands": [
+        "damage",
+        "retreat"
+      ],
+      "description": "短射后撤向掩体",
+      "concept": "灰烬壁虎；短距攻击后退到掩体或安全射程",
+      "counter": "夹击堵住退路，用控制阻断撤步",
+      "partners": [
+        "coffin_slug"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "高难",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.38,
+      "role": 2,
+      "target_ally": false
+    },
+    {
+      "id": "mask_leech",
+      "name": "借脸蛭",
+      "english": "Mask Leech",
+      "category": "D",
+      "hp": 9,
+      "attack": 2,
+      "speed": 7,
+      "move": 3,
+      "range": 1,
+      "selector": "buffed",
+      "action": "strip",
+      "skill": "借脸剥离",
+      "commands": [
+        "strip",
+        "damage"
+      ],
+      "description": "移除目标护盾或鼓舞后攻击",
+      "concept": "戴犬脸面具的蛭；优先剥离护盾或鼓舞后攻击",
+      "counter": "分散增益，利用其低HP先处理本体",
+      "partners": [
+        "lantern_eel"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ],
+      "tier": "高难",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 5.1,
+      "role": 2,
+      "target_ally": false
+    },
+    {
+      "id": "clock_mantis",
+      "name": "误点螳螂",
+      "english": "Clock Mantis",
+      "category": "D",
+      "hp": 10,
+      "attack": 3,
+      "speed": 8,
+      "move": 3,
+      "range": 1,
+      "selector": "acted",
+      "action": "execution",
+      "skill": "误点收割",
+      "commands": [
+        "execution"
+      ],
+      "description": "对已行动且虚弱者追加伤害",
+      "concept": "腹中坏钟的螳螂；优先攻击本轮已行动且虚弱的目标",
+      "counter": "留护盾给先行动者，控制其行动前位置",
+      "partners": [
+        "quill_abbot"
+      ],
+      "chapters": [
+        3,
+        4
+      ],
+      "tier": "精英",
+      "cooldown": 2,
+      "power": 3,
+      "distance": 1,
+      "threat": 6.04,
+      "role": 2,
+      "target_ally": false
+    },
+    {
+      "id": "moss_nurse",
+      "name": "缝苔护士",
+      "english": "Moss Nurse",
+      "category": "E",
+      "hp": 9,
+      "attack": 1,
+      "speed": 5,
+      "move": 2,
+      "range": 3,
+      "selector": "ally_wounded",
+      "action": "heal",
+      "skill": "缝苔护理",
+      "commands": [
+        "heal"
+      ],
+      "description": "治疗最需要的友军",
+      "concept": "蘑菇裙寄生护士；治疗缺血比例最高者，不浪费治疗",
+      "counter": "集火击杀，满血友军使治疗无效",
+      "partners": [
+        "revenant_bell"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "tier": "支援",
+      "cooldown": 1,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.72,
+      "role": 4,
+      "target_ally": true
+    },
+    {
+      "id": "war_drum_cricket",
+      "name": "征兵鼓蟋",
+      "english": "War Drum Cricket",
+      "category": "E",
+      "hp": 8,
+      "attack": 1,
+      "speed": 8,
+      "move": 3,
+      "range": 3,
+      "selector": "ally_fast",
+      "action": "rally",
+      "skill": "征兵鼓点",
+      "commands": [
+        "enraged"
+      ],
+      "description": "强化尚未行动的突击友军",
+      "concept": "腹部军鼓蟋蟀；在突击者行动前施加狂怒",
+      "counter": "扰乱鼓手或先控制被强化单位",
+      "partners": [
+        "stitch_flea"
+      ],
+      "chapters": [
+        1,
+        2
+      ],
+      "tier": "支援",
+      "cooldown": 1,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.96,
+      "role": 4,
+      "target_ally": true
+    },
+    {
+      "id": "suture_orchid",
+      "name": "接骨兰",
+      "english": "Suture Orchid",
+      "category": "E",
+      "hp": 11,
+      "attack": 1,
+      "speed": 4,
+      "move": 1,
+      "range": 3,
+      "selector": "ally_controlled",
+      "action": "cleanse",
+      "skill": "接骨解缚",
+      "commands": [
+        "cleanse"
+      ],
+      "description": "移除定身与扰乱",
+      "concept": "骨瓣兰花；移除友军定身或扰乱，不能复活",
+      "counter": "分开控制两者，优先切断兰花视线",
+      "partners": [
+        "bore_boar"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "支援",
+      "cooldown": 1,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.84,
+      "role": 4,
+      "target_ally": true
+    },
+    {
+      "id": "rally_snail",
+      "name": "集合蜗号",
+      "english": "Rally Snail",
+      "category": "E",
+      "hp": 13,
+      "attack": 1,
+      "speed": 3,
+      "move": 2,
+      "range": 3,
+      "selector": "ally_distant",
+      "action": "recall",
+      "skill": "集合号",
+      "commands": [
+        "ally_pull"
+      ],
+      "description": "合法拉近友军，不穿越障碍",
+      "concept": "喇叭壳蜗牛；把远处友军合法拉近形成防线",
+      "counter": "定身被拉者，阻挡拉拽路径",
+      "partners": [
+        "quill_abbot"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "支援",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.96,
+      "role": 4,
+      "target_ally": true
+    },
+    {
+      "id": "chorus_polyp",
+      "name": "合唱肉珊瑚",
+      "english": "Chorus Polyp",
+      "category": "E",
+      "hp": 12,
+      "attack": 1,
+      "speed": 4,
+      "move": 1,
+      "range": 2,
+      "selector": "ally_cluster",
+      "action": "chorus",
+      "skill": "合唱增幅",
+      "commands": [
+        "ally_area"
+      ],
+      "description": "范围内可见友军获得狂怒",
+      "concept": "地下肉珊瑚；只强化两格内可见友军群，自己不获益",
+      "counter": "迫使队形分散或远程切断支援核心",
+      "partners": [
+        "brood_mother"
+      ],
+      "chapters": [
+        3,
+        4
+      ],
+      "tier": "组合核心",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.68,
+      "role": 4,
+      "target_ally": true
+    },
+    {
+      "id": "harpoon_worm",
+      "name": "鱼叉肠虫",
+      "english": "Harpoon Worm",
+      "category": "F",
+      "hp": 12,
+      "attack": 2,
+      "speed": 4,
+      "move": 2,
+      "range": 4,
+      "selector": "hazard",
+      "action": "pull",
+      "skill": "鱼叉牵引",
+      "commands": [
+        "pull"
+      ],
+      "description": "将目标拉向危险与近战包围",
+      "concept": "长肠蠕虫；按拉后危险和近战友军收益选择目标",
+      "counter": "稳固、定身或堵路径，躲开危险轴线",
+      "partners": [
+        "cinder_ram"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "tier": "控制",
+      "cooldown": 1,
+      "power": 2,
+      "distance": 2,
+      "threat": 6.94,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "bellows_toad",
+      "name": "风箱蟾",
+      "english": "Bellows Toad",
+      "category": "F",
+      "hp": 13,
+      "attack": 1,
+      "speed": 4,
+      "move": 2,
+      "range": 2,
+      "selector": "edge",
+      "action": "push_cone",
+      "skill": "风箱扇推",
+      "commands": [
+        "cone_push"
+      ],
+      "description": "同一方向扇区近邻逐个合法推开",
+      "concept": "破风箱蟾；向同方向扇区推开多个近邻",
+      "counter": "分散方位并稳固，只有合法坠落边能坠落",
+      "partners": [
+        "mortar_morel"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "控制",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.8,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "web_widow",
+      "name": "收网寡蛛",
+      "english": "Web Widow",
+      "category": "F",
+      "hp": 9,
+      "attack": 1,
+      "speed": 6,
+      "move": 2,
+      "range": 4,
+      "selector": "moving",
+      "action": "root",
+      "skill": "收网",
+      "commands": [
+        "root"
+      ],
+      "description": "给高机动目标施加定身",
+      "concept": "算盘腹蜘蛛；优先定身移动范围大的后排",
+      "counter": "扰乱施法者、用净化，蛛网不造成虚构中毒",
+      "partners": [
+        "siege_urchin"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "tier": "控制",
+      "cooldown": 1,
+      "power": 1,
+      "distance": 1,
+      "threat": 6.12,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "torsion_centipede",
+      "name": "扭结蜈蚣",
+      "english": "Torsion Centipede",
+      "category": "F",
+      "hp": 11,
+      "attack": 2,
+      "speed": 6,
+      "move": 3,
+      "range": 2,
+      "selector": "backline",
+      "action": "enemy_swap",
+      "skill": "扭结换位",
+      "commands": [
+        "swap"
+      ],
+      "description": "与邻近目标交换，不穿越定身保护",
+      "concept": "扭成结的蜈蚣；与合法相邻玩家换位，交换前明确预告",
+      "counter": "定身任一方或堵接近路线",
+      "partners": [
+        "coffin_slug"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ],
+      "tier": "精英",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 6.5,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "hush_moth",
+      "name": "噤声蛾",
+      "english": "Hush Moth",
+      "category": "F",
+      "hp": 8,
+      "attack": 1,
+      "speed": 7,
+      "move": 3,
+      "range": 3,
+      "selector": "caster",
+      "action": "disrupt",
+      "skill": "拉链噤声",
+      "commands": [
+        "disrupt"
+      ],
+      "description": "增加2点压力，沿用现有恐慌机制影响AP",
+      "concept": "口器拉链飞蛾；优先施压法术较强的目标，以恐慌影响AP",
+      "counter": "利用沉着减压或优先击杀；不新增玩家技能封禁",
+      "partners": [
+        "blood_tick"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "控制",
+      "cooldown": 1,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.84,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "brood_mother",
+      "name": "租巢母鼠",
+      "english": "Brood Mother",
+      "category": "G",
+      "hp": 14,
+      "attack": 1,
+      "speed": 3,
+      "move": 1,
+      "range": 2,
+      "selector": "open",
+      "action": "summon",
+      "skill": "租巢招租",
+      "commands": [
+        "summon"
+      ],
+      "description": "合法邻格召唤旧步兵，下一Round入列",
+      "concept": "把肚皮出租的母鼠；在合法邻格召唤最多两只旧步兵载体",
+      "counter": "堵邻格或先杀母体；召唤物下一Round才行动",
+      "partners": [
+        "chorus_polyp"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ],
+      "tier": "组合核心",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.8,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "resin_beaver",
+      "name": "树脂筑坝獾",
+      "english": "Resin Beaver",
+      "category": "G",
+      "hp": 12,
+      "attack": 1,
+      "speed": 4,
+      "move": 2,
+      "range": 3,
+      "selector": "choke",
+      "action": "dam",
+      "skill": "树脂双坝",
+      "commands": [
+        "double_wall"
+      ],
+      "description": "两个合法空格放临时挡板",
+      "concept": "黏树脂河獾；放置两块低HP临时障碍，保留合法出生占用",
+      "counter": "拆掉一块即可开路，障碍随施放者下次回合过期",
+      "partners": [
+        "needle_organ"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "tier": "场地",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.96,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "spore_mine",
+      "name": "孢雷腹袋",
+      "english": "Spore Mine",
+      "category": "G",
+      "hp": 8,
+      "attack": 2,
+      "speed": 5,
+      "move": 2,
+      "range": 3,
+      "selector": "moving",
+      "action": "trap",
+      "skill": "蛛网孢雷",
+      "commands": [
+        "trap"
+      ],
+      "description": "放可见可破坏、双方触发的临时定身陷阱",
+      "concept": "腹袋真菌兽；放置可见蛛网孢雷，敌我踩中均触发一次定身",
+      "counter": "绕开、击碎或以稳固之外的净化应对",
+      "partners": [
+        "pack_jackal"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "场地",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 6.3,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "smoke_nautilus",
+      "name": "烟幕鹦鹉螺",
+      "english": "Smoke Nautilus",
+      "category": "G",
+      "hp": 10,
+      "attack": 1,
+      "speed": 4,
+      "move": 2,
+      "range": 3,
+      "selector": "exposed",
+      "action": "smoke",
+      "skill": "湿纸烟囊",
+      "commands": [
+        "smoke"
+      ],
+      "description": "通行但遮线的临时烟囊",
+      "concept": "壳内燃着湿纸的鹦鹉螺；设置可破坏遮线烟囊，允许通行",
+      "counter": "贴近击碎烟囊或沿两侧绕射",
+      "partners": [
+        "ash_gecko"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ],
+      "tier": "场地",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.72,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "bell_moth",
+      "name": "灾钟灯蛾",
+      "english": "Bell Moth",
+      "category": "G",
+      "hp": 10,
+      "attack": 2,
+      "speed": 5,
+      "move": 3,
+      "range": 4,
+      "selector": "cluster",
+      "action": "zone",
+      "skill": "灾钟鸣区",
+      "commands": [
+        "windup",
+        "weak_blast"
+      ],
+      "description": "固定格蓄势后伤害并虚弱",
+      "concept": "灯腹蛾；先公开危险格，下一次自身行动结算该区虚弱伤害",
+      "counter": "离开固定格；扰乱取消蓄势",
+      "partners": [
+        "grave_mole"
+      ],
+      "chapters": [
+        3,
+        4
+      ],
+      "tier": "场地",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 6.82,
+      "role": 3,
+      "target_ally": false
+    },
+    {
+      "id": "gear_rat",
+      "name": "偷齿鼠",
+      "english": "Gear Rat",
+      "category": "H",
+      "hp": 8,
+      "attack": 1,
+      "speed": 8,
+      "move": 3,
+      "range": 1,
+      "selector": "objective",
+      "action": "operate",
+      "skill": "偷齿夺控",
+      "commands": [
+        "operate"
+      ],
+      "description": "按合法接口夺回玩家机关",
+      "concept": "抱齿轮的鼠；优先夺回玩家控制的合法机关",
+      "counter": "守住机关邻格、定身或扰乱，不能操作禁止敌用对象",
+      "partners": [
+        "needle_organ"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "tier": "目标",
+      "cooldown": 2,
+      "power": 1,
+      "distance": 1,
+      "threat": 5.4,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "ferry_limpet",
+      "name": "摆渡藤壶",
+      "english": "Ferry Limpet",
+      "category": "H",
+      "hp": 12,
+      "attack": 2,
+      "speed": 4,
+      "move": 2,
+      "range": 1,
+      "selector": "transport",
+      "action": "ferry",
+      "skill": "藤壶摆渡",
+      "commands": [
+        "transport"
+      ],
+      "description": "通过现有合法运输交互接近玩家",
+      "concept": "寄生运输平台的藤壶；优先合法运输到远端后排路线",
+      "counter": "占据出口阻断运输；没有跨层自由传送",
+      "partners": [
+        "moss_nurse"
+      ],
+      "chapters": [
+        2,
+        3
+      ],
+      "tier": "目标",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 6.1,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "lens_magpie",
+      "name": "折光窃鹊",
+      "english": "Lens Magpie",
+      "category": "H",
+      "hp": 8,
+      "attack": 2,
+      "speed": 7,
+      "move": 3,
+      "range": 3,
+      "selector": "optic",
+      "action": "rotate",
+      "skill": "折光盗转",
+      "commands": [
+        "rotate"
+      ],
+      "description": "按合法接口旋转光学或射线机关",
+      "concept": "碎玻璃羽鹊；优先旋转敌方可用透镜或射线控制器",
+      "counter": "夺回控制器并护住相邻格，扰乱迫使其普攻",
+      "partners": [
+        "siege_urchin"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ],
+      "tier": "目标",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 6.54,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "cargo_woodlouse",
+      "name": "拦货潮虫",
+      "english": "Cargo Woodlouse",
+      "category": "H",
+      "hp": 16,
+      "attack": 2,
+      "speed": 3,
+      "move": 2,
+      "range": 1,
+      "selector": "cargo",
+      "action": "blockade",
+      "skill": "货路截停",
+      "commands": [
+        "blockade"
+      ],
+      "description": "站护送下一格并获得护盾",
+      "concept": "像货箱的潮虫；占护送路线下一合法空格并防守",
+      "counter": "击退或击杀开路，不改写护送进度",
+      "partners": [
+        "mortar_morel"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ],
+      "tier": "目标",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 1,
+      "threat": 6.46,
+      "role": 6,
+      "target_ally": false
+    },
+    {
+      "id": "relic_hound",
+      "name": "嗅契尸犬",
+      "english": "Relic Hound",
+      "category": "H",
+      "hp": 11,
+      "attack": 2,
+      "speed": 7,
+      "move": 3,
+      "range": 1,
+      "selector": "carrier",
+      "action": "carrier_hunt",
+      "skill": "嗅契拖回",
+      "commands": [
+        "carrier_pull"
+      ],
+      "description": "追逐携带者并合法拉离",
+      "concept": "鼻中塞着旧契约的尸犬；追逐遗物携带者并拉离撤离区",
+      "counter": "交换护卫站位，定身或扰乱阻止拉拽",
+      "partners": [
+        "web_widow"
+      ],
+      "chapters": [
+        3,
+        4
+      ],
+      "tier": "目标",
+      "cooldown": 2,
+      "power": 2,
+      "distance": 2,
+      "threat": 6.34,
+      "role": 6,
+      "target_ally": false
+    }
+  ],
+  "tuning": {
+    "isolation_bonus": 2,
+    "execution_bonus": 2,
+    "heal_bonus": 2,
+    "stress": 2,
+    "object_hp": 3
+  },
+  "legacy": [
+    {
+      "id": "assassin",
+      "category": "D",
+      "name": "暗影刺客",
+      "threat": 5.1
+    },
+    {
+      "id": "chain_warden",
+      "category": "F",
+      "name": "锁链看守",
+      "threat": 5.22
+    },
+    {
+      "id": "dread_whisperer",
+      "category": "F",
+      "name": "恐惧低语者",
+      "threat": 4.44
+    },
+    {
+      "id": "grunt",
+      "category": "A",
+      "name": "步兵",
+      "threat": 4.74
+    },
+    {
+      "id": "guardian",
+      "category": "B",
+      "name": "守护者",
+      "threat": 6.28
+    },
+    {
+      "id": "hex_mage",
+      "category": "F",
+      "name": "咒术法师",
+      "threat": 4.42
+    },
+    {
+      "id": "marksman",
+      "category": "C",
+      "name": "猎手",
+      "threat": 5.46
+    },
+    {
+      "id": "plague_spitter",
+      "category": "C",
+      "name": "腐疫喷吐者",
+      "threat": 4.48
+    },
+    {
+      "id": "war_caller",
+      "category": "E",
+      "name": "战争号令者",
+      "threat": 4.26
+    }
+  ]
+}

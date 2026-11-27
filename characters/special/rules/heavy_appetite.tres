@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/special/special_rule_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rule_id = "heavy_appetite"
+display_name = "巨量食欲"
+description = "远征代价：食物消耗×3（Run系统接入后生效）"
+polarity = 1
+scope = 1
+rule_type = 1
+parameters = {"food_consumption_multiplier": 3.0}

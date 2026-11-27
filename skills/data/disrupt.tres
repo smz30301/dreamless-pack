@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 6
+status_id = "disrupted"
+
+[resource]
+script = ExtResource("skill")
+id = "disrupt"
+display_name = "断术"
+description = "对 3 格内可见、拥有特殊能力的敌人施加扰乱：其下次自身回合不能发动特殊能力，仍可移动或普通攻击。已有扰乱或没有特殊能力的目标不可选。"
+ap_cost = 1
+cooldown = 3
+range = 3
+target_type = 0
+requires_los = true
+reject_existing_status = "disrupted"
+require_enemy_special_ability = true
+require_effective_target = true
+skill_family = 5
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0")])
+setup_tags = Array[int]([18])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([4, 5])
+

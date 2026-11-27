@@ -1,0 +1,179 @@
+{
+	"normal_hp": 5,
+	"legacy_damage": 1,
+	"enemy_damage": 1,
+	"healing": 1,
+	"guard": 3,
+	"bleeding": 6,
+	"hazard": 3,
+	"armor": {
+		"EN08": 1,
+		"EN09": 1,
+		"EN16": 2,
+		"B01": 1,
+		"B02": 2
+	},
+	"hp": {
+		"EN01": 46,
+		"EN02": 32,
+		"EN03": 28,
+		"EN04": 34,
+		"EN05": 40,
+		"EN06": 44,
+		"EN07": 26,
+		"EN08": 84,
+		"EN09": 78,
+		"EN10": 34,
+		"EN11": 38,
+		"EN12": 36,
+		"EN13": 50,
+		"EN14": 46,
+		"EN15": 32,
+		"EN16": 90,
+		"B01": 160,
+		"B02": 240,
+		"BROOD": 24
+	},
+	"heavy": [
+		"EN08",
+		"EN09",
+		"EN16",
+		"B01",
+		"B02"
+	],
+	"medium": [
+		"EN01",
+		"EN05",
+		"EN06",
+		"EN10",
+		"EN13",
+		"EN14"
+	],
+	"weights": {
+		"crate": 1,
+		"door": 3,
+		"pillar": 3
+	},
+	"specialize_cost": 12,
+	"growth_stats": {
+		"IRON_JAW": [
+			{
+				"attack_power": 1
+			},
+			{
+				"agility": 1
+			}
+		],
+		"MIND_GAP": [
+			{
+				"spell_power": 1
+			},
+			{
+				"composure": 1
+			}
+		],
+		"HALBERD": [
+			{
+				"attack_power": 1
+			},
+			{
+				"composure": 1
+			}
+		],
+		"SHADOW": [
+			{
+				"composure": 1
+			},
+			{
+				"agility": 1
+			}
+		],
+		"ROCK_TAMER": [
+			{
+				"composure": 1
+			},
+			{
+				"attack_power": 1
+			}
+		],
+		"BONE_PRIEST": [
+			{
+				"composure": 1
+			},
+			{
+				"spell_power": 1
+			}
+		],
+		"ASH_MEDIC": [
+			{
+				"spell_power": 1
+			},
+			{
+				"composure": 1
+			}
+		],
+		"ASH_FIRE": [
+			{
+				"attack_power": 1
+			},
+			{
+				"spell_power": 1
+			}
+		],
+		"DEMOLITION": [
+			{
+				"attack_power": 1
+			},
+			{
+				"composure": 1
+			}
+		],
+		"PENDULUM": [
+			{
+				"agility": 1
+			},
+			{
+				"composure": 1
+			}
+		],
+		"THUNDER": [
+			{
+				"composure": 1
+			},
+			{
+				"spell_power": 1
+			}
+		],
+		"CARTER": [
+			{},
+			{}
+		]
+	},
+	"pet_recover_cost": 8,
+	"pet_hp": [
+		40,
+		60,
+		44
+	],
+	"pet_atk": [
+		10,
+		10,
+		14
+	],
+	"pet_move": [
+		2,
+		2,
+		3
+	],
+	"bone_hp": 24,
+	"bone_attack": 9,
+	"bones_start": 2,
+	"bones_cap": 3,
+	"medical": 3,
+	"charge_cap": 4,
+	"combo_cap": 4,
+	"mines_cap": 2,
+	"fire_rounds": 2,
+	"blood_cost": 4,
+	"healing_floor": 8
+}

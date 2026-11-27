@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="trait"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="other_living_friendly"]
+script = ExtResource("condition")
+condition_type = 19
+read_timing = 0
+
+[sub_resource type="Resource" id="owner_remove_stress"]
+script = ExtResource("effect")
+effect_type = 8
+amount = 1
+
+[resource]
+script = ExtResource("trait")
+trait_id = "empathic_heart"
+display_name = "共情之心"
+description = "每次自身回合第一次实际为另一名存活友军降低至少 1 压力后，自身降低 1 压力。自身目标不触发，特质效果不递归；即使自身压力已为 0，首次为友军减压仍消耗触发。"
+trait_family = 4
+availability_scope = 0
+trigger_type = 12
+once_scope = 1
+conditions = Array[ExtResource("condition")]([SubResource("other_living_friendly")])
+effects = Array[ExtResource("effect")]([SubResource("owner_remove_stress")])
+modifier_data = {"affect_owner": true, "consume_when_triggered": true}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([7])
+package_tags = Array[int]([5])

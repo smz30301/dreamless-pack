@@ -1,0 +1,67 @@
+[gd_resource type="Resource" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+[ext_resource type="Script" path="res://combat/scaling_term_data.gd" id="term"]
+
+[sub_resource type="Resource" id="condition_0"]
+script = ExtResource("condition")
+condition_type = 4
+status_id = ""
+threshold = 2
+read_timing = 1
+negate = false
+
+[sub_resource type="Resource" id="term_1"]
+script = ExtResource("term")
+stat_type = 2
+coefficient = 0.5
+
+[sub_resource type="Resource" id="term_2"]
+script = ExtResource("term")
+stat_type = 3
+coefficient = 0.25
+
+[sub_resource type="Resource" id="effect_3"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 1
+bonus_amount = 2
+bonus_conditions = Array[ExtResource("condition")]([SubResource("condition_0")])
+scaling_terms = Array[ExtResource("term")]([SubResource("term_1"), SubResource("term_2")])
+
+[sub_resource type="Resource" id="condition_4"]
+script = ExtResource("condition")
+condition_type = 4
+status_id = ""
+threshold = 2
+read_timing = 1
+negate = false
+
+[sub_resource type="Resource" id="effect_5"]
+script = ExtResource("effect")
+effect_type = 6
+status_id = "vulnerable"
+conditions = Array[ExtResource("condition")]([SubResource("condition_4")])
+
+[resource]
+script = ExtResource("skill")
+id = "ambush"
+display_name = "伏袭"
+description = "对相邻敌人造成基础 1 + 向下取整（0.5 × 攻击力 + 0.25 × 敏捷）的直接伤害。本回合已主动移动至少 2 格时额外 +2，目标存活后施加易伤。救援或交换位置不累计主动移动。"
+ap_cost = 1
+cooldown = 2
+range = 1
+target_type = 0
+requires_los = true
+require_effective_target = true
+skill_family = 2
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_3"), SubResource("effect_5")])
+setup_tags = Array[int]([1, 6])
+payoff_tags = Array[int]([1, 4, 15])
+package_tags = Array[int]([1, 2, 7])
+

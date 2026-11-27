@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://run/run_definition_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+run_definition_id = "ROUTE_C"
+display_name = "腐化回廊"
+battle_nodes = Array[String](["assassin_hunt", "plague_line", "mental_collapse", "support_battery"])
+reward_after_battle = true
+final_node_index = 3

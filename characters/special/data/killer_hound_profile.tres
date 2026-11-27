@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/special/special_character_profile_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+special_id = "KILLER_HOUND"
+display_name = "血猎犬"
+description = "以高攻击、高敏捷追猎受伤敌人。自身回合结束时压力达到 4，下次自身回合开始会攻击相邻队友；压力降至 4 以下可取消失控。"
+fixed_skill_ids = Array[String](["backstab", "pounce", "execute"])
+fixed_trait_id = "blood_scent"
+special_rule_ids = Array[String](["blood_scent"])
+liability_ids = Array[String](["predatory_instinct", "low_food_predatory_trigger", "run_bound_only"])
+acquisition_policy = 0
+persistence_policy = 0
+unlock_key = ""

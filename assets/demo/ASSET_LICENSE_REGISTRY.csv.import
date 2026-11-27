@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://wbn5pjbsryyr"
+
+[deps]
+
+files=["res://assets/demo/ASSET_LICENSE_REGISTRY.作者.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.源文件.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.许可证.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.商业使用.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.署名要求.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.本地路径.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.修改记录.translation"]
+
+source_file="res://assets/demo/ASSET_LICENSE_REGISTRY.csv"
+dest_files=["res://assets/demo/ASSET_LICENSE_REGISTRY.作者.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.源文件.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.许可证.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.商业使用.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.署名要求.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.本地路径.translation", "res://assets/demo/ASSET_LICENSE_REGISTRY.修改记录.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

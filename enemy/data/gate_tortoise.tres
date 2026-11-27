@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_gate_tortoise.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "gate_tortoise"
+ecology_id = "gate_tortoise"
+display_name = "关隘石龟"
+role = 1
+marker = "B3"
+max_hp = 20
+speed = 2
+move_range = 1
+attack_range = 1
+attack_damage = 2
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_gate_tortoise"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

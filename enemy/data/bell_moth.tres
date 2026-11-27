@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_bell_moth.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "bell_moth"
+ecology_id = "bell_moth"
+display_name = "灾钟灯蛾"
+role = 3
+marker = "G5"
+max_hp = 10
+speed = 5
+move_range = 3
+attack_range = 4
+attack_damage = 2
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_bell_moth"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

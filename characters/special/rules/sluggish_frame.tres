@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/special/special_rule_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rule_id = "sluggish_frame"
+display_name = "迟缓"
+description = "移动范围固定为 1 格，敏捷固定为 1。"
+polarity = 1
+scope = 0
+rule_type = 4
+parameters = {"move_range": 1, "agility": 1}

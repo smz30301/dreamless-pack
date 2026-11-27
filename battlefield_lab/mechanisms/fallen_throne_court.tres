@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "fallen_throne_court_mechanism"
+display_name = "巡行石像"
+description = "预告下一格，石像或货箱沿固定轨道逐格移动；占用时暂停。"
+visual_kind = "statue"
+effect_type = "obstacle"
+center = Vector2i(2, 6)
+phases = [{"cells": [Vector2i(2, 4)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(3, 4)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(4, 4)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(4, 5)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(3, 6)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(2, 6)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(1, 6)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(1, 5)], "direction": Vector2i(1, 0)}]
+mirror_mapping = {}
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 2

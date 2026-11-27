@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_spore_mine.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "spore_mine"
+ecology_id = "spore_mine"
+display_name = "孢雷腹袋"
+role = 3
+marker = "G3"
+max_hp = 8
+speed = 5
+move_range = 2
+attack_range = 3
+attack_damage = 2
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_spore_mine"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

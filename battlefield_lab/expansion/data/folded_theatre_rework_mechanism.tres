@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "folded_theatre_rework_mechanism"
+display_name = "厚幕布与舞台升降台"
+description = "两组幕布分别遮挡视线并封闭舞台直路，操作绞盘后提前一轮显示下一状态；侧廊和固定楼梯保底。升降台为双向交互运输，不能普通移动跨层。"
+visual_kind = "expansion_curtains"
+effect_type = "damage"
+center = Vector2i(2, -1)
+phases = [{"cells": [Vector2i(0, 0), Vector2i(0, 1)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(4, -1), Vector2i(4, 0)], "direction": Vector2i(1, 0)}]
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 0

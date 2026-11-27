@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "tidal_archipelago_rework_mechanism"
+display_name = "潮窗与转向浮桥"
+description = "低潮开放浅滩与东向浮桥；涨潮整轮预警后浅滩淹没、浮桥改接北岛。外围石桥保持通行，桥面占位时延迟关闭。岛屿不掉血。"
+visual_kind = "prototype_tidal"
+effect_type = "damage"
+center = Vector2i(38, 0)
+phases = [{"cells": [Vector2i(0, -4), Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(-4, 1), Vector2i(-3, 1), Vector2i(-2, 1), Vector2i(-1, 1), Vector2i(-4, 2), Vector2i(-3, 2), Vector2i(-3, 3), Vector2i(-2, 3), Vector2i(0, 3), Vector2i(-2, 4)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(0, -4), Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(-4, 1), Vector2i(-3, 1), Vector2i(-2, 1), Vector2i(-1, 1), Vector2i(-4, 2), Vector2i(-3, 2), Vector2i(-3, 3), Vector2i(-2, 3), Vector2i(0, 3), Vector2i(-2, 4)], "direction": Vector2i(1, 0)}]
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 0

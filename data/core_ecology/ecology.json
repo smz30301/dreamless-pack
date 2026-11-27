@@ -1,0 +1,2196 @@
+{
+	"version": 1,
+	"enemies": {
+		"EC01": {
+			"name": "盐牙夹客",
+			"role": "近战压迫",
+			"theme": "钳形灰牙、背布盐袋",
+			"op": "pincer",
+			"hp": 46,
+			"attack": 10,
+			"speed": 6,
+			"move": 2,
+			"reach": 2,
+			"power": 12,
+			"threat": 4,
+			"intent": "双向夹击",
+			"behavior": "同伴从侧方靠近时加压并施加易伤",
+			"counter": "撤出同伴夹角或让夹客与同伴分开",
+			"chapter": 1,
+			"maps": [
+				"M01"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC02": {
+			"name": "碎扣獾",
+			"role": "近战压迫",
+			"theme": "头戴断环、前爪布满搭扣",
+			"op": "sunder",
+			"hp": 42,
+			"attack": 9,
+			"speed": 4,
+			"move": 2,
+			"reach": 2,
+			"power": 11,
+			"threat": 4,
+			"intent": "剥扣打击",
+			"behavior": "攻击已经护盾的单位，先拆盾再击中",
+			"counter": "让最近的受击者保持未护盾，或离开锁定格",
+			"chapter": 1,
+			"maps": [
+				"M01"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC03": {
+			"name": "旧镣追徒",
+			"role": "近战压迫",
+			"theme": "拖着一半刑链的瘦犬",
+			"op": "chase",
+			"hp": 38,
+			"attack": 9,
+			"speed": 6,
+			"move": 3,
+			"reach": 3,
+			"power": 11,
+			"threat": 4,
+			"intent": "曳链进逼",
+			"behavior": "沿公开路线接近后攻击原锁定格",
+			"counter": "越过拐角离开锁定格，或用定身封住路径",
+			"chapter": 1,
+			"maps": [
+				"M01"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC04": {
+			"name": "划界犬",
+			"role": "近战压迫",
+			"theme": "叼粉笔的歪帽哨兵",
+			"op": "challenge",
+			"hp": 45,
+			"attack": 10,
+			"speed": 4,
+			"move": 2,
+			"reach": 2,
+			"power": 12,
+			"threat": 4,
+			"intent": "画线挑战",
+			"behavior": "守住目标原格时压制其移动",
+			"counter": "离开画线格，隔开近距离对峙",
+			"chapter": 1,
+			"maps": [
+				"M01"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC05": {
+			"name": "守灰哀犬",
+			"role": "近战压迫",
+			"theme": "灰烬圈绕颈、收集碎骨",
+			"op": "grief",
+			"hp": 55,
+			"attack": 10,
+			"speed": 5,
+			"move": 2,
+			"reach": 3,
+			"power": 12,
+			"threat": 4,
+			"intent": "悼火",
+			"behavior": "同伴倒下后在已预警范围内转为灼怒猛击",
+			"counter": "先控制哀犬或离开已锁定的射程",
+			"chapter": 1,
+			"maps": [
+				"M01"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC06": {
+			"name": "翻垛猬",
+			"role": "高机动",
+			"theme": "带垛钩的尖背山猬",
+			"op": "vault",
+			"hp": 28,
+			"attack": 7,
+			"speed": 7,
+			"move": 3,
+			"reach": 3,
+			"power": 9,
+			"threat": 4,
+			"intent": "跨垛落击",
+			"behavior": "越过低障抵达明示空格并打击落点旁的锁定目标",
+			"counter": "挡住落点或施加定身",
+			"chapter": 1,
+			"maps": [
+				"M01"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC07": {
+			"name": "折影貂",
+			"role": "高机动",
+			"theme": "披残纸斗篷的狭身貂",
+			"op": "weave",
+			"hp": 32,
+			"attack": 8,
+			"speed": 7,
+			"move": 3,
+			"reach": 3,
+			"power": 10,
+			"threat": 4,
+			"intent": "侧翼折返",
+			"behavior": "从临近地形绕到侧翼，击后退向空安全格",
+			"counter": "占据侧翼落点或定身",
+			"chapter": 1,
+			"maps": [
+				"M02"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC08": {
+			"name": "追履虱",
+			"role": "高机动",
+			"theme": "爪印形甲片的长腿小虫",
+			"op": "hound",
+			"hp": 26,
+			"attack": 8,
+			"speed": 8,
+			"move": 3,
+			"reach": 4,
+			"power": 10,
+			"threat": 4,
+			"intent": "踏印猎踪",
+			"behavior": "优先追踪长距离移动者的当前落脚格",
+			"counter": "短步分散，避免连续长移后停在原锁格",
+			"chapter": 1,
+			"maps": [
+				"M02"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC09": {
+			"name": "卷页窥鼠",
+			"role": "高机动",
+			"theme": "叼抄经页的长尾黑鼠",
+			"op": "caster_hunt",
+			"hp": 27,
+			"attack": 7,
+			"speed": 7,
+			"move": 3,
+			"reach": 4,
+			"power": 9,
+			"threat": 4,
+			"intent": "墨影突进",
+			"behavior": "优先朝能施法的目标跳出遮挡，原地未避让才受击",
+			"counter": "用近战队员占侧翼落点，或让被追者转移",
+			"chapter": 1,
+			"maps": [
+				"M02"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC10": {
+			"name": "牵盾鼬",
+			"role": "高机动",
+			"theme": "背折盾、系白布的鼬",
+			"op": "rescue_dash",
+			"hp": 34,
+			"attack": 8,
+			"speed": 6,
+			"move": 3,
+			"reach": 4,
+			"power": 10,
+			"threat": 4,
+			"intent": "牵盾援驰",
+			"behavior": "跳至受伤友军附近并给它护盾",
+			"counter": "与支援单位隔开或占住落点",
+			"chapter": 1,
+			"maps": [
+				"M02"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC11": {
+			"name": "窗弩蛾",
+			"role": "远程",
+			"theme": "翼骨像折开窗框",
+			"op": "ballista",
+			"hp": 32,
+			"attack": 9,
+			"speed": 4,
+			"move": 2,
+			"reach": 5,
+			"power": 11,
+			"threat": 5,
+			"intent": "钉窗直射",
+			"behavior": "首个挡住弹道的单位承受直伤",
+			"counter": "横移或利用新障挡住飞矢",
+			"chapter": 1,
+			"maps": [
+				"M03"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC12": {
+			"name": "坠墨鸦",
+			"role": "远程",
+			"theme": "黑墨囊挂满翅根",
+			"op": "mortar",
+			"hp": 34,
+			"attack": 9,
+			"speed": 4,
+			"move": 2,
+			"reach": 5,
+			"power": 11,
+			"threat": 5,
+			"intent": "坠墨抛弹",
+			"behavior": "越过遮挡砸落中心，边缘主要使目标虚弱",
+			"counter": "离开中心或穿过外缘而不在旁聚集",
+			"chapter": 1,
+			"maps": [
+				"M03"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC13": {
+			"name": "双梭蜉",
+			"role": "远程",
+			"theme": "伸展时像两把织梭",
+			"op": "crossfire",
+			"hp": 30,
+			"attack": 8,
+			"speed": 6,
+			"move": 2,
+			"reach": 5,
+			"power": 10,
+			"threat": 5,
+			"intent": "双梭交射",
+			"behavior": "同时锁定本体射线和临近同伴的射线",
+			"counter": "离开两个方向交集或击退副发射者",
+			"chapter": 1,
+			"maps": [
+				"M03"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC14": {
+			"name": "砾帽响鼠",
+			"role": "远程",
+			"theme": "细石帽绑在双耳之间",
+			"op": "skipshot",
+			"hp": 31,
+			"attack": 9,
+			"speed": 7,
+			"move": 2,
+			"reach": 5,
+			"power": 11,
+			"threat": 5,
+			"intent": "贴石跳弹",
+			"behavior": "借近旁掩体改折线路，瞄准被掩体保护的后侧",
+			"counter": "远离折点所在连线或扰乱瞄具",
+			"chapter": 1,
+			"maps": [
+				"M03"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC15": {
+			"name": "封缝羽犬",
+			"role": "控制",
+			"theme": "缝线绕爪、耳尖系羽",
+			"op": "snare",
+			"hp": 40,
+			"attack": 8,
+			"speed": 5,
+			"move": 2,
+			"reach": 5,
+			"power": 10,
+			"threat": 5,
+			"intent": "缝口钉",
+			"behavior": "把开放格上的目标钉住，掩体仅受伤害",
+			"counter": "退入掩体，或离开读出的开放格",
+			"chapter": 1,
+			"maps": [
+				"M04"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC16": {
+			"name": "吞钟蜗",
+			"role": "控制",
+			"theme": "壳口边是一圈挤扁的小钟",
+			"op": "mute",
+			"hp": 42,
+			"attack": 8,
+			"speed": 4,
+			"move": 2,
+			"reach": 4,
+			"power": 10,
+			"threat": 5,
+			"intent": "断鸣印",
+			"behavior": "在锁定后施放技能的单位会遭扰乱",
+			"counter": "改用普攻和移动，或提前脱离印记",
+			"chapter": 1,
+			"maps": [
+				"M04"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC17": {
+			"name": "断纹典狱",
+			"role": "精英",
+			"theme": "剖开旧锁册、链条拖地",
+			"op": "sever",
+			"hp": 84,
+			"attack": 12,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 14,
+			"threat": 7,
+			"intent": "切分支援",
+			"behavior": "封锁目标及附近盟友的支援位置，半血后扩大断口",
+			"counter": "队员分开逼其只能切一个端点",
+			"chapter": 1,
+			"maps": [
+				"M04"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "elite",
+			"cooldown": 1
+		},
+		"EC18": {
+			"name": "沉钩蚕",
+			"role": "控制",
+			"theme": "黑壳前方吊着一截沉钩",
+			"op": "tow",
+			"hp": 46,
+			"attack": 9,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 11,
+			"threat": 5,
+			"intent": "牵桩线",
+			"behavior": "留在锁格会被拉近，锚定可吃掉拉动",
+			"counter": "横移或使用锚定、定身",
+			"chapter": 1,
+			"maps": [
+				"M04"
+			],
+			"size": 2,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC19": {
+			"name": "错拍司犬",
+			"role": "精英",
+			"theme": "齿轮颈圈挂一块错拍响板",
+			"op": "tempo",
+			"hp": 88,
+			"attack": 13,
+			"speed": 6,
+			"move": 2,
+			"reach": 4,
+			"power": 15,
+			"threat": 7,
+			"intent": "压后一步",
+			"behavior": "压后尚未行动的被锁单位，半血后加大队列变动",
+			"counter": "让该单位先行动、离开锁格或施加扰乱",
+			"chapter": 1,
+			"maps": [
+				"M04"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "elite",
+			"cooldown": 1
+		},
+		"EC20": {
+			"name": "歇步鱼",
+			"role": "控制",
+			"theme": "石鳞上刻着静止的涟漪",
+			"op": "still",
+			"hp": 52,
+			"attack": 10,
+			"speed": 4,
+			"move": 2,
+			"reach": 4,
+			"power": 12,
+			"threat": 5,
+			"intent": "止步圈",
+			"behavior": "留在原驻格者遭冲击并短暂定身",
+			"counter": "利用任意可走格改变落脚点",
+			"chapter": 2,
+			"maps": [
+				"M05"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC21": {
+			"name": "梯盾蜥",
+			"role": "支援",
+			"theme": "背负小梯、腰挂圆盾",
+			"op": "relay",
+			"hp": 54,
+			"attack": 9,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 11,
+			"threat": 5,
+			"intent": "递盾",
+			"behavior": "向预告的友军传递护盾；半血以下优先保护自己",
+			"counter": "隔绝盾牌传递的距离或切断援护者",
+			"chapter": 2,
+			"maps": [
+				"M05",
+				"M04"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC22": {
+			"name": "崖绷蛾",
+			"role": "支援",
+			"theme": "翅上缠满绷带",
+			"op": "triage",
+			"triage_percent": 85,
+			"hp": 50,
+			"attack": 8,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 10,
+			"threat": 5,
+			"intent": "急缝",
+			"behavior": "只为受重伤同伴施放预告治疗",
+			"counter": "分割低血单位，或打断治疗",
+			"chapter": 2,
+			"maps": [
+				"M05"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC23": {
+			"name": "滤骨鹭",
+			"role": "支援",
+			"theme": "空心长喙像一截滤管",
+			"op": "rinse",
+			"hp": 56,
+			"attack": 9,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 11,
+			"threat": 5,
+			"intent": "洗骨",
+			"behavior": "洗去锁定同伴的流血、虚弱与湿痕，健康时则转成护盾",
+			"counter": "中断施法或先处理支援者",
+			"chapter": 2,
+			"maps": [
+				"M05"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC24": {
+			"name": "借拍雀",
+			"role": "支援",
+			"theme": "尾翎绑过早敲响的铃",
+			"op": "reserve",
+			"hp": 48,
+			"attack": 8,
+			"speed": 7,
+			"move": 2,
+			"reach": 4,
+			"power": 10,
+			"threat": 5,
+			"intent": "借来一拍",
+			"behavior": "推动仍在队列后段的友军提前；轮次末则提供狂怒",
+			"counter": "基于公开队列行动，提前逼失有效目标",
+			"chapter": 2,
+			"maps": [
+				"M05"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC25": {
+			"name": "递灯蛙",
+			"role": "支援",
+			"theme": "肚皮透出暗灯绿光",
+			"op": "gift",
+			"hp": 60,
+			"attack": 9,
+			"speed": 4,
+			"move": 2,
+			"reach": 4,
+			"power": 11,
+			"threat": 6,
+			"intent": "灯芯转命",
+			"behavior": "付出自己的生命治疗另一只敌人并使其获得护盾",
+			"counter": "分隔二者或逼供体退至半血",
+			"chapter": 2,
+			"maps": [
+				"M05"
+			],
+			"size": 2,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC26": {
+			"name": "檐盾豚",
+			"role": "坦克",
+			"theme": "宽背如两片屋檐",
+			"op": "body",
+			"hp": 78,
+			"attack": 11,
+			"speed": 3,
+			"move": 1,
+			"reach": 3,
+			"power": 13,
+			"threat": 6,
+			"intent": "覆檐庇护",
+			"behavior": "给附近的锁定同伴立下减伤连线",
+			"counter": "把被保护者推出距离或绕到贴身夹击",
+			"chapter": 2,
+			"maps": [
+				"M06"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC27": {
+			"name": "卡栓鼋",
+			"role": "坦克",
+			"theme": "腹壳夹一根木栓",
+			"op": "bulwark",
+			"hp": 82,
+			"attack": 11,
+			"speed": 3,
+			"move": 1,
+			"reach": 2,
+			"power": 13,
+			"threat": 6,
+			"intent": "卡栓顶阵",
+			"behavior": "持续一轮的远程格挡，近距离仍可打出伤害 可以拆掉邻格的工兵地雷。",
+			"counter": "靠近拆阵，避开远程硬耗",
+			"chapter": 2,
+			"maps": [
+				"M06"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC28": {
+			"name": "蓄撞獒",
+			"role": "坦克",
+			"theme": "眼罩插着能卡住灰屑的皱槽",
+			"op": "pain",
+			"hp": 80,
+			"attack": 12,
+			"speed": 4,
+			"move": 2,
+			"reach": 3,
+			"power": 14,
+			"threat": 6,
+			"intent": "蓄痛回撞",
+			"behavior": "本轮受击积存有限冲力，向公开圈内迸发",
+			"counter": "先退出预警圈再攻击，或集中控制",
+			"chapter": 2,
+			"maps": [
+				"M06"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC29": {
+			"name": "回针蜥",
+			"role": "坦克",
+			"theme": "护片上有成排反向小刺",
+			"op": "mirror",
+			"hp": 74,
+			"attack": 11,
+			"speed": 4,
+			"move": 2,
+			"reach": 3,
+			"power": 13,
+			"threat": 6,
+			"intent": "倒针格",
+			"behavior": "一轮内首次远程直伤使攻击者虚弱",
+			"counter": "近身进攻或用弱消耗吃掉反针资格",
+			"chapter": 2,
+			"maps": [
+				"M06"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC30": {
+			"name": "闸门执卒",
+			"role": "精英",
+			"theme": "背着半扇灰铁闸门",
+			"op": "threshold",
+			"hp": 92,
+			"attack": 13,
+			"speed": 5,
+			"move": 2,
+			"reach": 3,
+			"power": 15,
+			"threat": 8,
+			"intent": "双制撞门",
+			"behavior": "前段偏防护，半血后击退锁格中的目标",
+			"counter": "借锚定抗推，或等它撤去防守姿态",
+			"chapter": 1,
+			"maps": [
+				"M04"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "elite",
+			"cooldown": 1
+		},
+		"EC31": {
+			"name": "井膜巢",
+			"role": "召唤",
+			"theme": "躯干是一层半透明井膜",
+			"op": "nest",
+			"hp": 60,
+			"attack": 9,
+			"speed": 3,
+			"move": 1,
+			"reach": 3,
+			"power": 11,
+			"threat": 6,
+			"intent": "井膜孵足",
+			"behavior": "锁定一格后仅可孵一次游走幼体",
+			"counter": "站住或堵住孵化格，提前停止召唤",
+			"chapter": 2,
+			"maps": [
+				"M07"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 0
+		},
+		"EC32": {
+			"name": "潮壳扶孵",
+			"role": "召唤",
+			"theme": "围裙里夹了半只空壳",
+			"op": "sentinel",
+			"hp": 64,
+			"attack": 9,
+			"speed": 4,
+			"move": 2,
+			"reach": 3,
+			"power": 11,
+			"threat": 6,
+			"intent": "护壳扶孵",
+			"behavior": "召一只护壳幼体，给本体与新生单位护盾",
+			"counter": "占住落点或解除护盾以拆掉保护",
+			"chapter": 2,
+			"maps": [
+				"M07"
+			],
+			"size": 2,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 0
+		},
+		"EC33": {
+			"name": "尾信绳匠",
+			"role": "陷阱",
+			"theme": "尾端拖一束干绳",
+			"op": "wire",
+			"hp": 52,
+			"attack": 10,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 12,
+			"threat": 5,
+			"intent": "拉绳连格",
+			"behavior": "沿预告线留下踩踏触发的绊线和流血",
+			"counter": "跨过线外路径或让布线失效",
+			"chapter": 2,
+			"maps": [
+				"M07"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC34": {
+			"name": "晾针蝎",
+			"role": "陷阱",
+			"theme": "尾刺晾成干竹节",
+			"op": "stinger",
+			"hp": 54,
+			"attack": 10,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 12,
+			"threat": 5,
+			"intent": "干针伏毒",
+			"behavior": "预告格上留下自身回合开始才结算的脆针",
+			"counter": "在自己回合前离开，或用另一单位先触发",
+			"chapter": 2,
+			"maps": [
+				"M07"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC35": {
+			"name": "堤哨蟹",
+			"role": "陷阱",
+			"theme": "可折叠木板像背甲",
+			"op": "shutter",
+			"hp": 58,
+			"attack": 10,
+			"speed": 4,
+			"move": 2,
+			"reach": 4,
+			"power": 12,
+			"threat": 6,
+			"intent": "临时板栅",
+			"behavior": "封住预告的非关键空格，限时解除",
+			"counter": "占住预告格，转走边路或等栅消散",
+			"chapter": 2,
+			"maps": [
+				"M08"
+			],
+			"size": 2,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC36": {
+			"name": "推潮脚鳗",
+			"role": "环境",
+			"theme": "在脚边争抢潮水的细鳗",
+			"op": "tide",
+			"hp": 58,
+			"attack": 10,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 12,
+			"threat": 6,
+			"intent": "错潮拨针",
+			"behavior": "向现有潮汐区加压并改下一轮潮序",
+			"counter": "离开潮汐格，在两组涨落间换边",
+			"chapter": 2,
+			"maps": [
+				"M07"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC37": {
+			"name": "高缝扳爪",
+			"role": "精英",
+			"theme": "肩背攀钩，前爪歪斜",
+			"op": "ridge",
+			"hp": 96,
+			"attack": 14,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 16,
+			"threat": 8,
+			"intent": "高低扳线",
+			"behavior": "从高处压低格或扳倒掩体侧目标，半血后扩大击退。",
+			"counter": "离开掩体侧与高低交界，或使用锚定。",
+			"chapter": 2,
+			"maps": [
+				"M08"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "elite",
+			"cooldown": 1
+		},
+		"EC38": {
+			"name": "炭絮工蜂",
+			"role": "环境",
+			"theme": "腹囊吐出缓燃炭絮",
+			"op": "fire",
+			"hp": 54,
+			"attack": 10,
+			"speed": 6,
+			"move": 2,
+			"reach": 4,
+			"power": 12,
+			"threat": 6,
+			"intent": "落炭线",
+			"behavior": "沿预告格留下短时火焰，熄炉首领可借火补压",
+			"counter": "让消防犬熄火或走出有火侧",
+			"chapter": 2,
+			"maps": [
+				"M08"
+			],
+			"size": 1,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC39": {
+			"name": "干涸收盘",
+			"role": "环境",
+			"theme": "搁浅的破盘生出细腿",
+			"op": "drain",
+			"hp": 60,
+			"attack": 10,
+			"speed": 4,
+			"move": 2,
+			"reach": 4,
+			"power": 12,
+			"threat": 6,
+			"intent": "收湿夺护",
+			"behavior": "吸掉锁格目标的潮湿并给自己护盾；干燥时仅有冲击",
+			"counter": "等潮湿到期、离开锁格或提前破坏护卫",
+			"chapter": 2,
+			"maps": [
+				"M07"
+			],
+			"size": 2,
+			"armor": 0,
+			"reward": "encounter",
+			"cooldown": 2
+		},
+		"EC40": {
+			"name": "熔刻监工",
+			"role": "精英",
+			"theme": "圆规形长爪穿过融蜡边",
+			"op": "reaper",
+			"hp": 100,
+			"attack": 14,
+			"speed": 5,
+			"move": 2,
+			"reach": 4,
+			"power": 16,
+			"threat": 8,
+			"intent": "熔刻圆规",
+			"behavior": "标出冲击区，半血后改成带安全中心的外圈",
+			"counter": "读出转阶段，外圈时可站中心或退至圈外",
+			"chapter": 2,
+			"maps": [
+				"M08"
+			],
+			"size": 3,
+			"armor": 1,
+			"reward": "elite",
+			"cooldown": 1
+		}
+	},
+	"encounters": {
+		"ecology_01": {
+			"map": "M01",
+			"kind": "normal",
+			"enemies": [
+				"EC01",
+				"EC02"
+			],
+			"name": "斜口夺盾",
+			"link": "pin",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"ecology_02": {
+			"map": "M01",
+			"kind": "normal",
+			"enemies": [
+				"EC03",
+				"EC04"
+			],
+			"name": "锁链尽头",
+			"link": "chase",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"ecology_03": {
+			"map": "M01",
+			"kind": "normal",
+			"enemies": [
+				"EC05",
+				"EC06"
+			],
+			"name": "灰崖余响",
+			"link": "grief",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"ecology_04": {
+			"map": "M02",
+			"kind": "normal",
+			"enemies": [
+				"EC07",
+				"EC08"
+			],
+			"name": "抄经廊追履",
+			"link": "track",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"ecology_05": {
+			"map": "M02",
+			"kind": "normal",
+			"enemies": [
+				"EC09",
+				"EC10"
+			],
+			"name": "卷页护送",
+			"link": "cover",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"ecology_06": {
+			"map": "M03",
+			"kind": "normal",
+			"enemies": [
+				"EC11",
+				"EC12"
+			],
+			"name": "针庭弹道",
+			"link": "fireline",
+			"level": 10,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"ecology_07": {
+			"map": "M03",
+			"kind": "normal",
+			"enemies": [
+				"EC13",
+				"EC14"
+			],
+			"name": "双梭回响",
+			"link": "angle",
+			"level": 10,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"ecology_08": {
+			"map": "M04",
+			"kind": "elite",
+			"enemies": [
+				"EC15",
+				"EC30"
+			],
+			"name": "闸门交接",
+			"link": "bolt",
+			"level": 13,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"ecology_09": {
+			"map": "M04",
+			"kind": "elite",
+			"enemies": [
+				"EC16",
+				"EC17"
+			],
+			"name": "断纹绝句",
+			"link": "silence",
+			"level": 12,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"ecology_10": {
+			"map": "M04",
+			"kind": "elite",
+			"enemies": [
+				"EC18",
+				"EC19"
+			],
+			"name": "沉桩错拍",
+			"link": "tether",
+			"level": 12,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"ecology_11": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC20",
+				"EC21"
+			],
+			"name": "阶口递盾",
+			"link": "still",
+			"level": 10,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"ecology_12": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC22",
+				"EC23"
+			],
+			"name": "高坡急缝",
+			"link": "resuscitate",
+			"level": 10,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"ecology_13": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC24",
+				"EC25"
+			],
+			"name": "夹灯借拍",
+			"link": "",
+			"level": 11,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"ecology_14": {
+			"map": "M06",
+			"kind": "normal",
+			"enemies": [
+				"EC26",
+				"EC27"
+			],
+			"name": "廊口两重盾",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"ecology_15": {
+			"map": "M06",
+			"kind": "normal",
+			"enemies": [
+				"EC28",
+				"EC29"
+			],
+			"name": "反针蓄撞",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"ecology_16": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC31",
+				"EC32"
+			],
+			"name": "井膜双巢",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"ecology_17": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC33",
+				"EC34"
+			],
+			"name": "雨针陷线",
+			"link": "",
+			"level": 10,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"ecology_18": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC39",
+				"EC36"
+			],
+			"name": "潮汐收盘",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"ecology_19": {
+			"map": "M08",
+			"kind": "elite",
+			"enemies": [
+				"EC37",
+				"EC38"
+			],
+			"name": "高缝炭潮",
+			"link": "",
+			"level": 14,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"ecology_20": {
+			"map": "M08",
+			"kind": "elite",
+			"enemies": [
+				"EC35",
+				"EC40"
+			],
+			"name": "炉环闸板",
+			"link": "",
+			"level": 14,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"ecology_clock": {
+			"map": "M04",
+			"kind": "boss",
+			"enemies": [
+				"B01",
+				"EC21"
+			],
+			"name": "守钟递盾",
+			"link": "",
+			"level": 17,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"ecology_furnace": {
+			"map": "M08",
+			"kind": "boss",
+			"enemies": [
+				"B02",
+				"EC38"
+			],
+			"name": "熔炉残炭",
+			"link": "",
+			"level": 20,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"c1_salt_flip": {
+			"map": "M01",
+			"kind": "normal",
+			"enemies": [
+				"EC01",
+				"EC06"
+			],
+			"name": "盐牙翻垛",
+			"link": "",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"c1_salt_break": {
+			"map": "M01",
+			"kind": "normal",
+			"enemies": [
+				"EC02",
+				"EC05"
+			],
+			"name": "扣盾哀鸣",
+			"link": "",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"c1_salt_veteran": {
+			"map": "M01",
+			"kind": "normal",
+			"enemies": [
+				"EC03",
+				"EC05"
+			],
+			"name": "旧镣守灰",
+			"link": "",
+			"level": 11,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"c1_script_shadow": {
+			"map": "M02",
+			"kind": "normal",
+			"enemies": [
+				"EC07",
+				"EC09"
+			],
+			"name": "折影窥页",
+			"link": "",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"c1_script_guard": {
+			"map": "M02",
+			"kind": "normal",
+			"enemies": [
+				"EC08",
+				"EC10"
+			],
+			"name": "追履牵盾",
+			"link": "",
+			"level": 8,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"c1_script_ambush": {
+			"map": "M02",
+			"kind": "normal",
+			"enemies": [
+				"EC06",
+				"EC07"
+			],
+			"name": "翻垛折影",
+			"link": "",
+			"level": 11,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"c1_needle_cross": {
+			"map": "M03",
+			"kind": "normal",
+			"enemies": [
+				"EC11",
+				"EC13"
+			],
+			"name": "窗弩双梭",
+			"link": "",
+			"level": 10,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"c1_needle_rain": {
+			"map": "M03",
+			"kind": "normal",
+			"enemies": [
+				"EC12",
+				"EC14"
+			],
+			"name": "坠墨砾雨",
+			"link": "",
+			"level": 10,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"c1_needle_fire": {
+			"map": "M03",
+			"kind": "normal",
+			"enemies": [
+				"EC11",
+				"EC14"
+			],
+			"name": "窗弩砾帽",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"c1_clock_snare": {
+			"map": "M04",
+			"kind": "normal",
+			"enemies": [
+				"EC15",
+				"EC16"
+			],
+			"name": "封缝吞钟",
+			"link": "",
+			"level": 9,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"c1_clock_hook": {
+			"map": "M04",
+			"kind": "normal",
+			"enemies": [
+				"EC15",
+				"EC18"
+			],
+			"name": "封缝沉钩",
+			"link": "",
+			"level": 9,
+			"weight": 1,
+			"chapter": 1,
+			"half": 0
+		},
+		"c1_clock_mute": {
+			"map": "M04",
+			"kind": "normal",
+			"enemies": [
+				"EC16",
+				"EC18"
+			],
+			"name": "吞钟沉钩",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"c1_clock_bolt": {
+			"map": "M04",
+			"kind": "normal",
+			"enemies": [
+				"EC11",
+				"EC15"
+			],
+			"name": "窗弩封缝",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 1,
+			"half": 1
+		},
+		"c2_terrace_still": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC20",
+				"EC23"
+			],
+			"name": "歇步滤骨",
+			"link": "",
+			"level": 10,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_terrace_gift": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC21",
+				"EC25"
+			],
+			"name": "梯盾递灯",
+			"link": "",
+			"level": 10,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_terrace_triage": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC22",
+				"EC24"
+			],
+			"name": "崖绷借拍",
+			"link": "",
+			"level": 10,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_terrace_lantern": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC23",
+				"EC25"
+			],
+			"name": "滤骨递灯",
+			"link": "",
+			"level": 13,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"c2_relay_body": {
+			"map": "M06",
+			"kind": "normal",
+			"enemies": [
+				"EC06",
+				"EC09"
+			],
+			"name": "翻垛窥页",
+			"link": "",
+			"level": 11,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_relay_mirror": {
+			"map": "M06",
+			"kind": "normal",
+			"enemies": [
+				"EC08",
+				"EC13"
+			],
+			"name": "追履双梭",
+			"link": "",
+			"level": 11,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_relay_pain": {
+			"map": "M06",
+			"kind": "normal",
+			"enemies": [
+				"EC14",
+				"EC18"
+			],
+			"name": "砾帽沉钩",
+			"link": "",
+			"level": 14,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"c2_flood_nest": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC11",
+				"EC16"
+			],
+			"name": "窗弩吞钟",
+			"link": "",
+			"level": 11,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_flood_sting": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC13",
+				"EC18"
+			],
+			"name": "双梭沉钩",
+			"link": "",
+			"level": 11,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_flood_tide": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC12",
+				"EC15"
+			],
+			"name": "坠墨封缝",
+			"link": "",
+			"level": 11,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_flood_drain": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC16",
+				"EC05"
+			],
+			"name": "吞钟哀犬",
+			"link": "",
+			"level": 14,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"c2_furnace_shutter": {
+			"map": "M08",
+			"kind": "normal",
+			"enemies": [
+				"EC35",
+				"EC38"
+			],
+			"name": "堤哨炭絮",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_furnace_wave": {
+			"map": "M08",
+			"kind": "normal",
+			"enemies": [
+				"EC36",
+				"EC35"
+			],
+			"name": "推潮堤哨",
+			"link": "",
+			"level": 12,
+			"weight": 1,
+			"chapter": 2,
+			"half": 0
+		},
+		"c2_furnace_drain": {
+			"map": "M08",
+			"kind": "normal",
+			"enemies": [
+				"EC39",
+				"EC38"
+			],
+			"name": "收盘炭絮",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"c2_furnace_guard": {
+			"map": "M08",
+			"kind": "normal",
+			"enemies": [
+				"EC35",
+				"EC39"
+			],
+			"name": "堤哨收盘",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 2,
+			"half": 1
+		},
+		"c3_m01_bolt": {
+			"map": "M01",
+			"kind": "normal",
+			"enemies": [
+				"EC01",
+				"EC11"
+			],
+			"name": "盐牙窗弩",
+			"link": "",
+			"level": 14,
+			"weight": 1,
+			"chapter": 3,
+			"half": 0
+		},
+		"c3_m01_hook": {
+			"map": "M01",
+			"kind": "normal",
+			"enemies": [
+				"EC03",
+				"EC18"
+			],
+			"name": "追徒沉钩",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 3,
+			"half": 1
+		},
+		"c3_m02_weave": {
+			"map": "M02",
+			"kind": "normal",
+			"enemies": [
+				"EC07",
+				"EC13"
+			],
+			"name": "折影双梭",
+			"link": "",
+			"level": 14,
+			"weight": 1,
+			"chapter": 3,
+			"half": 0
+		},
+		"c3_m02_tow": {
+			"map": "M02",
+			"kind": "normal",
+			"enemies": [
+				"EC09",
+				"EC18"
+			],
+			"name": "窥鼠沉钩",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 3,
+			"half": 1
+		},
+		"c3_m03_mortar": {
+			"map": "M03",
+			"kind": "normal",
+			"enemies": [
+				"EC12",
+				"EC15"
+			],
+			"name": "坠墨封缝",
+			"link": "",
+			"level": 14,
+			"weight": 1,
+			"chapter": 3,
+			"half": 0
+		},
+		"c3_m03_cross": {
+			"map": "M03",
+			"kind": "normal",
+			"enemies": [
+				"EC13",
+				"EC16"
+			],
+			"name": "双梭吞钟",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 3,
+			"half": 1
+		},
+		"c3_m04_clock": {
+			"map": "M04",
+			"kind": "normal",
+			"enemies": [
+				"EC15",
+				"EC20"
+			],
+			"name": "封缝歇步",
+			"link": "",
+			"level": 14,
+			"weight": 1,
+			"chapter": 3,
+			"half": 0
+		},
+		"c3_m04_bride": {
+			"map": "M04",
+			"kind": "normal",
+			"enemies": [
+				"EC18",
+				"EC25"
+			],
+			"name": "沉钩递灯",
+			"link": "",
+			"level": 16,
+			"weight": 1,
+			"chapter": 3,
+			"half": 1
+		},
+		"c3_m05_relay": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC20",
+				"EC22"
+			],
+			"name": "歇步急缝",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 3,
+			"half": 0
+		},
+		"c3_m05_gift": {
+			"map": "M05",
+			"kind": "normal",
+			"enemies": [
+				"EC21",
+				"EC33"
+			],
+			"name": "梯盾尾信",
+			"link": "",
+			"level": 16,
+			"weight": 1,
+			"chapter": 3,
+			"half": 1
+		},
+		"c3_m06_body": {
+			"map": "M06",
+			"kind": "normal",
+			"enemies": [
+				"EC06",
+				"EC09"
+			],
+			"name": "翻垛窥页",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 3,
+			"half": 0
+		},
+		"c3_m06_pain": {
+			"map": "M06",
+			"kind": "normal",
+			"enemies": [
+				"EC16",
+				"EC22"
+			],
+			"name": "吞钟急缝",
+			"link": "",
+			"level": 17,
+			"weight": 1,
+			"chapter": 3,
+			"half": 1
+		},
+		"c3_m07_nest": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC31",
+				"EC26"
+			],
+			"name": "井膜檐盾",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 3,
+			"half": 0
+		},
+		"c3_m07_sting": {
+			"map": "M07",
+			"kind": "normal",
+			"enemies": [
+				"EC34",
+				"EC28"
+			],
+			"name": "晾针蓄撞",
+			"link": "",
+			"level": 17,
+			"weight": 1,
+			"chapter": 3,
+			"half": 1
+		},
+		"c3_m08_shutter": {
+			"map": "M08",
+			"kind": "normal",
+			"enemies": [
+				"EC35",
+				"EC29"
+			],
+			"name": "堤哨回针",
+			"link": "",
+			"level": 15,
+			"weight": 1,
+			"chapter": 3,
+			"half": 0
+		},
+		"c3_m08_fire": {
+			"map": "M08",
+			"kind": "normal",
+			"enemies": [
+				"EC38",
+				"EC27"
+			],
+			"name": "炭絮卡栓",
+			"link": "",
+			"level": 17,
+			"weight": 1,
+			"chapter": 3,
+			"half": 1
+		}
+	},
+	"relations": {
+		"pin": {
+			"name": "斜口夺盾",
+			"leader": "EC01",
+			"partner": "EC02",
+			"mode": "pin",
+			"distance": 5,
+			"description": "夹客施压后，能连线的碎扣獾补一记低伤，暴露夹角风险。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"chase": {
+			"name": "锁链尽头",
+			"leader": "EC03",
+			"partner": "EC04",
+			"mode": "root",
+			"distance": 5,
+			"description": "追徒命中原锁格后，划界犬钉住该落脚点。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"grief": {
+			"name": "灰崖余响",
+			"leader": "EC05",
+			"partner": "EC06",
+			"mode": "rage",
+			"distance": 5,
+			"description": "哀犬行动后，仍在连线中的翻垛猬后援使它狂怒。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"track": {
+			"name": "抄经廊追履",
+			"leader": "EC07",
+			"partner": "EC08",
+			"mode": "mark",
+			"distance": 5,
+			"description": "折影貂从侧翼击中目标后，追履虱扯开伤口造成流血。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"cover": {
+			"name": "卷页护送",
+			"leader": "EC09",
+			"partner": "EC10",
+			"mode": "guard",
+			"distance": 5,
+			"description": "窥鼠突进命中后，牵盾鼬保护穿越障碍后的同伴。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"fireline": {
+			"name": "针庭弹道",
+			"leader": "EC11",
+			"partner": "EC12",
+			"mode": "weak",
+			"distance": 5,
+			"description": "窗弩直射命中后，坠墨鸦削弱截住飞矢的目标。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"angle": {
+			"name": "双梭回响",
+			"leader": "EC13",
+			"partner": "EC14",
+			"mode": "ray",
+			"distance": 5,
+			"description": "双梭交射命中后，仍有视线的响鼠追加一枚跳弹。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"bolt": {
+			"name": "闸门交接",
+			"leader": "EC15",
+			"partner": "EC30",
+			"mode": "pin",
+			"distance": 5,
+			"description": "羽犬压制锁格后，执卒用短撞补伤。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"silence": {
+			"name": "断纹绝句",
+			"leader": "EC16",
+			"partner": "EC17",
+			"mode": "seal",
+			"distance": 5,
+			"description": "吞钟蜗成功打断法术后，典狱进一步削弱目标。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"tether": {
+			"name": "沉桩错拍",
+			"leader": "EC18",
+			"partner": "EC19",
+			"mode": "pull",
+			"distance": 5,
+			"description": "沉钩蚕拉动目标后，错拍司犬再压后其尚未开始的行动；顺序已确定时改为虚弱。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"still": {
+			"name": "阶口递盾",
+			"leader": "EC20",
+			"partner": "EC21",
+			"mode": "guard",
+			"distance": 5,
+			"description": "歇步鱼压制驻足者后，梯盾蜥护住未移动的同伴。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		},
+		"resuscitate": {
+			"name": "高坡急缝",
+			"leader": "EC22",
+			"partner": "EC23",
+			"mode": "heal",
+			"distance": 5,
+			"description": "崖绷蛾急缝低血队友后，滤骨鹭反向为它补血。 每轮至多一次。",
+			"counter": "阻断搭档连线、拉开组合，或打断主导者的公开意图。"
+		}
+	},
+	"maps": {
+		"M01": {
+			"theme": "开阔围压",
+			"tactics": "中央开阔、两侧遮挡。留一个横移方向对付夹击和落点。",
+			"pools": {
+				"normal": [
+					"ecology_01",
+					"ecology_02",
+					"ecology_03",
+					"c1_salt_flip",
+					"c1_salt_break",
+					"c1_salt_veteran",
+					"c3_m01_bolt",
+					"c3_m01_hook"
+				],
+				"elite": [],
+				"boss": []
+			}
+		},
+		"M02": {
+			"theme": "狭道穿插",
+			"tactics": "狭口和侧道改变追击、援护落点。阻塞侧翼可切断增援。",
+			"pools": {
+				"normal": [
+					"ecology_04",
+					"ecology_05",
+					"c1_script_shadow",
+					"c1_script_guard",
+					"c1_script_ambush",
+					"c3_m02_weave",
+					"c3_m02_tow"
+				],
+				"elite": [],
+				"boss": []
+			}
+		},
+		"M03": {
+			"theme": "弹道封锁",
+			"tactics": "开放侧翼与尖刺交错，可在蓄力后离开双射线交点。",
+			"pools": {
+				"normal": [
+					"ecology_06",
+					"ecology_07",
+					"c1_needle_cross",
+					"c1_needle_rain",
+					"c1_needle_fire",
+					"c3_m03_mortar",
+					"c3_m03_cross"
+				],
+				"elite": [],
+				"boss": []
+			}
+		},
+		"M04": {
+			"theme": "钟庭控线",
+			"tactics": "炉钟庭为早期精英与首领场。用踏板、墙柱和先攻拆开锁格。",
+			"pools": {
+				"normal": [
+					"c1_clock_snare",
+					"c1_clock_hook",
+					"c1_clock_mute",
+					"c1_clock_bolt",
+					"c3_m04_clock",
+					"c3_m04_bride"
+				],
+				"elite": [
+					"ecology_08",
+					"ecology_09",
+					"ecology_10"
+				],
+				"boss": [
+					"ecology_clock"
+				]
+			}
+		},
+		"M05": {
+			"theme": "阶地支援",
+			"tactics": "高地、坡口与掩体提高几何站位价值。先分离受保护的敌人。",
+			"pools": {
+				"normal": [
+					"ecology_11",
+					"ecology_12",
+					"ecology_13",
+					"c2_terrace_still",
+					"c2_terrace_gift",
+					"c2_terrace_triage",
+					"c2_terrace_lantern",
+					"c3_m05_relay",
+					"c3_m05_gift"
+				],
+				"elite": [],
+				"boss": []
+			}
+		},
+		"M06": {
+			"theme": "驿站阻拦",
+			"tactics": "接应点和出口给队伍第二个目标，重装敌人争夺近身通路。",
+			"pools": {
+				"normal": [
+					"ecology_14",
+					"ecology_15",
+					"c2_relay_body",
+					"c2_relay_mirror",
+					"c2_relay_pain",
+					"c3_m06_body",
+					"c3_m06_pain"
+				],
+				"elite": [],
+				"boss": []
+			}
+		},
+		"M07": {
+			"theme": "渡口孵伏",
+			"tactics": "潮序、狭窄渡口和干湿地会放大陷阱路线选择。",
+			"pools": {
+				"normal": [
+					"ecology_16",
+					"ecology_17",
+					"ecology_18",
+					"c2_flood_nest",
+					"c2_flood_sting",
+					"c2_flood_tide",
+					"c2_flood_drain",
+					"c3_m07_nest",
+					"c3_m07_sting"
+				],
+				"elite": [],
+				"boss": []
+			}
+		},
+		"M08": {
+			"theme": "终炉复合威胁",
+			"tactics": "炉阀、石柱和火格限制终局站位，注意长距离击退与外圈。",
+			"pools": {
+				"normal": [
+					"c2_furnace_shutter",
+					"c2_furnace_wave",
+					"c2_furnace_drain",
+					"c2_furnace_guard",
+					"c3_m08_shutter",
+					"c3_m08_fire"
+				],
+				"elite": [
+					"ecology_19",
+					"ecology_20"
+				],
+				"boss": [
+					"ecology_furnace"
+				]
+			}
+		}
+	},
+	"budgets": {
+		"1": [
+			10,
+			13,
+			16,
+			18
+		],
+		"2": [
+			13,
+			15,
+			18,
+			21
+		],
+		"3": [
+			15,
+			18,
+			21,
+			24
+		]
+	},
+	"baseline_chance": 8,
+	"boss_baseline_chance": 45,
+	"summons": {
+		"EC_WISP": {
+			"name": "灰膜幼足",
+			"hp": 24,
+			"attack": 8,
+			"speed": 4,
+			"move": 2,
+			"reach": 1
+		},
+		"EC_SHELL": {
+			"name": "潮壳短卫",
+			"hp": 30,
+			"attack": 9,
+			"speed": 2,
+			"move": 1,
+			"reach": 1
+		}
+	},
+	"elite_reward": 19
+}

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/scaling_term_data.gd" id="term"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="pattern"]
+
+[sub_resource type="Resource" id="term_0"]
+script = ExtResource("term")
+stat_type = 4
+coefficient = 0.25
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("effect")
+effect_type = 1
+amount = 1
+scaling_terms = Array[ExtResource("term")]([SubResource("term_0")])
+
+[sub_resource type="Resource" id="effect_2"]
+script = ExtResource("effect")
+effect_type = 8
+amount = 1
+
+[sub_resource type="Resource" id="pattern"]
+script = ExtResource("pattern")
+kind = 1
+radius = 1
+
+[resource]
+script = ExtResource("skill")
+id = "fortifying_hymn"
+display_name = "坚心颂"
+description = "自身及周围 1 格友军分别恢复基础 6 + 向下取整（0.25 × 法术强度）生命，并降低 1 压力；治疗和降压独立结算。全部目标满生命且零压力时不可用，不清除恐慌。"
+ap_cost = 2
+cooldown = 3
+range = 1
+target_type = 3
+target_group = 1
+requires_los = false
+require_all_effects = false
+require_effective_target = true
+skill_family = 4
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_1"), SubResource("effect_2")])
+target_pattern = SubResource("pattern")
+setup_tags = Array[int]([8])
+payoff_tags = Array[int]([7, 15])
+package_tags = Array[int]([5, 6, 7])
+

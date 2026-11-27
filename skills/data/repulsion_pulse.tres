@@ -1,0 +1,39 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="pattern"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 4
+distance = 1
+
+[sub_resource type="Resource" id="pattern"]
+script = ExtResource("pattern")
+kind = 1
+radius = 1
+
+[resource]
+script = ExtResource("skill")
+id = "repulsion_pulse"
+display_name = "斥力波"
+description = "按稳定单位编号依次尝试把自身周围 1 格敌人向外推 1 格，不造成直接伤害；每次立即更新占用。至少一个敌人可实际移动时才可使用。"
+ap_cost = 1
+cooldown = 2
+range = 1
+target_type = 3
+target_group = 0
+requires_los = false
+require_actual_forced_move = true
+require_effective_target = true
+skill_family = 5
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0")])
+target_pattern = SubResource("pattern")
+setup_tags = Array[int]([5, 9])
+payoff_tags = Array[int]([17])
+package_tags = Array[int]([2, 3, 4])
+

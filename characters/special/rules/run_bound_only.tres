@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/special/special_rule_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rule_id = "run_bound_only"
+display_name = "远征限定"
+description = "仅在当前远征有效，远征结束后离队（Run系统接入后生效）。"
+polarity = 1
+scope = 1
+rule_type = 3
+parameters = {}

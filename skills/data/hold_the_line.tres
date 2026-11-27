@@ -1,0 +1,34 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="3"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("2")
+effect_type = 6
+status_id = "guard"
+
+[sub_resource type="Resource" id="pattern"]
+script = ExtResource("3")
+kind = 1
+radius = 1
+
+[resource]
+script = ExtResource("1")
+id = "hold_the_line"
+display_name = "守住阵线"
+description = "自身及周围 1 格内的友军获得护盾；跳过已有护盾的单位。如果没有任何单位能够获得护盾，则不能施放。"
+ap_cost = 2
+cooldown = 3
+range = 1
+target_type = 3
+skill_family = 0
+allowed_character_id = ""
+require_effective_target = true
+requires_los = false
+target_group = 1
+target_pattern = SubResource("pattern")
+effects = Array[ExtResource("2")]([SubResource("effect_0")])
+setup_tags = Array[int]([0])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0])

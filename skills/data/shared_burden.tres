@@ -1,0 +1,37 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 8
+amount = 2
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("effect")
+effect_type = 7
+amount = 1
+recipient = 1
+
+[resource]
+script = ExtResource("skill")
+id = "shared_burden"
+display_name = "共担"
+description = "降低 2 格内另一名友军的 2 压力，同时自身增加 1 压力；自身增压正常经过沉着、稳健神经与恐慌规则。目标零压力时不可用，不检查视线，不移除恐慌。"
+ap_cost = 1
+cooldown = 2
+range = 2
+target_type = 1
+allow_self = false
+requires_los = false
+require_effective_target = true
+skill_family = 4
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0"), SubResource("effect_1")])
+setup_tags = Array[int]([7])
+payoff_tags = Array[int]([7, 15])
+package_tags = Array[int]([5, 7])
+

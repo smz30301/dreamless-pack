@@ -1,0 +1,1646 @@
+{
+	"schema_version": 2,
+	"group": "skills",
+	"roots": [
+		{
+			"id": "bodyguard",
+			"path": "res://skills/data/bodyguard.tres"
+		},
+		{
+			"id": "battering_ram",
+			"path": "res://skills/data/battering_ram.tres"
+		},
+		{
+			"id": "mark_prey",
+			"path": "res://skills/data/mark_prey.tres"
+		},
+		{
+			"id": "rescue_step",
+			"path": "res://skills/data/rescue_step.tres"
+		},
+		{
+			"id": "protector_step",
+			"path": "res://skills/data/protector_step.tres"
+		},
+		{
+			"id": "hold_the_line",
+			"path": "res://skills/data/hold_the_line.tres"
+		},
+		{
+			"id": "heavy_blow",
+			"path": "res://skills/data/heavy_blow.tres"
+		},
+		{
+			"id": "cleave",
+			"path": "res://skills/data/cleave.tres"
+		},
+		{
+			"id": "backstab",
+			"path": "res://skills/data/backstab.tres"
+		},
+		{
+			"id": "pounce",
+			"path": "res://skills/data/pounce.tres"
+		},
+		{
+			"id": "execute",
+			"path": "res://skills/data/execute.tres"
+		},
+		{
+			"id": "arcane_bolt",
+			"path": "res://skills/data/arcane_bolt.tres"
+		},
+		{
+			"id": "gravity_grip",
+			"path": "res://skills/data/gravity_grip.tres"
+		},
+		{
+			"id": "arcane_burst",
+			"path": "res://skills/data/arcane_burst.tres"
+		},
+		{
+			"id": "mend",
+			"path": "res://skills/data/mend.tres"
+		},
+		{
+			"id": "calm_rally",
+			"path": "res://skills/data/calm_rally.tres"
+		},
+		{
+			"id": "binding_curse",
+			"path": "res://skills/data/binding_curse.tres"
+		},
+		{
+			"id": "disrupting_howl",
+			"path": "res://skills/data/disrupting_howl.tres"
+		},
+		{
+			"id": "shield_bash",
+			"path": "res://skills/data/shield_bash.tres"
+		},
+		{
+			"id": "brace",
+			"path": "res://skills/data/brace.tres"
+		},
+		{
+			"id": "interpose",
+			"path": "res://skills/data/interpose.tres"
+		},
+		{
+			"id": "guard_breaker",
+			"path": "res://skills/data/guard_breaker.tres"
+		},
+		{
+			"id": "follow_through",
+			"path": "res://skills/data/follow_through.tres"
+		},
+		{
+			"id": "overrun",
+			"path": "res://skills/data/overrun.tres"
+		},
+		{
+			"id": "ambush",
+			"path": "res://skills/data/ambush.tres"
+		},
+		{
+			"id": "hamstring",
+			"path": "res://skills/data/hamstring.tres"
+		},
+		{
+			"id": "ghost_retreat",
+			"path": "res://skills/data/ghost_retreat.tres"
+		},
+		{
+			"id": "chain_spark",
+			"path": "res://skills/data/chain_spark.tres"
+		},
+		{
+			"id": "arcane_barrier",
+			"path": "res://skills/data/arcane_barrier.tres"
+		},
+		{
+			"id": "phase_exchange",
+			"path": "res://skills/data/phase_exchange.tres"
+		},
+		{
+			"id": "fortifying_hymn",
+			"path": "res://skills/data/fortifying_hymn.tres"
+		},
+		{
+			"id": "inspire",
+			"path": "res://skills/data/inspire.tres"
+		},
+		{
+			"id": "shared_burden",
+			"path": "res://skills/data/shared_burden.tres"
+		},
+		{
+			"id": "repulsion_pulse",
+			"path": "res://skills/data/repulsion_pulse.tres"
+		},
+		{
+			"id": "pin_down",
+			"path": "res://skills/data/pin_down.tres"
+		},
+		{
+			"id": "disrupt",
+			"path": "res://skills/data/disrupt.tres"
+		}
+	],
+	"resources": [
+		{
+			"path": "res://skills/data/ambush.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/ambush.tres::condition_0",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 2
+			}
+		},
+		{
+			"path": "res://skills/data/ambush.tres::condition_4",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 2
+			}
+		},
+		{
+			"path": "res://skills/data/ambush.tres::effect_3",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 2,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/ambush.tres::effect_5",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/ambush.tres::term_1",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/ambush.tres::term_2",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.25
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_barrier.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 3,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_barrier.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_bolt.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 1,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_bolt.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 2,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_bolt.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.75
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_burst.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 2,
+				"cooldown": 3,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_burst.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_burst.tres::pattern",
+			"script": "res://combat/target_pattern.gd",
+			"values": {
+				"radius": 1,
+				"length": 3,
+				"max_secondary_targets": 1,
+				"secondary_radius": 1
+			}
+		},
+		{
+			"path": "res://skills/data/arcane_burst.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/backstab.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/backstab.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 2,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/backstab.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/backstab.tres::term_0_1",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/battering_ram.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 2,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/battering_ram.tres::e0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 2,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/battering_ram.tres::e1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/battering_ram.tres::e2",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/binding_curse.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/binding_curse.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/bodyguard.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/bodyguard.tres::e0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/brace.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/brace.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/brace.tres::pattern",
+			"script": "res://combat/target_pattern.gd",
+			"values": {
+				"radius": 1,
+				"length": 3,
+				"max_secondary_targets": 1,
+				"secondary_radius": 1
+			}
+		},
+		{
+			"path": "res://skills/data/calm_rally.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/calm_rally.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/calm_rally.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.25
+			}
+		},
+		{
+			"path": "res://skills/data/chain_spark.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/chain_spark.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 2,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/chain_spark.tres::effect_3",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/chain_spark.tres::pattern",
+			"script": "res://combat/target_pattern.gd",
+			"values": {
+				"radius": 1,
+				"length": 3,
+				"max_secondary_targets": 1,
+				"secondary_radius": 1
+			}
+		},
+		{
+			"path": "res://skills/data/chain_spark.tres::term_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/chain_spark.tres::term_2",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.25
+			}
+		},
+		{
+			"path": "res://skills/data/cleave.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 2,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/cleave.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/cleave.tres::pattern",
+			"script": "res://combat/target_pattern.gd",
+			"values": {
+				"radius": 1,
+				"length": 3,
+				"max_secondary_targets": 1,
+				"secondary_radius": 1
+			}
+		},
+		{
+			"path": "res://skills/data/cleave.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/disrupt.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 3,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/disrupt.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/disrupting_howl.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 2,
+				"cooldown": 3,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/disrupting_howl.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/disrupting_howl.tres::pattern",
+			"script": "res://combat/target_pattern.gd",
+			"values": {
+				"radius": 2,
+				"length": 3,
+				"max_secondary_targets": 1,
+				"secondary_radius": 1
+			}
+		},
+		{
+			"path": "res://skills/data/execute.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 2,
+				"cooldown": 3,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/execute.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 2,
+				"distance": 1,
+				"bonus_amount": 3,
+				"bonus_hp_ratio_max": 0.5,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/execute.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.75
+			}
+		},
+		{
+			"path": "res://skills/data/follow_through.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 1,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/follow_through.tres::condition_0",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/follow_through.tres::effect_2",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 2,
+				"distance": 1,
+				"bonus_amount": 2,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/follow_through.tres::term_1",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/fortifying_hymn.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 2,
+				"cooldown": 3,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/fortifying_hymn.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 6,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/fortifying_hymn.tres::effect_2",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/fortifying_hymn.tres::pattern",
+			"script": "res://combat/target_pattern.gd",
+			"values": {
+				"radius": 1,
+				"length": 3,
+				"max_secondary_targets": 1,
+				"secondary_radius": 1
+			}
+		},
+		{
+			"path": "res://skills/data/fortifying_hymn.tres::term_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.25
+			}
+		},
+		{
+			"path": "res://skills/data/ghost_retreat.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/ghost_retreat.tres::condition_1",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 1
+			}
+		},
+		{
+			"path": "res://skills/data/ghost_retreat.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 2,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/ghost_retreat.tres::effect_2",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/gravity_grip.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/gravity_grip.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/gravity_grip.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/gravity_grip.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/guard_breaker.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/guard_breaker.tres::condition_2",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/guard_breaker.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 2,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/guard_breaker.tres::effect_3",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/guard_breaker.tres::term_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/hamstring.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/hamstring.tres::condition_2",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/hamstring.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/hamstring.tres::effect_3",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/hamstring.tres::term_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/heavy_blow.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 1,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/heavy_blow.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 3,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/heavy_blow.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/hold_the_line.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 2,
+				"cooldown": 3,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/hold_the_line.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/hold_the_line.tres::pattern",
+			"script": "res://combat/target_pattern.gd",
+			"values": {
+				"radius": 1,
+				"length": 3,
+				"max_secondary_targets": 1,
+				"secondary_radius": 1
+			}
+		},
+		{
+			"path": "res://skills/data/inspire.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/inspire.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/interpose.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/interpose.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/interpose.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/mark_prey.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 1,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/mark_prey.tres::e0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/mend.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/mend.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 6,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/mend.tres::term_0_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/overrun.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 2,
+				"cooldown": 3,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/overrun.tres::condition_2",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/overrun.tres::condition_4",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/overrun.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 3,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/overrun.tres::effect_3",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/overrun.tres::effect_5",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/overrun.tres::term_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/phase_exchange.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/phase_exchange.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/pin_down.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 3
+			}
+		},
+		{
+			"path": "res://skills/data/pin_down.tres::condition_0",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/pin_down.tres::condition_2",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/pin_down.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/pin_down.tres::effect_3",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/pounce.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/pounce.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 2,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/pounce.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/pounce.tres::term_1_0",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.25
+			}
+		},
+		{
+			"path": "res://skills/data/pounce.tres::term_1_1",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		},
+		{
+			"path": "res://skills/data/protector_step.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/protector_step.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 2,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/protector_step.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/repulsion_pulse.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/repulsion_pulse.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/repulsion_pulse.tres::pattern",
+			"script": "res://combat/target_pattern.gd",
+			"values": {
+				"radius": 1,
+				"length": 3,
+				"max_secondary_targets": 1,
+				"secondary_radius": 1
+			}
+		},
+		{
+			"path": "res://skills/data/rescue_step.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/rescue_step.tres::e0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/shared_burden.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 2
+			}
+		},
+		{
+			"path": "res://skills/data/shared_burden.tres::effect_0",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 2,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/shared_burden.tres::effect_1",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/shield_bash.tres",
+			"script": "res://skills/skill_data.gd",
+			"values": {
+				"ap_cost": 1,
+				"cooldown": 2,
+				"range": 1
+			}
+		},
+		{
+			"path": "res://skills/data/shield_bash.tres::condition_0",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/shield_bash.tres::condition_3",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/shield_bash.tres::condition_5",
+			"script": "res://combat/combat_condition_data.gd",
+			"values": {
+				"threshold": 0
+			}
+		},
+		{
+			"path": "res://skills/data/shield_bash.tres::effect_2",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 1,
+				"distance": 1,
+				"bonus_amount": 2,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/shield_bash.tres::effect_4",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/shield_bash.tres::effect_6",
+			"script": "res://combat/combat_effect_data.gd",
+			"values": {
+				"amount": 0,
+				"distance": 1,
+				"bonus_amount": 0,
+				"bonus_hp_ratio_max": -1,
+				"status_duration": 1,
+				"min_starting_stress": 0,
+				"object_hp": 3
+			}
+		},
+		{
+			"path": "res://skills/data/shield_bash.tres::term_1",
+			"script": "res://combat/scaling_term_data.gd",
+			"values": {
+				"coefficient": 0.5
+			}
+		}
+	],
+	"damage_formulas": {
+		"res://skills/data/battering_ram.tres::e0": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 3,
+			"scaling": {
+				"attack_power": 0.4,
+				"agility": 0.4
+			}
+		},
+		"res://skills/data/heavy_blow.tres::effect_0": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 4,
+			"scaling": {
+				"attack_power": 0.9
+			}
+		},
+		"res://skills/data/cleave.tres::effect_0": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 3,
+			"scaling": {
+				"attack_power": 0.6
+			}
+		},
+		"res://skills/data/backstab.tres::effect_0": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 4,
+			"scaling": {
+				"attack_power": 0.5,
+				"agility": 0.4
+			}
+		},
+		"res://skills/data/pounce.tres::effect_1": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 3,
+			"scaling": {
+				"attack_power": 0.4,
+				"agility": 0.4
+			}
+		},
+		"res://skills/data/execute.tres::effect_0": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 5,
+			"scaling": {
+				"attack_power": 1
+			}
+		},
+		"res://skills/data/arcane_bolt.tres::effect_0": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 3,
+			"scaling": {
+				"spell_power": 1
+			}
+		},
+		"res://skills/data/gravity_grip.tres::effect_0": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 2,
+			"scaling": {
+				"spell_power": 0.6
+			}
+		},
+		"res://skills/data/arcane_burst.tres::effect_0": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 3,
+			"scaling": {
+				"spell_power": 0.7
+			}
+		},
+		"res://skills/data/shield_bash.tres::effect_2": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 3,
+			"scaling": {
+				"attack_power": 0.7
+			}
+		},
+		"res://skills/data/guard_breaker.tres::effect_1": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 4,
+			"scaling": {
+				"attack_power": 0.8
+			}
+		},
+		"res://skills/data/follow_through.tres::effect_2": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 4,
+			"scaling": {
+				"attack_power": 0.7
+			}
+		},
+		"res://skills/data/overrun.tres::effect_1": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 4,
+			"scaling": {
+				"attack_power": 0.8
+			}
+		},
+		"res://skills/data/ambush.tres::effect_3": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 4,
+			"scaling": {
+				"attack_power": 0.5,
+				"agility": 0.3
+			}
+		},
+		"res://skills/data/hamstring.tres::effect_1": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 3,
+			"scaling": {
+				"attack_power": 0.7
+			}
+		},
+		"res://skills/data/chain_spark.tres::effect_1": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 3,
+			"scaling": {
+				"spell_power": 0.7
+			}
+		},
+		"res://skills/data/chain_spark.tres::effect_3": {
+			"formula_type": "attribute_scaled",
+			"base_damage": 2,
+			"scaling": {
+				"spell_power": 0.4
+			}
+		}
+	},
+	"damage_descriptions": {
+		"battering_ram": "依次造成 {res://skills/data/battering_ram.tres::e0} 伤害、推开 1 格、施加易伤。推不动仍造成伤害并施加易伤。",
+		"heavy_blow": "对相邻敌人造成直接伤害：{res://skills/data/heavy_blow.tres::effect_0}。",
+		"cleave": "对自身周围 1 格内的敌人分别造成直接伤害：{res://skills/data/cleave.tres::effect_0}。不伤害友军或木箱。",
+		"backstab": "对相邻敌人造成直接伤害：{res://skills/data/backstab.tres::effect_0}。易伤目标额外增加 2，再正常结算易伤的通用加伤。",
+		"pounce": "选择 2 格内可见敌人，再选择其相邻合法空格；自身最多移动 2 格，然后造成直接伤害：{res://skills/data/pounce.tres::effect_1}。定身时不可用。",
+		"execute": "对相邻敌人造成直接伤害：{res://skills/data/execute.tres::effect_0}。执行前目标生命不超过生命上限的一半时，额外增加 3。",
+		"arcane_bolt": "对 3 格内可见敌人造成直接伤害：{res://skills/data/arcane_bolt.tres::effect_0}。",
+		"gravity_grip": "对 3 格内可见敌人造成直接伤害：{res://skills/data/gravity_grip.tres::effect_0}；随后尝试拉近 1 格。拉拽受阻或目标定身时，伤害仍正常结算。",
+		"arcane_burst": "选择 3 格内可见敌人所在格，对该格周围 1 格内的敌人分别造成直接伤害：{res://skills/data/arcane_burst.tres::effect_0}。不伤害友军或木箱。",
+		"shield_bash": "对相邻敌人造成{res://skills/data/shield_bash.tres::effect_2}的直接伤害。行动开始时自身有护盾：额外 +2，目标存活则施加虚弱；成功行动后消耗自身护盾。",
+		"guard_breaker": "对相邻敌人造成{res://skills/data/guard_breaker.tres::effect_1}的直接伤害。行动开始时目标有护盾：伤害仍正常扣除护盾，目标存活后获得易伤。",
+		"follow_through": "对相邻敌人造成{res://skills/data/follow_through.tres::effect_2}的直接伤害。目标本轮曾发生真实推拉位移时，额外 +2 伤害。",
+		"overrun": "对相邻敌人造成{res://skills/data/overrun.tres::effect_1}的直接伤害。本行动击杀目标后，若其原格仍合法则移动进入并获得护盾；推进失败不撤销击杀。",
+		"ambush": "对相邻敌人造成{res://skills/data/ambush.tres::effect_3}的直接伤害。本回合已主动移动至少 2 格时额外 +2，目标存活后施加易伤。救援或交换位置不累计主动移动。",
+		"hamstring": "对相邻敌人造成{res://skills/data/hamstring.tres::effect_1}的直接伤害。行动开始时目标已有易伤，且伤害后仍存活：施加定身，不移除易伤。",
+		"chain_spark": "对 3 格内可见主目标造成{res://skills/data/chain_spark.tres::effect_1}的伤害；从其相邻存活敌人中按生命比例、绝对生命、稳定编号选择最多 1 个副目标，造成{res://skills/data/chain_spark.tres::effect_3}的伤害。"
+	}
+}

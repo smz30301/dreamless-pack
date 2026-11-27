@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/nightmare.tres" id="nightmare"]
+[ext_resource type="Resource" path="res://enemy/abilities/whisper.tres" id="whisper"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/highest_stress.tres" id="p_highest_stress"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/not_panicked.tres" id="p_not_panicked"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="p_nearest"]
+
+[ext_resource type="Resource" path="res://enemy/abilities/whisperer_attack.tres" id="whisperer_attack"]
+
+[resource]
+script = ExtResource("data")
+enemy_id = "dread_whisperer"
+display_name = "恐惧低语者"
+role = 5
+marker = "D"
+max_hp = 9
+speed = 5
+move_range = 2
+attack_range = 2
+attack_damage = 1
+abilities = Array[Resource]([ExtResource("nightmare"), ExtResource("whisper"), ExtResource("whisperer_attack")])
+intent_priority = Array[String](["nightmare", "whisper", "whisperer_attack"])
+player_target_rules = Array[Resource]([ExtResource("p_highest_stress"), ExtResource("p_not_panicked"), ExtResource("p_nearest")])
+preferred_spawn_role = 2

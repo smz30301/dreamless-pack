@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "brain_chamber_circuit_rework_mechanism"
+display_name = "神经脉冲与脑核防御"
+description = "三组中继按固定顺序脉冲并提前显示路线；关闭节点会切断对应防御并开启神经捷径。关闭两点后移除脑核防御闸，仍须实际走到脑核；两叶与绕路始终连通。"
+visual_kind = "expansion_pulse"
+effect_type = "damage"
+center = Vector2i(5, -6)
+phases = [{"cells": [Vector2i(1, -6), Vector2i(2, -6), Vector2i(3, -6), Vector2i(4, -6), Vector2i(5, -6), Vector2i(-1, -5), Vector2i(0, -5), Vector2i(4, -5), Vector2i(5, -5), Vector2i(-1, -4), Vector2i(-2, -3), Vector2i(3, -3), Vector2i(-3, -2), Vector2i(-4, -1), Vector2i(-5, 0), Vector2i(1, 0), Vector2i(-6, 1), Vector2i(-2, 1), Vector2i(-6, 2), Vector2i(-5, 2), Vector2i(-4, 2), Vector2i(-3, 2), Vector2i(-2, 2), Vector2i(-1, 2)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(2, -6), Vector2i(5, -6), Vector2i(-1, -5), Vector2i(4, -5), Vector2i(5, -5), Vector2i(5, -4), Vector2i(3, -3), Vector2i(5, -3), Vector2i(5, -2), Vector2i(5, -1), Vector2i(1, 0), Vector2i(5, 0), Vector2i(-2, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 1)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(0, -6), Vector2i(1, -6), Vector2i(2, -6), Vector2i(3, -6), Vector2i(4, -6), Vector2i(5, -6), Vector2i(-1, -5), Vector2i(4, -5), Vector2i(5, -5), Vector2i(-1, -4), Vector2i(3, -3), Vector2i(1, 0), Vector2i(-2, 1)], "direction": Vector2i(1, 0)}]
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 0

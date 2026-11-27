@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://sandbox/sandbox_scenario.gd" id="1"]
+
+[ext_resource type="Resource" path="res://characters/data/dog_a.tres" id="char_a"]
+[ext_resource type="Resource" path="res://characters/data/dog_b.tres" id="char_b"]
+
+[resource]
+script = ExtResource("1")
+scenario_name = "2 · 普通行动与卡牌"
+description = "比较普攻与打击、普通移动与冲刺；数值保持原样。"
+player_setup = Array[Dictionary]([{"id": "DogA", "character": ExtResource("char_a"), "hex": Vector2i(2, 2), "hp": 12, "ap": 3},
+{"id": "DogB", "character": ExtResource("char_b"), "hex": Vector2i(2, 4), "hp": 8, "ap": 3}])
+enemy_setup = Array[Dictionary]([{"id": "EnemyA", "display_name": "敌人 A", "marker": "A", "hex": Vector2i(3, 2), "max_hp": 8, "hp": 8, "speed": 5, "move_range": 2, "attack_damage": 2, "attack_range": 1},
+{"id": "EnemyB", "display_name": "敌人 B", "marker": "B", "hex": Vector2i(4, 4), "max_hp": 8, "hp": 8, "speed": 4, "move_range": 2, "attack_damage": 2, "attack_range": 1},
+{"id": "EnemyC", "display_name": "敌人 C", "marker": "C", "hex": Vector2i(7, 2), "max_hp": 8, "hp": 8, "speed": 3, "move_range": 2, "attack_damage": 2, "attack_range": 1}])
+obstacles = Array[Vector2i]([Vector2i(4, 1), Vector2i(4, 2)])
+starting_hand = Array[String](["strike", "dash", "shove", "first_aid", "tactical_step"])
+draw_order = Array[String](["strike", "dash", "shove", "tactical_step", "strike"])
+rng_seed = 64

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+effect_type = 6
+amount = 0
+status_id = "guard"
+
+[resource]
+script = ExtResource("1")
+id = "bodyguard"
+display_name = "护卫"
+description = "给予自身或相邻队友护盾，抵消下一次直接伤害的 6 点；已有护盾不可重复施加。"
+ap_cost = 1
+cooldown = 2
+range = 1
+target_type = 1
+skill_family = 0
+effects = Array[ExtResource("2")]([SubResource("e0")])
+setup_tags = Array[int]([0])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0])

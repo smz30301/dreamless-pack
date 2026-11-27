@@ -1,0 +1,48 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 2
+recipient = 1
+distance = 2
+
+[sub_resource type="Resource" id="condition_1"]
+script = ExtResource("condition")
+condition_type = 13
+status_id = ""
+threshold = 1
+read_timing = 0
+negate = true
+
+[sub_resource type="Resource" id="effect_2"]
+script = ExtResource("effect")
+effect_type = 6
+recipient = 1
+status_id = "guard"
+conditions = Array[ExtResource("condition")]([SubResource("condition_1")])
+
+[resource]
+script = ExtResource("skill")
+id = "ghost_retreat"
+display_name = "脱影"
+description = "自身主动移动最多 2 格到合法空格，定身时不可用。成功落点没有相邻存活敌人时，自身获得护盾。"
+ap_cost = 1
+cooldown = 2
+range = 2
+target_type = 7
+requires_los = false
+require_all_effects = false
+require_effective_target = true
+skill_family = 2
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0"), SubResource("effect_2")])
+setup_tags = Array[int]([0, 4, 9])
+payoff_tags = Array[int]([9])
+package_tags = Array[int]([0, 2])
+

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+[sub_resource type="Resource" id="guard"]
+script = ExtResource("2")
+effect_type = 6
+status_id = "guard"
+[resource]
+script = ExtResource("1")
+trait_id = "guardian_instinct"
+display_name = "守护本能"
+description = "每轮第一次在相邻友军受到直接伤害且仍存活后，为该友军施加护盾。已有护盾不覆盖，也不消耗触发；只有成功施加时才消耗。"
+trait_family = 0
+trigger_type = 9
+once_scope = 2
+effects = Array[ExtResource("2")]([SubResource("guard")])
+modifier_data = {"adjacent_ally": true, "require_no_guard": true}
+setup_tags = Array[int]([0])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0])

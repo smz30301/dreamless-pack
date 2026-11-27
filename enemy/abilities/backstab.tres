@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy_ability_data.gd" id="ability"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 6
+
+[resource]
+script = ExtResource("ability")
+ability_id = "backstab"
+ability_name = "背刺"
+cost = 1
+range = 1
+target_type = 0
+cooldown = 0
+intent_type = 1
+below_half_hp = true
+effects = Array[Resource]([SubResource("e0")])

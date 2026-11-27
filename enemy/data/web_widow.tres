@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_web_widow.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "web_widow"
+ecology_id = "web_widow"
+display_name = "收网寡蛛"
+role = 6
+marker = "F3"
+max_hp = 9
+speed = 6
+move_range = 2
+attack_range = 4
+attack_damage = 1
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_web_widow"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

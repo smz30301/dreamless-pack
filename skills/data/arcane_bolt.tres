@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+[ext_resource type="Script" path="res://combat/scaling_term_data.gd" id="3"]
+
+[sub_resource type="Resource" id="term_0_0"]
+script = ExtResource("3")
+stat_type = 4
+coefficient = 0.75
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("2")
+effect_type = 0
+amount = 2
+scaling_terms = Array[ExtResource("3")]([SubResource("term_0_0")])
+
+[resource]
+script = ExtResource("1")
+id = "arcane_bolt"
+display_name = "奥术弹"
+description = "对 3 格内可见敌人造成直接伤害：基础 2，加上向下取整的 0.75 × 法术强度。"
+ap_cost = 1
+cooldown = 1
+range = 3
+target_type = 0
+skill_family = 3
+allowed_character_id = ""
+require_effective_target = true
+effects = Array[ExtResource("2")]([SubResource("effect_0")])
+setup_tags = Array[int]([6])
+payoff_tags = Array[int]([1, 15])
+package_tags = Array[int]([1, 6, 7])

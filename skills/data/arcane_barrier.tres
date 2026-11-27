@@ -1,0 +1,33 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 11
+object_type = "arcane_barrier"
+object_hp = 3
+object_blocks_movement = true
+object_blocks_los = true
+
+[resource]
+script = ExtResource("skill")
+id = "arcane_barrier"
+display_name = "奥术壁垒"
+description = "在 3 格内可见合法空格生成生命 3 的临时壁垒，阻挡移动和视线；下次自身回合开始、持有者死亡、战斗结束或重启时移除。不能放在单位、墙、木箱、尖刺或棋盘外。"
+ap_cost = 1
+cooldown = 3
+range = 3
+target_type = 7
+requires_los = true
+require_effective_target = true
+skill_family = 3
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0")])
+setup_tags = Array[int]([14])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0, 6])
+

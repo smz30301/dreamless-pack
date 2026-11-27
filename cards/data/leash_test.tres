@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://cards/card_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2")
+effect_type = 5
+amount = 0
+
+[resource]
+script = ExtResource("1")
+id = "leash_test"
+display_name = "牵引"
+description = "测试牌：将同轴敌人拉近 1 格。阻挡或定身时不能使用。"
+ap_cost = 1
+range = 3
+target_type = 0
+allowed_character_id = ""
+require_push_destination = false
+effects = Array[ExtResource("2")]([SubResource("e0")])

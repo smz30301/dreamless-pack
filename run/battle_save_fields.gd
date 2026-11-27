@@ -1,0 +1,63 @@
+extends RefCounted
+
+const STATE: Array[String] = ["rescue_context", "battle_state", "round_number", "current_turn_index", "turn_serial", "_actions_revealed",
+	"last_action", "_recorded_turn_end", "_closed_round", "debug_fixed_seed", "debug_clear_used", "debug_enemies_cleared",
+	"_run_initialized_ready", "_run_result_emitted", "spawn_diagnostics", "run_initial_members", "debug_tools_enabled"]
+const PLAYER: Array[String] = ["mental_rules_enabled", "fled", "build_slot_id", "display_name", "marker", "agility", "attack_power", "spell_power", "composure",
+	"max_hp", "max_ap", "max_stress", "move_range_per_ap", "attack_range", "attack_ap_cost", "attack_requires_los",
+	"hex_coordinate", "hp", "ap", "stress", "stable_order", "acting"]
+const ENEMY: Array[String] = ["display_name", "marker", "speed", "max_hp", "move_range", "attack_range", "attack_damage",
+	"attack_requires_los", "hex_coordinate", "hp", "stable_order", "acting", "death_reason", "ability_cooldowns", "aim_target_stable_id", "aim_active"]
+const INTENT: Array[String] = ["type", "target_hex", "damage", "base_damage", "preview_effect", "target_reason", "candidate_scores",
+	"stress_preview", "panic_preview", "forced_move_destination", "hazard_preview", "aoe_cells", "affected_target_ids", "aim_target_id", "aim_state", "failure_reason", "synergy_reason"]
+const BOSS: Array[String] = ["config", "generation", "pending_mechanic", "telegraph", "actions", "phase_history", "effect_history", "attempts", "_phase_step", "_stopped"]
+const PHASE: Array[String] = ["current_phase", "max_phase", "phase_hp_ratio", "trigger_state", "defeated"]
+
+const DIAGNOSTICS: Array[String] = [
+	"skills_by_type",
+	"enemy_abilities",
+	"trait_triggers",
+	"special_metrics",
+	"synergy_metrics",
+	"stress_removed",
+	"mental_metrics",
+	"ecology_metrics",
+	"new_enemy_intent_changes",
+	"status_applied",
+	"status_refreshed",
+	"status_triggers",
+	"forced_movements",
+	"combos",
+	"relative_order",
+	"rescue_intent_changes",
+	"cover_reductions",
+	"aoe_hits",
+	"damage_skills",
+	"deployment",
+	"battlefield_id",
+	"battlefield_switch_count",
+	"terrain_metrics",
+	"result",
+	"debug_clear_used",
+	"debug_enemies_cleared",
+	"rounds",
+	"player_turns",
+	"enemy_turns",
+	"normal_moves",
+	"normal_attacks",
+	"cards_played",
+	"ap_spent",
+	"damage_basic",
+	"damage_cards",
+	"healing_cards",
+	"intent_changes",
+	"target_changes",
+	"cards_by_type",
+	"units",
+	"turn_order_history",
+	"round_end_hands",
+	"turn_history",
+	"events",
+	"battle_end_hand",
+	"_open_turns",
+]

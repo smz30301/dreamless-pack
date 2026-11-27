@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/rage_chant.tres" id="rage_chant"]
+[ext_resource type="Resource" path="res://enemy/abilities/reinforce.tres" id="reinforce"]
+
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority_nearest"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/highest_damage.tres" id="priority_highest_damage"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/lowest_hp.tres" id="priority_lowest_hp"]
+
+[resource]
+script = ExtResource("data")
+enemy_id = "war_caller"
+display_name = "战争号令者"
+role = 4
+marker = "W"
+max_hp = 12
+speed = 4
+move_range = 3
+attack_range = 3
+attack_damage = 0
+abilities = Array[Resource]([ExtResource("rage_chant"), ExtResource("reinforce")])
+intent_priority = Array[String](["rage_chant", "reinforce"])
+player_target_rules = Array[Resource]([ExtResource("priority_nearest")])
+ally_target_rules = Array[Resource]([ExtResource("priority_highest_damage"), ExtResource("priority_nearest")])
+healing_target_rules = Array[Resource]([ExtResource("priority_lowest_hp"), ExtResource("priority_nearest")])
+preferred_spawn_role = 2

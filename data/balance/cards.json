@@ -1,0 +1,274 @@
+{
+  "schema_version": 2,
+  "group": "cards",
+  "roots": [
+    {
+      "id": "strike",
+      "path": "res://cards/data/strike.tres"
+    },
+    {
+      "id": "dash",
+      "path": "res://cards/data/dash.tres"
+    },
+    {
+      "id": "tactical_step",
+      "path": "res://cards/data/tactical_step.tres"
+    },
+    {
+      "id": "shove",
+      "path": "res://cards/data/shove.tres"
+    },
+    {
+      "id": "first_aid",
+      "path": "res://cards/data/first_aid.tres"
+    },
+    {
+      "id": "heavy_bite",
+      "path": "res://cards/data/heavy_bite.tres"
+    },
+    {
+      "id": "stand_firm",
+      "path": "res://cards/data/stand_firm.tres"
+    },
+    {
+      "id": "quick_shot",
+      "path": "res://cards/data/quick_shot.tres"
+    },
+    {
+      "id": "distracting_bark",
+      "path": "res://cards/data/distracting_bark.tres"
+    }
+  ],
+  "resources": [
+    {
+      "path": "res://cards/data/dash.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 1,
+        "range": 3
+      }
+    },
+    {
+      "path": "res://cards/data/dash.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 3,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/distracting_bark.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 1,
+        "range": 2
+      }
+    },
+    {
+      "path": "res://cards/data/distracting_bark.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/first_aid.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 1,
+        "range": 2
+      }
+    },
+    {
+      "path": "res://cards/data/first_aid.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 3,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/heavy_bite.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 1,
+        "range": 1
+      }
+    },
+    {
+      "path": "res://cards/data/heavy_bite.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 3,
+        "distance": 1,
+        "bonus_amount": 2,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/quick_shot.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 1,
+        "range": 3
+      }
+    },
+    {
+      "path": "res://cards/data/quick_shot.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 2,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/shove.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 1,
+        "range": 1
+      }
+    },
+    {
+      "path": "res://cards/data/shove.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/stand_firm.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 1,
+        "range": 0
+      }
+    },
+    {
+      "path": "res://cards/data/stand_firm.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/stand_firm.tres::e1",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/strike.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 1,
+        "range": 1
+      }
+    },
+    {
+      "path": "res://cards/data/strike.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 4,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    },
+    {
+      "path": "res://cards/data/tactical_step.tres",
+      "script": "res://cards/card_data.gd",
+      "values": {
+        "ap_cost": 0,
+        "range": 1
+      }
+    },
+    {
+      "path": "res://cards/data/tactical_step.tres::e0",
+      "script": "res://combat/combat_effect_data.gd",
+      "values": {
+        "amount": 0,
+        "distance": 1,
+        "bonus_amount": 0,
+        "bonus_hp_ratio_max": -1.0,
+        "status_duration": 1,
+        "min_starting_stress": 0,
+        "object_hp": 3
+      }
+    }
+  ],
+  "damage_formulas": {
+    "res://cards/data/strike.tres::e0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 2,
+      "scaling": {
+        "attack_power": 0.5
+      }
+    },
+    "res://cards/data/heavy_bite.tres::e0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 0,
+      "scaling": {
+        "attack_power": 0.75
+      }
+    },
+    "res://cards/data/quick_shot.tres::e0": {
+      "formula_type": "attribute_scaled",
+      "base_damage": 1,
+      "scaling": {
+        "agility": 0.5
+      }
+    }
+  },
+  "damage_descriptions": {
+    "strike": "造成 {res://cards/data/strike.tres::e0} 点伤害。\n目标：1 格内敌人",
+    "heavy_bite": "射程1\n伤害：{res://cards/data/heavy_bite.tres::e0}\n目标易伤时额外+2，再结算易伤加成",
+    "quick_shot": "射程3\n伤害：{res://cards/data/quick_shot.tres::e0}\n易伤目标：0行动点；易伤加成另计"
+  }
+}

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://terrain/terrain_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+terrain_id = "spikes"
+display_name = "尖刺"
+visual_type = "spikes"
+is_hazard = true
+hazard_damage = 2

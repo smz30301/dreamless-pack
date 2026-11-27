@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/special/special_rule_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rule_id = "predatory_instinct"
+display_name = "捕食失控"
+description = "压力达到 4 时进入捕食风险；自身回合结束时压力仍不低于 4，下次自身回合开始攻击相邻队友。合法攻击后压力减少 2；无相邻队友时不减压。压力恢复至 4 以下立即取消已武装失控。"
+polarity = 1
+scope = 0
+rule_type = 2
+parameters = {"stress_threshold": 4}

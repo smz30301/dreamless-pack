@@ -1,0 +1,39 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="skill"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="pattern"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("effect")
+effect_type = 6
+status_id = "braced"
+
+[sub_resource type="Resource" id="pattern"]
+script = ExtResource("pattern")
+kind = 1
+radius = 1
+
+[resource]
+script = ExtResource("skill")
+id = "brace"
+display_name = "稳固阵脚"
+description = "自身及周围 1 格友军获得稳固，使下一次合法推拉距离减少 1；跳过已有稳固的单位。全部目标已有稳固时不可使用，未触发状态在下次自身回合结束到期。"
+ap_cost = 1
+cooldown = 2
+range = 1
+target_type = 3
+target_group = 1
+requires_los = false
+reject_existing_status = "braced"
+require_effective_target = true
+skill_family = 0
+availability_scope = 0
+allowed_character_id = ""
+sandbox_only = false
+effects = Array[ExtResource("effect")]([SubResource("effect_0")])
+target_pattern = SubResource("pattern")
+setup_tags = Array[int]([19])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0])
+

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://enemy/enemy_data.gd" id="data"]
+[ext_resource type="Resource" path="res://enemy/abilities/eco_stitch_flea.tres" id="ability"]
+[ext_resource type="Resource" path="res://enemy/priority_rules/nearest.tres" id="priority"]
+[resource]
+script = ExtResource("data")
+enemy_id = "stitch_flea"
+ecology_id = "stitch_flea"
+display_name = "缝口跳蚤"
+role = 2
+marker = "D2"
+max_hp = 7
+speed = 9
+move_range = 4
+attack_range = 1
+attack_damage = 2
+abilities = Array[Resource]([ExtResource("ability")])
+intent_priority = Array[String](["eco_stitch_flea"])
+player_target_rules = Array[Resource]([ExtResource("priority")])

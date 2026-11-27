@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefields/battlefield_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+battlefield_id = "expanded_tactical_arena"
+display_name = "扩展战术场"
+width = 13
+height = 9
+terrain_placements = {Vector2i(4, 1): "wall", Vector2i(4, 2): "wall", Vector2i(4, 6): "wall", Vector2i(4, 7): "wall", Vector2i(8, 1): "wall", Vector2i(8, 2): "wall", Vector2i(8, 6): "wall", Vector2i(8, 7): "wall", Vector2i(6, 2): "spikes", Vector2i(6, 4): "spikes", Vector2i(6, 6): "spikes", Vector2i(5, 4): "spikes", Vector2i(7, 4): "spikes"}
+object_placements = Array[Vector2i]([Vector2i(5, 3), Vector2i(7, 3), Vector2i(5, 5), Vector2i(7, 5)])
+default_spawns = {"DogA": Vector2i(3, 3), "DogB": Vector2i(3, 5), "EnemyA": Vector2i(7, 2), "EnemyB": Vector2i(6, 3), "EnemyC": Vector2i(5, 2), "EnemyD": Vector2i(7, 1)}

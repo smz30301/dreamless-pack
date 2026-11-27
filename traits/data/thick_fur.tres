@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+trait_id = "thick_fur"
+display_name = "厚毛"
+description = "每轮第一次受到直接伤害时，伤害减少 1，最低 0；在护盾之前结算。不减少环境伤害或压力。"
+trait_family = 0
+trigger_type = 3
+once_scope = 2
+modifier_data = {"damage_taken_reduction": 1}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0])

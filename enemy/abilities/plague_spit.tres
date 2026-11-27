@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://enemy/enemy_ability_data.gd" id="ability"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://combat/target_pattern.gd" id="pattern"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("effect")
+effect_type = 0
+amount = 1
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("effect")
+effect_type = 6
+amount = 0
+status_id = "weak"
+
+[sub_resource type="Resource" id="radius"]
+script = ExtResource("pattern")
+kind = 1
+radius = 1
+
+[resource]
+script = ExtResource("ability")
+ability_id = "plague_spit"
+ability_name = "腐疫喷吐"
+range = 4
+cooldown = 0
+intent_type = 4
+requires_los = true
+effects = Array[Resource]([SubResource("e0"), SubResource("e1")])
+target_pattern = SubResource("radius")

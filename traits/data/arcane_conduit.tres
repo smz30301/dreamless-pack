@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+trait_id = "arcane_conduit"
+display_name = "灵能导管"
+description = "每次自身回合第一次使用奥术主动技能，其伤害或治疗效果增加 1。同次范围技能对所有合法目标使用相同加成，只消耗一次触发。"
+trait_family = 3
+trigger_type = 11
+once_scope = 1
+modifier_data = {"arcane_bonus": 1}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([13])
+package_tags = Array[int]([6])

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+[ext_resource type="Script" path="res://skills/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="2"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("2")
+effect_type = 6
+status_id = "rooted"
+
+[resource]
+script = ExtResource("1")
+id = "binding_curse"
+display_name = "束缚咒"
+description = "对 3 格内可见敌人施加定身，不造成伤害。已定身的敌人不是合法目标；定身仍沿用当前持续规则。"
+ap_cost = 1
+cooldown = 2
+range = 3
+target_type = 0
+skill_family = 5
+allowed_character_id = ""
+require_effective_target = true
+reject_existing_status = "rooted"
+effects = Array[ExtResource("2")]([SubResource("effect_0")])
+setup_tags = Array[int]([3])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([4])

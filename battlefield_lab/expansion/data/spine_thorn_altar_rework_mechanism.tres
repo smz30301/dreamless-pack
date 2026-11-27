@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "spine_thorn_altar_rework_mechanism"
+display_name = "定向脊刺与根部锚点"
+description = "本图四条脊道仅对沿声明方向的合法技能击退增推一格，反向、拉拽与其他地图不增推；四个根锚阻挡强制位移。落差只认两条fall_edges，单位占位和终点仍逐格验证。"
+visual_kind = "expansion_spines"
+effect_type = "damage"
+center = Vector2i(32, 0)
+phases = [{"cells": [Vector2i(32, 0)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(32, 0)], "direction": Vector2i(1, 0)}]
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 0

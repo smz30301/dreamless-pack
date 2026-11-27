@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "lighthouse_tide_ring_rework_mechanism"
+display_name = "灯塔透镜与局部雾区"
+description = "光线按六轴逐格追踪，透镜按方向选项反射，仅两条显式optic_links允许跨层；照过两格信号镜才完成目标。雾区仅按光路局部揭示，敌人可重新调整透镜。"
+visual_kind = "expansion_beacon"
+effect_type = "damage"
+center = Vector2i(6, 0)
+phases = [{"cells": [Vector2i(6, 0), Vector2i(35, 0), Vector2i(65, 0)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(6, 0), Vector2i(35, 0), Vector2i(65, 0)], "direction": Vector2i(1, 0)}]
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 0

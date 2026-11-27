@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/special/special_rule_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rule_id = "low_food_predatory_trigger"
+display_name = "饥饿捕食风险"
+description = "远征代价：食物不足可能触发捕食失控（Run系统接入后生效）。"
+polarity = 1
+scope = 1
+rule_type = 6
+parameters = {}

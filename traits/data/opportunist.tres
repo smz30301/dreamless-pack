@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="trait"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+
+[sub_resource type="Resource" id="target_weak"]
+script = ExtResource("condition")
+condition_type = 1
+status_id = "weak"
+read_timing = 0
+
+[sub_resource type="Resource" id="target_rooted"]
+script = ExtResource("condition")
+condition_type = 1
+status_id = "rooted"
+read_timing = 0
+
+[resource]
+script = ExtResource("trait")
+trait_id = "opportunist"
+display_name = "乘隙"
+description = "每次自身回合，第一次对处于虚弱或定身的敌人造成直接伤害时，伤害 +1。两种状态同时存在也只加 1；实际造成正生命伤害才消耗触发。"
+trait_family = 2
+availability_scope = 0
+trigger_type = 5
+once_scope = 1
+any_conditions = Array[ExtResource("condition")]([SubResource("target_weak"), SubResource("target_rooted")])
+modifier_data = {"damage_dealt_bonus": 1, "target_enemy_only": true}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([2, 3])
+package_tags = Array[int]([1, 4])

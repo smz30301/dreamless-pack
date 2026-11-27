@@ -1,0 +1,31 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="trait"]
+[ext_resource type="Script" path="res://combat/combat_condition_data.gd" id="condition"]
+[ext_resource type="Script" path="res://combat/combat_effect_data.gd" id="effect"]
+
+[sub_resource type="Resource" id="owner_hp_at_most_quarter"]
+script = ExtResource("condition")
+condition_type = 7
+threshold = 0.25
+read_timing = 0
+
+[sub_resource type="Resource" id="heal_three"]
+script = ExtResource("effect")
+effect_type = 1
+amount = 3
+
+[resource]
+script = ExtResource("trait")
+trait_id = "second_wind"
+display_name = "回光"
+description = "整场战斗一次：自身回合开始时，若仍存活且当前生命不超过上限的 25%，恢复 3 生命。普通轮次和自身回合刷新不恢复资格；重新开始战斗后恢复，不复活死亡单位。"
+trait_family = 0
+availability_scope = 0
+trigger_type = 1
+once_scope = 3
+conditions = Array[ExtResource("condition")]([SubResource("owner_hp_at_most_quarter")])
+effects = Array[ExtResource("effect")]([SubResource("heal_three")])
+setup_tags = Array[int]([8])
+payoff_tags = Array[int]([])
+package_tags = Array[int]([0, 5])

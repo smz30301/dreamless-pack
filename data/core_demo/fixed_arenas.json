@@ -1,0 +1,12 @@
+{
+	"black_sail_shipyard": {"chapter": 1, "kind": "elite", "enemies": ["EN08"], "palette": 1, "cover": [[4, 3], [9, 3]], "crates": [[7, 5, "bandage", 1]]},
+	"saint_nail_execution_ground": {"chapter": 1, "kind": "elite", "enemies": ["EC17"], "palette": 2, "cover": [[3, 3], [9, 3]], "crates": [[5, 5, "bandage", 1]]},
+	"broken_clock_gallery": {"chapter": 1, "kind": "boss", "enemies": ["B01"], "palette": 0, "cover": [[5, 5], [8, 5]], "crates": [], "boss_key": "clock_boss"},
+	"spine_thorn_altar": {"chapter": 2, "kind": "elite", "enemies": ["EN16"], "palette": 2, "cover": [[3, 5], [9, 7]], "crates": [[6, 5, "bandage", 1]]},
+	"twin_altars_rift": {"chapter": 2, "kind": "elite", "enemies": ["EC40"], "palette": 5, "cover": [[4, 1], [9, 5]], "crates": [[7, 5, "bandage", 1]]},
+	"molten_pipeworks": {"chapter": 2, "kind": "boss", "enemies": ["B02"], "palette": 7, "cover": [[4, 1], [9, 5]], "crates": [[7, 5, "bandage", 1]], "boss_key": "furnace_boss", "switches": [{"id": "west", "at": [3, 3], "label": "关闭西区炉压"}, {"id": "east", "at": [9, 5], "label": "关闭东区炉压"}]},
+	"prison_moon_platform": {"chapter": 3, "kind": "elite", "enemies": ["EC30"], "palette": 5, "cover": [[4, 3], [9, 4]], "crates": [[6, 5, "bandage", 1]]},
+	"winch_mine": {"chapter": 3, "kind": "elite", "enemies": ["EC37"], "palette": 4, "raised": [[9, 4], [10, 4]], "ramps": [[10, 4]], "cover": [[4, 2], [9, 4]], "crates": [[6, 5, "bandage", 1]]},
+	"folded_theatre": {"chapter": 3, "kind": "elite", "enemies": ["EC19"], "palette": 2, "cover": [[3, 4], [5, 2]], "crates": [[4, 6, "bandage", 1]]},
+	"brain_chamber_circuit": {"chapter": 3, "kind": "boss", "enemies": ["B03"], "palette": 6, "cover": [[4, 2], [8, 4]], "crates": [[6, 5, "bandage", 1]], "boss_key": "dread_boss"}
+}

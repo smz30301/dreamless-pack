@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://battlefield_lab/mechanism_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+mechanism_id = "inverted_garden_rework_mechanism"
+display_name = "固定种荚弹射"
+description = "十二个独立入口组成六组固定双向运输；发射前显示目的地，落点占用或非法时不扣AP、不发射。敌我共享入口，传送不计普通相邻移动。"
+visual_kind = "expansion_pods"
+effect_type = "damage"
+center = Vector2i(32, 0)
+phases = [{"cells": [Vector2i(-6, 0), Vector2i(0, 6), Vector2i(31, -6), Vector2i(32, -1), Vector2i(33, -1), Vector2i(31, 0), Vector2i(33, 0), Vector2i(38, 0), Vector2i(31, 1), Vector2i(32, 1), Vector2i(69, -5), Vector2i(59, 5)], "direction": Vector2i(1, 0)}, {"cells": [Vector2i(-6, 0), Vector2i(0, 6), Vector2i(31, -6), Vector2i(32, -1), Vector2i(33, -1), Vector2i(31, 0), Vector2i(33, 0), Vector2i(38, 0), Vector2i(31, 1), Vector2i(32, 1), Vector2i(69, -5), Vector2i(59, 5)], "direction": Vector2i(1, 0)}]
+interval = 1
+warning_duration = 1
+active_duration = 1
+cooldown = 1
+effect_amount = 0

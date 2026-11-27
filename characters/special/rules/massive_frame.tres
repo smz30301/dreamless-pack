@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/special/special_rule_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+rule_id = "massive_frame"
+display_name = "巨躯"
+description = "免疫推与拉造成的强制位移。"
+polarity = 0
+scope = 0
+rule_type = 0
+parameters = {"immune_push": true, "immune_pull": true}

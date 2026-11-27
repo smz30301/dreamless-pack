@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://traits/trait_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+trait_id = "predator_instinct"
+display_name = "猎杀本能"
+description = "每次自身回合，第一次对易伤敌人造成直接伤害时，伤害增加 1。不增加环境伤害。"
+trait_family = 2
+trigger_type = 5
+once_scope = 1
+modifier_data = {"damage_dealt_bonus": 1, "target_status": "vulnerable", "target_enemy_only": true}
+setup_tags = Array[int]([])
+payoff_tags = Array[int]([1])
+package_tags = Array[int]([1])
