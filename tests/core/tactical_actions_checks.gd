@@ -39,7 +39,7 @@ func run() -> void:
 	actor.ap = 3
 	actor.hp = actor.max_hp - 3
 	check(battle.use_item(0, actor).is_empty() and actor.hp == actor.max_hp - 1 and actor.ap == 2 and battle.backpack[0].is_empty(), "口粮真实治疗、扣用量和 AP")
-	check(Roster.meets_contract(Roster.TEAMS.CORGI) and not Roster.meets_contract(["heavy_blow", "arcane_bolt", "execute"]), "技能合同拒绝三个输出")
+	check(Roster.meets_contract(["heavy_blow", "arcane_bolt", "execute"]) and not Roster.meets_contract(["heavy_blow", "arcane_bolt", "arcane_bolt"]), "技能合同接受三个输出且拒绝重复技能")
 	battle.end_turn()
 	check(battle.active() != actor or battle.round_number > 1, "结束后进到下一行动位置")
 	await _play_from_start()

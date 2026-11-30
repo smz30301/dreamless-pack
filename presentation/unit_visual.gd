@@ -140,8 +140,7 @@ func _draw_demo() -> void:
 		draw_polyline(ring, Color(0.98,0.77,0.42,ring_alpha), 2)
 	var textures: Array[Texture2D]
 	if not unit.template_id.is_empty():
-		var sprite_id: String = "B01" if unit.template_id == "B03" else unit.template_id
-		var actor := DemoArt.texture("enemies", sprite_id)
+		var actor := DemoArt.texture("enemies", unit.template_id)
 		if actor == null:
 			actor = DemoArt.texture("enemies", ["EN01","EN02","EN03"][absi(String(unit.marker).hash()) % 3])
 		textures.append(actor)
@@ -159,7 +158,7 @@ func _draw_demo() -> void:
 		if _damage_flash > 0.10:
 			draw_texture(layer, foot + offset, Color("ffc4b5"))
 		else:
-			draw_texture(layer, foot + offset, Color("c7a7eb") if unit.template_id == "B03" else Color.WHITE)
+			draw_texture(layer, foot + offset)
 		var rect := Rect2(DemoArt.bounds(layer))
 		rect.position += foot + offset
 		sprite_rect = rect if not sprite_rect.has_area() else sprite_rect.merge(rect)

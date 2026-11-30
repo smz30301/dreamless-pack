@@ -129,7 +129,16 @@ func _exercise_opening() -> void:
 	_choose(setup, "Skill1_1", "arcane_bolt")
 	_choose(setup, "Skill1_2", "heavy_blow")
 	_choose(setup, "Skill1_3", "cleave")
-	check(setup.next_button.disabled and setup.feedback.text.contains("应对"), "三个输出技能被拒绝")
+	check(not setup.next_button.disabled, "三个输出技能可直接确认，不再校验职责")
+	_choose(setup, "Skill1_3", "")
+	check(not setup.next_button.disabled and setup.feedback.text.is_empty(), "空技能槽可直接确认，三槽不再强制填满")
+	_choose(setup, "Skill1_1", "")
+	check(not setup.next_button.disabled and setup.kits[0] == ["", "heavy_blow", ""], "只装备 W 时保留固定槽位")
+	_choose(setup, "Skill1_2", "")
+	check(not setup.next_button.disabled and setup.skill_details[0].text.contains("可以留空"), "零技能配装也可出发")
+	_choose(setup, "Skill1_1", "heavy_blow")
+	_choose(setup, "Skill1_2", "heavy_blow")
+	check(setup.next_button.disabled and setup.feedback.text.contains("不能重复"), "重复技能仍被拒绝")
 	_equip(setup)
 	check(not setup.next_button.disabled and setup.skill_details[1].text.contains("冷却"), "两犬各三槽可更换，页面展示效果与冷却")
 	setup.next_button.pressed.emit()
@@ -149,6 +158,11 @@ func _exercise_opening() -> void:
 	var expected_hp := directory.Specials.normal_hp(int(kennel.persistent_dogs[ids[0]].base_stats.max_hp))
 	check(first.get_meta("persistent_dog_id") == ids[0] and first.max_hp == expected_hp, "战斗保留被选个体身份和换算后的核心生命值")
 	check(battle.skill_for(0).id == battle.skill_ids(battle.active().stable_order)[0], "实际 HUD 与选定配装一致")
+	var empty_index := battle.active().stable_order
+	var kept: String = battle.departure[empty_index].skills[2]
+	battle.departure[empty_index].skills[2] = ""
+	check(battle.skill_for(2) == null and battle.skill_reason(2) == "该槽未装备技能。", "空槽拒绝施放且提示未装备")
+	battle.departure[empty_index].skills[2] = kept
 	var snapshot := battle.snapshot()
 	app._start(battle.team, battle.seed_value, {}, battle.departure)
 	await process_frame
@@ -157,6 +171,40 @@ func _exercise_opening() -> void:
 	app._resume()
 	await process_frame
 	check(app.battle_view.battle.snapshot() == snapshot, "V1 新可选字段随存档恢复")
+	app.show_team()
+	setup = app.setup_ui
+	_choose(setup, "Dog1", ids[0])
+	_choose(setup, "Dog2", ids[1])
+	setup.next_button.pressed.emit()
+	for slot in range(1, 4):
+		_choose(setup, "Skill1_%d" % slot, "")
+	_choose(setup, "Skill2_1", "")
+	_choose(setup, "Skill2_2", "mend")
+	_choose(setup, "Skill2_3", "")
+	for page in 3:
+		setup.next_button.pressed.emit()
+	if app.pending_start:
+		app._confirm()
+	await process_frame
+	check(is_instance_valid(app.battle_view), "确认新开局后成功建立战斗")
+	if not is_instance_valid(app.battle_view):
+		return
+	battle = app.battle_view.battle
+	check(battle.skill_ids(0) == ["", "", ""] and battle.skill_ids(1) == ["", "mend", ""],
+		"零技能和仅 W 从正式入口进入战斗")
+	var active := battle.active()
+	var ap := active.ap
+	var empty_key := InputEventKey.new()
+	empty_key.keycode = KEY_Q
+	empty_key.pressed = true
+	root.push_input(empty_key)
+	await process_frame
+	check(app.battle_view.skill_buttons[0].disabled and active.ap == ap, "空槽按钮和热键均不消耗 AP")
+	app.show_home()
+	app._resume()
+	await process_frame
+	check(app.battle_view.battle.skill_ids(0) == ["", "", ""] and app.battle_view.battle.skill_ids(1) == ["", "mend", ""],
+		"续档完整保留空槽与 W 技能")
 	check(FileAccess.get_file_as_string(directory.META_PATH) == fixture, "选队、开始和恢复不写正式犬舍档")
 	check(not ResourceLoader.has_cached("res://cards/card_data.gd") and not ResourceLoader.has_cached("res://cards/deck_manager.gd"), "恢复开局未重新加载卡牌运行类")
 

@@ -34,8 +34,6 @@ const DUTIES := {
 }
 const DEFERRED := ["ambush", "arcane_barrier", "fortifying_hymn", "gravity_grip", "phase_exchange",
 	"pin_down", "repulsion_pulse", "shared_burden", "disrupt"]
-const OUTPUT := ["SINGLE", "AOE", "EXECUTE"]
-const RESPONSE := ["MOBILITY", "PROTECT", "CONTROL", "HEAL"]
 const TITLES := {"brace": "锚定阵脚"}
 
 var dogs: Dictionary[String, Character] = {}
@@ -78,17 +76,19 @@ func load_definitions() -> String:
 
 
 static func meets_contract(ids: Array) -> bool:
-	if ids.size() != 3 or ids[0] == ids[1] or ids[0] == ids[2] or ids[1] == ids[2]:
+	# 0 至 3 个互不相同的已知技能；空槽合法，职责标签仅用于展示和教习分类。
+	if ids.size() != 3:
 		return false
-	var has_output := false
-	var has_response := false
-	for id: String in ids:
-		if not DUTIES.has(id):
+	var seen := {}
+	for id: Variant in ids:
+		if not id is String:
 			return false
-		has_output = has_output or DUTIES[id].any(func(tag: String) -> bool: return tag in OUTPUT)
-		has_response = has_response or DUTIES[id].any(func(tag: String) -> bool: return tag in RESPONSE)
-	return has_output and has_response and not DUTIES[ids[0]].any(func(tag: String) -> bool:
-		return tag in DUTIES[ids[1]] and tag in DUTIES[ids[2]])
+		if String(id).is_empty():
+			continue
+		if not DUTIES.has(id) or seen.has(id):
+			return false
+		seen[id] = true
+	return true
 
 
 static func valid_team(ids: Variant) -> bool:
@@ -158,7 +158,7 @@ static func departure_error(team: Variant, members: Variant) -> String:
 			return "开局技能无效。"
 		var role := Specials.role(row.id)
 		if (role.is_empty() or role == "CARTER") and not meets_contract(row.skills):
-			return "开局技能不符合三槽职责要求。"
+			return "Q/W/E 可留空，已装备技能须可用且互不重复。"
 		if not role.is_empty() and not Specials.valid_member(normalize_numbers(row)):
 			return "特殊队员身份或固定配装无效。"
 	return ""

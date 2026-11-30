@@ -1,5 +1,28 @@
 # 配置与数据流
 
+## 2026-11-30 · 敌方贴图
+
+`data/core_demo/arenas.json` 的敌人目录与 `data/core_ecology/ecology.json` 的敌人、召唤物目录共用同一贴图规则。`presentation/unit_visual.gd` 以 `unit.template_id` 读取 `assets/demo/enemies/<ID>.png`，62 张敌方图统一为 96×96，透明内容底边为 y=84。素材来源登记于 `assets/demo/ASSET_LICENSE_REGISTRY.csv`。本次替换只涉及显示资源。
+
+## 2026-11-30 · 战场池、事件文案与胜利金额
+
+- `data/core_demo/arenas.json` 定义 M22–M30 的棋盘、出生点和道具。`data/core_maps/maps.json` 将其分入三章普通战场池，每张 3 套部署和目标。已有存档继续使用 `nodes[].battlefield` 和原来的 Seed。
+- `data/core_demo/content.json` 的事件 `choices[][1]` 提供付出和所得。`core_adventure_view.gd` 根据选中的操作对象更新按钮状态，事件结算继续走 `Adventure.apply`。原部署侦察效果改为写入 `run.demo.pending_effects` 的一次开场护盾，卡特的先遣准备专精在重选后写入同一字段。
+- `content.json` 的 `rewards` 定义普通 10、精英 22、首领 40。`data/core_ecology/ecology.json` 的旧生态精英奖励为 25。`core_loot.gd` 的旧独立普通战入口同样发放 10。已落盘的待领奖励沿用存档金额。
+
+## 2026-11-30 · 技能占位与遗物结算
+
+`departure[].skills` 保留三个 String 槽位，以空字符串表示未装备，兼容旧满配档。`data/core_demo/content.json` 登记 R13–R18。战斗限次和待结算效果保存在 `arena.unit_flags`、`arena.relic_flags` 与 `arena.defer_pending`。R18 章节限次记在 `run.demo.relic_leave_chapters`，残响变化写入经济账本。
+
+## 普通战斗地图（2026-11-28）
+
+| 数据 | 来源与写入 |
+| --- | --- |
+| 基础地图 | `data/core_demo/arenas.json` 定义 21 张普通图的六角尺寸、墙体、掩体、部署、补给与色调 |
+| 章节池和布局 | `data/core_maps/maps.json` 的 `normal_pools` 分配三章各 7 张；每图有三套部署、任务与提示 |
+| 节点选图 | `run/core_route.gd` 在新战役写入普通节点的 `battlefield`，同一路线上的普通节点各用一张图。敌方阵容仍读取节点的原遭遇 ID |
+| 战中恢复 | `run/core_demo_save.gd` 检查节点战场归属及空间快照；旧档缺少 `battlefield` 时按原遭遇读取地图 |
+
 ## 问号事件配置与结算（2026-11-27 接入）
 
 [逐选项参数表](design/QUESTION_EVENTS_25_PARAMETERS.md)定义 25 个事件 ID、50 个选项。`data/core_demo/content.json` 登记新目录；`core_route.gd` 为新档按章抽取 3 专属与 2 通用，旧档继续读取已保存的 E01–E06。`core_question_events.gd` 在候选状态中结算事件，选择 −1 可直接离开并留下收据；`run.demo.pending_effects` 和 `pending_ap` 在首份战斗快照成功保存时核销。G09 的 `event_encounter` 锁定遭遇，`encounter_used` 按章记录地图与敌人阵容键；卡特重选排除该键。胜利额外 14 残响经 `event_g09` 结算奖励收据领取，重复领取会拒绝。规则检查覆盖 25 房零资源基础项、50 个选项各一组可执行样例、新事件离开、旧 E 事件恢复、G09 待战存读档、base／P4 实战入口和奖金幂等；尚未覆盖所有目标、背包与压力组合。
@@ -85,7 +108,7 @@
 | 数据 | 来源与读写 |
 | --- | --- |
 | Demo 内容配置 | `data/core_demo/arenas.json` 保存地图、机关参数、敌人、首领和遭遇；`content.json` 保存事件、遗物、商店和记忆规格 |
-| 开局普通犬与技能 | `core_departure.gd` 读取犬舍和研究权限，再应用核心阵亡、失踪及休整记录。开局维持三槽。`core_progression.gd` 使用现有技能资源和职责规则处理局内学习、局内强化及技能池解锁 |
+| 开局普通犬与技能 | `core_departure.gd` 读取犬舍和研究权限，再应用核心阵亡、失踪及休整记录。开局维持三槽。`core_progression.gd` 使用现有技能资源和三槽去重规则处理局内学习、局内强化及技能池解锁；职责标签只用于教习分类与展示 |
 | 路线与随机性 | `core_route.gd` 生成两章有向路线。`core_demo_catalog.gd` 派生各系统的 Seed。`run.demo` 保存已生成路线、可达进度、商店库存、事件掷值、遗物和技能候选 |
 | 战斗状态 | `core_battle.gd` 维护单位、回合、状态、冷却和压力；`core_arena_grid.gd` 构建实际地图；`core_arena_rules.gd` 执行机关、敌方 Intent 和首领阶段。`core_battle_result.gd` 保留结果事实 |
 | 奖励与九格背包 | `core_loot.gd` 定义物品和奖励来源，`core_inventory.gd` 执行战外管理，现有战斗行动处理战中消耗。收藏品保留自己的 ID 与格子 |

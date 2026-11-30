@@ -28,6 +28,7 @@ func _init(controller: Node, settings: Dictionary, saved: Dictionary = {}) -> vo
 		"rescue_round": 0, "rescued": false, "brood_spawned": false, "first_panic": false,
 		"first_death": false, "kill_round": 0, "last_action": {}, "banked_ap": {},
 		"unit_flags": {}, "waiting_order": false, "decoy": {}, "crossed": [],
+		"relic_flags": {}, "defer_pending": {},
 	}
 	battle.grid.arena_units = battle.actors
 	battle.grid.configure(Catalog.points(map.get("raised", [])), Catalog.points(map.get("ramps", [])))
@@ -46,6 +47,43 @@ func owns(id: String) -> bool:
 	return Relics.enabled(config.relics, id)
 
 
+func _flag(key: String) -> bool:
+	return bool(state.get("relic_flags", {}).get(key, false))
+
+
+func _set_flag(key: String) -> void:
+	var flags: Dictionary = state.get("relic_flags", {})
+	flags[key] = true
+	state.relic_flags = flags
+
+
+func anchor_after_displacement(unit: Node) -> void:
+	if not unit.relic_anchor or unit.relic_anchor_used:
+		return
+	unit.relic_anchor_used = true
+	unit.statuses.apply("braced", "R13")
+	battle._note("反牵铆钉触发，%s获得锚定。" % unit.display_name)
+
+
+func heal_item_used(actor: Node, target: Node, healing: int) -> void:
+	if not owns("R16") or _flag("heal_item_used") or healing <= 0 or actor == target:
+		return
+	var before: int = target.hp - healing
+	if before * 2 >= target.max_hp:
+		return
+	target.remove_stress(5)
+	_set_flag("heal_item_used")
+	battle._note("余粮封签触发，%s压力 −5。" % target.display_name)
+
+
+func mechanism_used(unit: Node) -> void:
+	if not owns("R15") or unit.enemy or _flag("mechanism_used"):
+		return
+	unit.remove_stress(10)
+	_set_flag("mechanism_used")
+	battle._note("哑铃塞触发，%s压力 −10。" % unit.display_name)
+
+
 func attach(unit: Node, carry: Dictionary = {}) -> void:
 	if unit.enemy:
 		if unit.template_id in Catalog.BOSS_IDS:
@@ -58,6 +96,7 @@ func attach(unit: Node, carry: Dictionary = {}) -> void:
 	unit.relic_guard = Relics.enabled(config.relics, "R10", id)
 	unit.relic_climb = Relics.enabled(config.relics, "R11", id)
 	unit.relic_calm = Relics.enabled(config.relics, "R12", id)
+	unit.relic_anchor = Relics.enabled(config.relics, "R13", id)
 	unit.statuses.reject_guard = unit.special_id == "MAGNET"
 	unit.core_panic.connect(_on_panic.bind(unit))
 	var key := String(unit.name)
@@ -66,13 +105,15 @@ func attach(unit: Node, carry: Dictionary = {}) -> void:
 		current = carry.get("unit_flags", {}).get(key, {})
 	unit.statuses.guard_power = int(current.get("guard", 2))
 	unit.relic_damage_used = bool(current.get("damage_used", false))
+	unit.relic_anchor_used = bool(current.get("anchor_used", false))
 	unit.quick_climb = bool(current.get("quick_climb", false))
 
 
 func snapshot() -> Dictionary:
 	for unit: Node in battle.player_units:
 		state.unit_flags[String(unit.name)] = {"guard": unit.statuses.guard_power,
-			"damage_used": unit.relic_damage_used, "quick_climb": unit.quick_climb}
+			"damage_used": unit.relic_damage_used, "anchor_used": unit.relic_anchor_used,
+			"quick_climb": unit.quick_climb}
 	if ecology != null:
 		state.ecology = ecology.state
 	if fixed_mechanism != null:
@@ -190,12 +231,15 @@ func landed(unit: Node) -> void:
 		spatial.count("mechanism")
 	for item: Dictionary in map.get("switches", []):
 		if Catalog.axial(item.at) == at:
+			var was_off := switch_off(item.id)
 			state.switches[item.id] = 1000000 if item.id in ["reflector", "cycle_a"] else int(battle.round_number) + 1
 			_sync_ground()
 			if spatial != null:
 				spatial.count("mechanism")
 				spatial.refresh()
 			battle._note(item.label + "。")
+			if not was_off:
+				mechanism_used(unit)
 	if spatial != null or unit.enemy or not map.has("rescue"):
 		return
 	if at == Catalog.axial(map.rescue) and state.rescue_round == 0:
@@ -211,6 +255,11 @@ func begin_player(unit: Node) -> void:
 	if state.banked_ap.erase(key):
 		unit.ap = mini(4, unit.ap + 1)
 		battle._note("余步计时器返还 1 AP。")
+	var deferrals: Dictionary = state.get("defer_pending", {})
+	if deferrals.erase(key):
+		state.defer_pending = deferrals
+		unit.remove_stress(10)
+		battle._note("押后凭证结算，%s压力 −10。" % unit.display_name)
 	unit.relic_damage_used = false
 	unit.quick_climb = unit.relic_climb
 	state.last_action.erase(key)
@@ -220,6 +269,12 @@ func end_player(unit: Node) -> void:
 	var key := String(unit.name)
 	if owns("R02") and state.last_action.get(key) == "move" and unit.ap >= 1:
 		state.banked_ap[key] = true
+	if owns("R17") and not _flag("defer_used") and unit.ap >= 1 and unit.stress >= 50:
+		_set_flag("defer_used")
+		var deferrals: Dictionary = state.get("defer_pending", {})
+		deferrals[key] = true
+		state.defer_pending = deferrals
+		battle._note("押后凭证记下%s的退路。" % unit.display_name)
 	state.turns_done = int(state.turns_done) + 1
 
 
@@ -254,6 +309,10 @@ func death(unit: Node) -> void:
 
 
 func combat_event(kind: String, event: Dictionary) -> void:
+	if kind == "EFFECT" and int(event.get("effect", -1)) == Effect.Type.DAMAGE \
+			and int(event.get("actual", 0)) > 0 and String(event.get("source_type", "")) == "ATTACK" \
+			and owns("R14") and not _flag("high_attack_used"):
+		_high_ground_attack(event)
 	if kind != "EFFECT" or not event.get("killed", false) or not owns("R06"):
 		return
 	if state.kill_round == battle.round_number:
@@ -266,6 +325,18 @@ func combat_event(kind: String, event: Dictionary) -> void:
 	if source.ap < 3:
 		source.ap += 1
 		battle._note("逐猎铜环触发，%s获得 1 AP。" % source.display_name)
+
+
+func _high_ground_attack(event: Dictionary) -> void:
+	var source: Node = _unit(event.unit.id)
+	var target: Node = _unit(event.target)
+	if source == null or target == null or source.enemy or not target.enemy or not target.is_alive():
+		return
+	if battle.grid.elevation(source.hex_coordinate) <= battle.grid.elevation(target.hex_coordinate):
+		return
+	target.statuses.apply("vulnerable", "R14", 1)
+	_set_flag("high_attack_used")
+	battle._note("高台点名牌触发，%s陷入易伤。" % target.display_name)
 
 
 func _boss_damaged(_amount: int, unit: Node) -> void:

@@ -129,68 +129,69 @@ dogs/retriever_russet_right_0,群犬无梦 / The Dreamless Pack 项目,tools/bui
 dogs/retriever_russet_right_1,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/dogs/retriever_russet_right_1.png,纯 2D 像素绘制
 dogs/retriever_russet_right_2,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/dogs/retriever_russet_right_2.png,纯 2D 像素绘制
 dogs/retriever_russet_right_3,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/dogs/retriever_russet_right_3.png,纯 2D 像素绘制
-enemies/B01,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/B01.png,纯 2D 像素绘制
-enemies/B02,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/B02.png,纯 2D 像素绘制
+enemies/B01,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/B01.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/B02,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/B02.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/B03,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/B03.png,裁切、透明度处理、等比缩放及脚底对齐
 enemies/bone,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/bone.png,纯 2D 像素绘制
-enemies/BROOD,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/BROOD.png,纯 2D 像素绘制
-enemies/EC01,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC01.png,纯 2D 像素绘制
-enemies/EC02,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC02.png,纯 2D 像素绘制
-enemies/EC03,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC03.png,纯 2D 像素绘制
-enemies/EC04,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC04.png,纯 2D 像素绘制
-enemies/EC05,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC05.png,纯 2D 像素绘制
-enemies/EC06,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC06.png,纯 2D 像素绘制
-enemies/EC07,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC07.png,纯 2D 像素绘制
-enemies/EC08,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC08.png,纯 2D 像素绘制
-enemies/EC09,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC09.png,纯 2D 像素绘制
-enemies/EC10,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC10.png,纯 2D 像素绘制
-enemies/EC11,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC11.png,纯 2D 像素绘制
-enemies/EC12,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC12.png,纯 2D 像素绘制
-enemies/EC13,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC13.png,纯 2D 像素绘制
-enemies/EC14,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC14.png,纯 2D 像素绘制
-enemies/EC15,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC15.png,纯 2D 像素绘制
-enemies/EC16,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC16.png,纯 2D 像素绘制
-enemies/EC17,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC17.png,纯 2D 像素绘制
-enemies/EC18,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC18.png,纯 2D 像素绘制
-enemies/EC19,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC19.png,纯 2D 像素绘制
-enemies/EC20,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC20.png,纯 2D 像素绘制
-enemies/EC21,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC21.png,纯 2D 像素绘制
-enemies/EC22,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC22.png,纯 2D 像素绘制
-enemies/EC23,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC23.png,纯 2D 像素绘制
-enemies/EC24,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC24.png,纯 2D 像素绘制
-enemies/EC25,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC25.png,纯 2D 像素绘制
-enemies/EC26,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC26.png,纯 2D 像素绘制
-enemies/EC27,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC27.png,纯 2D 像素绘制
-enemies/EC28,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC28.png,纯 2D 像素绘制
-enemies/EC29,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC29.png,纯 2D 像素绘制
-enemies/EC30,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC30.png,纯 2D 像素绘制
-enemies/EC31,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC31.png,纯 2D 像素绘制
-enemies/EC32,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC32.png,纯 2D 像素绘制
-enemies/EC33,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC33.png,纯 2D 像素绘制
-enemies/EC34,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC34.png,纯 2D 像素绘制
-enemies/EC35,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC35.png,纯 2D 像素绘制
-enemies/EC36,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC36.png,纯 2D 像素绘制
-enemies/EC37,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC37.png,纯 2D 像素绘制
-enemies/EC38,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC38.png,纯 2D 像素绘制
-enemies/EC39,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC39.png,纯 2D 像素绘制
-enemies/EC40,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC40.png,纯 2D 像素绘制
-enemies/EC_SHELL,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC_SHELL.png,纯 2D 像素绘制
-enemies/EC_WISP,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EC_WISP.png,纯 2D 像素绘制
-enemies/EN01,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN01.png,纯 2D 像素绘制
-enemies/EN02,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN02.png,纯 2D 像素绘制
-enemies/EN03,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN03.png,纯 2D 像素绘制
-enemies/EN04,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN04.png,纯 2D 像素绘制
-enemies/EN05,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN05.png,纯 2D 像素绘制
-enemies/EN06,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN06.png,纯 2D 像素绘制
-enemies/EN07,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN07.png,纯 2D 像素绘制
-enemies/EN08,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN08.png,纯 2D 像素绘制
-enemies/EN09,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN09.png,纯 2D 像素绘制
-enemies/EN10,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN10.png,纯 2D 像素绘制
-enemies/EN11,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN11.png,纯 2D 像素绘制
-enemies/EN12,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN12.png,纯 2D 像素绘制
-enemies/EN13,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN13.png,纯 2D 像素绘制
-enemies/EN14,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN14.png,纯 2D 像素绘制
-enemies/EN15,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN15.png,纯 2D 像素绘制
-enemies/EN16,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/EN16.png,纯 2D 像素绘制
+enemies/BROOD,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/BROOD.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC01,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC01.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC02,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC02.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC03,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC03.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC04,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC04.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC05,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC05.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC06,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC06.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC07,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC07.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC08,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC08.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC09,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC09.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC10,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC10.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC11,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC11.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC12,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC12.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC13,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC13.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC14,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC14.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC15,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC15.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC16,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC16.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC17,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC17.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC18,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC18.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC19,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC19.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC20,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC20.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC21,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC21.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC22,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC22.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC23,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC23.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC24,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC24.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC25,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC25.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC26,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC26.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC27,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC27.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC28,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC28.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC29,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC29.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC30,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC30.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC31,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC31.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC32,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC32.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC33,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC33.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC34,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC34.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC35,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC35.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC36,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC36.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC37,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC37.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC38,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC38.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC39,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC39.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC40,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC40.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC_SHELL,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC_SHELL.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EC_WISP,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EC_WISP.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN01,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN01.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN02,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN02.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN03,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN03.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN04,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN04.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN05,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN05.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN06,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN06.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN07,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN07.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN08,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN08.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN09,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN09.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN10,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN10.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN11,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN11.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN12,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN12.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN13,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN13.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN14,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN14.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN15,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN15.png,裁切、透明度处理、等比缩放及脚底对齐
+enemies/EN16,群犬无梦 / The Dreamless Pack 项目,OpenAI 图像生成 · 正式敌方棋子,生成素材,项目使用,无外部参考图,assets/demo/enemies/EN16.png,裁切、透明度处理、等比缩放及脚底对齐
 enemies/rock,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/enemies/rock.png,纯 2D 像素绘制
 icons/affliction,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/affliction.png,纯 2D 像素绘制
 icons/ambush,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/ambush.png,纯 2D 像素绘制
@@ -213,8 +214,8 @@ icons/calm_rally,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.p
 icons/camp,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/camp.png,纯 2D 像素绘制
 icons/campfire,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/campfire.png,纯 2D 像素绘制
 icons/chain_spark,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/chain_spark.png,纯 2D 像素绘制
-icons/cleanser,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/cleanser.png,纯 2D 像素绘制
 icons/chest,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/chest.png,纯 2D 像素绘制
+icons/cleanser,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/cleanser.png,纯 2D 像素绘制
 icons/cleave,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/cleave.png,纯 2D 像素绘制
 icons/disrupt,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/disrupt.png,纯 2D 像素绘制
 icons/disrupted,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/disrupted.png,纯 2D 像素绘制
@@ -297,6 +298,12 @@ icons/R09,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项�
 icons/R10,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R10.png,纯 2D 像素绘制
 icons/R11,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R11.png,纯 2D 像素绘制
 icons/R12,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R12.png,纯 2D 像素绘制
+icons/R13,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R13.png,纯 2D 像素绘制
+icons/R14,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R14.png,纯 2D 像素绘制
+icons/R15,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R15.png,纯 2D 像素绘制
+icons/R16,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R16.png,纯 2D 像素绘制
+icons/R17,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R17.png,纯 2D 像素绘制
+icons/R18,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/R18.png,纯 2D 像素绘制
 icons/ration,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/ration.png,纯 2D 像素绘制
 icons/repulsion_pulse,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/repulsion_pulse.png,纯 2D 像素绘制
 icons/rescue_step,群犬无梦 / The Dreamless Pack 项目,tools/build_demo_art.py / tools/demo_art_details.py,项目原创素材,项目方授权范围内,无第三方署名,assets/demo/icons/rescue_step.png,纯 2D 像素绘制

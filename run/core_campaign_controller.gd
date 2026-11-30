@@ -366,7 +366,7 @@ func _finish_battle(result: Dictionary) -> void:
 		var active: Dictionary = route.nodes.get(run.demo.active, {})
 		if active.get("content", "") == "G09" and active.has("event_encounter"):
 			result.sources.append({"id": "event_g09", "label": "牵引绳额外奖励", "condition": "赢得事件战斗",
-				"item": "", "kind": "echoes", "amount": 14})
+				"item": "", "kind": "echoes", "amount": Catalog.G09_BONUS_ECHOES})
 	pending_result = Flow.battle_payload(battle_view.battle.snapshot(), run, battle_view.battle.context)
 	Flow.begin(pending_result, result)
 	_save_result()

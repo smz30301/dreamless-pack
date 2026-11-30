@@ -140,160 +140,55 @@ func display_error(error: String) -> void:
 
 
 func _route() -> void:
-	UiKit.label(content, _team_line(), UiKit.TYPE_SMALL, UiKit.MUTED)
 	var current: Dictionary = Route.current(demo).nodes.get(demo.current, {})
 	var status_row := HBoxContainer.new()
 	status_row.add_theme_constant_override("separation", 8)
 	content.add_child(status_row)
-	UiKit.pill(status_row, "当前位置 · " + ("章节入口" if current.is_empty() else Route.describe(current)), UiKit.CREAM)
-	var spread := Route.difficulty(Route.current(demo))
-	if int(spread.get("count", 0)) > 0:
-		UiKit.pill(status_row, "难度 %+d ~ %+d" % [spread.min, spread.max], UiKit.GOLD)
-		UiKit.pill(status_row, "%d 条可达路线" % int(spread.count), UiKit.MUTED)
+	UiKit.pill(status_row, "当前位置 · " + ("章节入口" if current.is_empty() else Route.NAMES[current.kind]), UiKit.CREAM)
+	UiKit.pill(status_row, "向上探索", UiKit.MUTED)
 	if not demo.notice.is_empty():
 		UiKit.label(content, demo.notice, UiKit.TYPE_SMALL, UiKit.WARNING)
-	var split := HBoxContainer.new()
-	split.size_flags_vertical = SIZE_EXPAND_FILL
-	split.add_theme_constant_override("separation", 12)
-	content.add_child(split)
-	var map_scroll := ScrollContainer.new()
-	map_scroll.size_flags_horizontal = SIZE_EXPAND_FILL
-	map_scroll.size_flags_vertical = SIZE_EXPAND_FILL
-	map_scroll.custom_minimum_size = Vector2(500, 300)
-	map_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	map_scroll.follow_focus = true
+
 	var map_frame := PanelContainer.new()
-	map_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	map_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_frame.size_flags_vertical = SIZE_EXPAND_FILL
 	var frame_style := UiKit.flat(UiKit.PANEL_SUNK, UiKit.BORDER, 0, 0)
 	frame_style.set_content_margin_all(6)
 	map_frame.add_theme_stylebox_override("panel", frame_style)
-	split.add_child(map_frame)
+	content.add_child(map_frame)
+	var map_scroll := ScrollContainer.new()
+	map_scroll.custom_minimum_size.y = 240
+	map_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	map_scroll.follow_focus = true
 	map_frame.add_child(map_scroll)
 	var canvas := Canvas.new()
 	canvas.size_flags_horizontal = SIZE_EXPAND_FILL
 	map_scroll.add_child(canvas)
 	canvas.configure(demo)
-	var side := VBoxContainer.new()
-	side.custom_minimum_size.x = 350
-	side.size_flags_vertical = SIZE_EXPAND_FILL
-	side.add_theme_constant_override("separation", 9)
-	split.add_child(side)
-	var detail_scroll := ScrollContainer.new()
-	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	detail_scroll.size_flags_vertical = SIZE_EXPAND_FILL
-	detail_scroll.follow_focus = true
-	side.add_child(detail_scroll)
-	var detail := _panel(detail_scroll, "下一节点")
-	canvas.inspected.connect(_node_detail.bind(detail))
-	node_cta = _button(side, "进入节点", func() -> void: _send("enter", {"id": node_cta_id}))
+
+	node_cta_id = ""
+	node_cta = _button(footer, "进入节点", func() -> void: _send("enter", {"id": node_cta_id}))
 	node_cta.theme_type_variation = "PrimaryButton"
-	var reach := Route.reachable(demo)
-	if not reach.is_empty():
-		_node_detail(reach[0], detail)
-	if demo.has("p3"):
-		var carter := Special.carter(data)
-		if not carter.is_empty():
-			var names := PackedStringArray()
-			var seen := {}
-			var lookahead: Array = reach.duplicate()
-			var nodes: Dictionary = Route.current(demo).nodes
-			for depth in (2 if demo.p3.growth.get(carter) == 1 else 1):
-				var next: Array = []
-				for id: String in lookahead:
-					for child: String in nodes[id].next:
-						if seen.has(child):
-							continue
-						seen[child] = true
-						var item: Dictionary = nodes[child]
-						var name_text := Route.describe(item)
-						if item.has("recruit"):
-							name_text += " · " + String(Specials.roster().roles[item.recruit].name)
-						names.append(name_text)
-						next.append(child)
-				lookahead = next
-			if not names.is_empty():
-				_label(side, "卡特勘察 · " + "、".join(names), 15, ACCENT)
+	node_cta.custom_minimum_size.x = 168
+	node_cta.disabled = true
+	var reroll: Button
+	if demo.has("p3") and Special.rerolls_left(data) > 0:
+		reroll = _button(footer, "卡特重选（%d）" % Special.rerolls_left(data),
+			func() -> void: _send("reroll", {"id": node_cta_id}))
+		reroll.theme_type_variation = "GhostButton"
+		reroll.disabled = true
+	var select_node := func(id: String) -> void:
+		var kind: String = canvas.graph.nodes[id].kind
+		node_cta_id = id
+		node_cta.text = "进入" + String(Route.NAMES[kind])
+		node_cta.icon = Art.icon(kind)
+		node_cta.disabled = false
+		if reroll != null:
+			reroll.disabled = kind != "battle"
+	canvas.inspected.connect(select_node)
+	if not canvas.reach.is_empty():
+		canvas.select(canvas.reach[0])
 	if Route.entry_kind(current) == "shop":
 		_button(footer, "重返本章商店", _send.bind("reopen_shop"))
-
-
-func _node_detail(id: String, detail: VBoxContainer) -> void:
-	_clear(detail)
-	var node: Dictionary = Route.current(demo).nodes[id]
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	detail.add_child(head)
-	var badge := TextureRect.new()
-	badge.texture = Art.icon(node.kind)
-	badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	badge.custom_minimum_size = Vector2(28, 28)
-	badge.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	head.add_child(badge)
-	var node_title := UiKit.heading(head, Route.describe(node), 24)
-	node_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var tags := HBoxContainer.new()
-	tags.add_theme_constant_override("separation", 6)
-	detail.add_child(tags)
-	UiKit.pill(tags, Route.NAMES[node.kind], UiKit.GOLD)
-	if node.kind in Route.WEIGHTS and int(Route.WEIGHTS[node.kind]) != 0:
-		UiKit.pill(tags, "难度 %+d" % int(Route.WEIGHTS[node.kind]), UiKit.MUTED)
-	if node.kind == "chest":
-		UiKit.label(detail, "开启可获得 %d 残响。" % node.reward, UiKit.TYPE_SMALL, UiKit.MUTED)
-	if node.kind == "camp":
-		UiKit.label(detail, "路线补给点：包扎、安抚或处理流血。每处营地每章只能休整一次。", UiKit.TYPE_SMALL, UiKit.MUTED)
-	if node.kind == "event" and str(node.content).begins_with("E") and node.get("sub", "") == "battle":
-		UiKit.pill(tags, "可能转入战斗", UiKit.WARNING)
-	elif node.kind == "event" and str(node.content).begins_with("E") and node.get("sub", "") == "shop":
-		UiKit.pill(tags, "可能通向商店", UiKit.WARNING)
-	var encounter := Catalog.encounter(node.content)
-	if not encounter.is_empty():
-		if demo.has("p5") and not Catalog.is_fixed_map(encounter.map):
-			var spatial := Catalog.Maps.profile(encounter.map, int(node.seed))
-			var map_data: Dictionary = Catalog.Maps.data().maps[encounter.map]
-			var variant: Dictionary = map_data.variants[spatial.layout]
-			UiKit.section_label(detail, "战场")
-			_label(detail, "%s · %s\n%s" % [map_data.shape, variant.name, variant.note], 15, ACCENT)
-		var enemies: Array = encounter.enemies.map(func(enemy: String) -> String: return Catalog.enemy_spec(enemy)[0])
-		var threat := 0
-		for enemy: String in encounter.enemies:
-			threat += int(Catalog.enemy_spec(enemy)[7])
-		var map := Catalog.battle_map(encounter.map)
-		UiKit.section_label(detail, "敌情")
-		var enemy_row := HBoxContainer.new()
-		enemy_row.add_theme_constant_override("separation", 6)
-		detail.add_child(enemy_row)
-		UiKit.pill(enemy_row, "威胁 %d" % threat, UiKit.DANGER)
-		UiKit.pill(enemy_row, "%d 名敌人" % encounter.enemies.size(), UiKit.MUTED)
-		_label(detail, "%s\n%s" % ["、".join(enemies), map.description], 15, MUTED)
-		if demo.has("p4"):
-			var ecology: Dictionary = Catalog.Ecology.data().maps.get(encounter.map, {})
-			if not ecology.is_empty():
-				UiKit.section_label(detail, "生态")
-				_label(detail, "%s · %s" % [ecology.theme, ecology.tactics], 15, MUTED)
-			if not String(encounter.get("link", "")).is_empty():
-				var relation: Dictionary = Catalog.Ecology.data().relations[encounter.link]
-				_label(detail, "协同 %s · %s" % [relation.name, relation.counter], 15, ACCENT)
-			UiKit.section_label(detail, "应对")
-			for enemy: String in encounter.enemies:
-				var card := Catalog.Ecology.enemy(enemy)
-				if card.has("counter"):
-					_label(detail, "%s · %s" % [card.name, card.counter], 15, MUTED)
-		if demo.scout:
-			_label(detail, "侧道侦察 · 敌人部署 %s" % str(map.enemies.slice(0, enemies.size())), 15, ACCENT)
-	elif node.kind == "event":
-		UiKit.section_label(detail, "事件")
-		_label(detail, Special.event_definition(data, node).story if str(node.content).begins_with("E") else "进入后查看事件。")
-	node_cta_id = id
-	if is_instance_valid(node_cta):
-		node_cta.text = "进入 " + Route.describe(node)
-		node_cta.icon = Art.icon(node.kind)
-		node_cta.disabled = false
-	if demo.has("p3") and node.kind == "battle" and Special.rerolls_left(data) > 0:
-		var args := {"id": id}
-		var button := _button(detail, "卡特免费重选 · 本章剩余 %d 次" % Special.rerolls_left(data), _send.bind("reroll", args))
-		button.theme_type_variation = "GhostButton"
-		_preview_action(button, _label(detail, "", 14, MUTED), "reroll", args)
 
 
 func _pack() -> void:
@@ -451,10 +346,12 @@ func _shop_detail(detail: VBoxContainer, id: String) -> void:
 			else:
 				text += " · 当前槽位的合法候选不足三项"
 			if index >= 0 and position >= 0:
-				text += " · 替换 " + Progression.skill(data.departure[index].skills[position]).display_name
+				var current: String = data.departure[index].skills[position]
+				text += " · 填入空槽" if current.is_empty() else " · 替换 " + Progression.skill(current).display_name
 		elif type == "upgrade" and index >= 0 and position >= 0:
 			var skill_id: String = data.departure[index].skills[position]
-			text += " · %s · %s" % [Progression.skill(skill_id).display_name, Progression.upgrade_text(spec[3], skill_id)]
+			if not skill_id.is_empty():
+				text += " · %s · %s" % [Progression.skill(skill_id).display_name, Progression.upgrade_text(spec[3], skill_id)]
 		var check := data.duplicate(true)
 		var reason := Shop.buy(check, {"id": id, "target": index, "slot": position,
 			"skill": _meta(skills) if skills != null else "", "confirmed": true})
@@ -471,38 +368,34 @@ func _event() -> void:
 	var event := Special.event_definition(data, node)
 	var legend := _panel(content, event.name, String(node.get("content", "event")))
 	_label(legend, event.story, 16, MUTED)
-	var detail := _panel(content, "选择与代价")
 	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
 	content.add_child(row)
-	content.move_child(row, 1)
 	for i in event.choices.size():
-		_button(row, event.choices[i][0], _event_detail.bind(detail, event.choices[i], i))
-	_event_detail(detail, event.choices[0], 0)
+		_event_card(_panel(row, ""), node.content, event.choices[i], i)
 	_button(footer, "离开事件", _send.bind("event", {"choice": -1}))
 
 
-func _event_detail(panel: VBoxContainer, spec: Array, index: int) -> void:
-	_clear(panel)
-	_label(panel, spec[0], 21, ACCENT)
-	_label(panel, spec[1])
-	var event_id: String = Adventure.node(data).content
+func _event_card(panel: VBoxContainer, event_id: String, spec: Array, index: int) -> void:
+	var terms := String(spec[1])
 	if event_id == "G09" and index == 0:
-		var offered := Questions._g09_candidate(data, Adventure.node(data))
-		if not offered.is_empty():
-			var formation := Catalog.encounter(offered)
-			_label(panel, "普通威胁 · %d 名敌人 · 胜利 20 残响起，战场掉落另计。" % formation.enemies.size(), 16, ACCENT)
+		terms = terms.replace("{胜利残响}", str(int(Catalog.content().rewards.normal) + Catalog.G09_BONUS_ECHOES))
+	var description := _label(panel, terms)
 	var target := _targets(panel)
 	var question: bool = spec[2] == "question"
-	var no_target := event_id in ["G01", "G05", "G09", "G10", "CH1_04"] or (event_id == "CH3_01" and index == 1) or (event_id == "CH3_04" and index == 0) or (event_id == "CH2_03" and index == 0)
+	var no_target := event_id in ["G01", "G05", "G09", "G10", "CH1_04", "CH3_01"] \
+		or (index == 0 and event_id in ["CH2_03", "CH3_02", "CH3_04"]) \
+		or (index == 1 and event_id in ["CH1_01", "CH1_03"])
 	target.visible = (question and not no_target) or spec[2] in ["scout", "bloody_relic", "chain", "mirror"] or spec[3] == "MAGNET"
 	var target2 := _targets(panel)
 	target2.visible = question and ((event_id in ["G02", "G07", "G08", "CH2_05", "CH3_04"] and index == 1) or (event_id == "CH3_05" and index == 0))
-	if event_id == "G02" and index == 1 and target2.item_count > 1:
+	if target2.visible and target2.item_count > 1:
 		target2.select(1)
 	var skill_slot := OptionButton.new()
 	panel.add_child(skill_slot)
 	skill_slot.visible = question and ((event_id in ["G03", "G08"] and index == 0) or event_id == "CH2_04")
-	for i in [0, 1, 2]: skill_slot.add_item("技能槽 %d" % i, i)
+	for i in [0, 1, 2]:
+		skill_slot.add_item(["Q 槽", "W 槽", "E 槽"][i], i)
 	var category := OptionButton.new()
 	panel.add_child(category)
 	category.visible = question and event_id == "G03" and index == 0
@@ -512,30 +405,37 @@ func _event_detail(panel: VBoxContainer, spec: Array, index: int) -> void:
 	var seats := OptionButton.new()
 	panel.add_child(seats)
 	seats.visible = spec[2] in ["recruit", "p3_recruit"] or (question and event_id == "CH3_01" and index == 0)
-	var recruits := seats.visible
-	if recruits and Recruitment.valid_slot(data, data.departure.size()):
-		seats.add_item("加入空位 %d" % (data.departure.size() + 1), data.departure.size())
-	for i in data.departure.size():
-		seats.add_item("席位 %d · %s" % [i + 1, data.departure[i].name], i)
-	var replacement := _pack_slots(panel, "保留现有格", -1)
-	var item_option := question and event_id in ["G01", "G09", "G10", "CH1_01", "CH1_03", "CH1_04", "CH1_05", "CH2_03", "CH2_05"]
-	replacement.visible = spec[2] in ["buy_cleanser", "chain", "mirror"] and _occupied() >= 9 or item_option
-	var replacement2 := _pack_slots(panel, "保留第二格", -1)
-	replacement2.visible = question and index == 0 and event_id in ["G01", "G10", "CH1_05", "CH2_05"]
-	var acceptance := CheckButton.new()
-	acceptance.text = "确认所选存活队员离队失踪" if seats.visible else ("确认替换背包物品与代价" if item_option else "确认风险和代价")
-	var needs_confirmation: bool = spec[2] == "curse" or item_option or (question and index == 0 and event_id in ["G05", "G09", "CH3_02"])
-	panel.add_child(acceptance)
+	if seats.visible:
+		seats.add_item("选择加入席位", 99)
+		if Recruitment.valid_slot(data, data.departure.size()):
+			seats.add_item("加入空位 %d" % (data.departure.size() + 1), data.departure.size())
+			seats.select(1)
+		for i in data.departure.size():
+			var prefix := "替换（永久离队）" if Inventory.living(data, i) else "补位"
+			seats.add_item("%s · %s" % [prefix, data.departure[i].name], i)
+	var replacement := _pack_slots(panel, "不替换背包物品", -1)
+	var first_replacement := (event_id in ["G01", "G10", "CH1_05", "CH2_05"] and index == 0) or (event_id == "CH1_03" and index == 1)
+	replacement.visible = _occupied() >= 8 and (spec[2] in ["buy_cleanser", "chain", "mirror"] or (question and first_replacement))
+	var replacement2 := _pack_slots(panel, "不替换第二件物品", -1)
+	replacement2.visible = replacement.visible and _occupied() == 9 and question and index == 0 and event_id in ["G01", "G10", "CH1_05", "CH2_05"]
 	var arguments := func() -> Dictionary:
 		return {"choice": index, "target": target.get_selected_id(), "target2": target2.get_selected_id(),
 			"skill_slot": skill_slot.get_selected_id(), "category": _meta(category),
 			"member": seats.get_selected_id(), "replace": replacement.get_selected_id(),
-			"replace2": replacement2.get_selected_id(), "confirmed": acceptance.button_pressed}
-	var confirm := _button(panel, "确认 " + spec[0], func() -> void: _send("event", arguments.call()))
-	var reason := _label(panel, "", 14, MUTED)
+			"replace2": replacement2.get_selected_id(), "confirmed": true}
+	var spacer := Control.new()
+	spacer.size_flags_vertical = SIZE_EXPAND_FILL
+	panel.add_child(spacer)
+	var choose := _button(panel, spec[0], func() -> void: _send("event", arguments.call()))
+	choose.theme_type_variation = "PrimaryButton"
 	var update := func(_unused: Variant = null) -> void:
-		acceptance.visible = needs_confirmation or (recruits and Inventory.living(data, seats.get_selected_id()))
-		_preview_action(confirm, reason, "event", arguments.call())
+		var result := Adventure.apply(data, "event", arguments.call())
+		choose.disabled = not String(result.error).is_empty()
+		description.text = terms
+		if not choose.disabled:
+			var receipt: Dictionary = result.payload.run.demo.event_receipts[demo.active]
+			if receipt.text == "主效果不可执行，拾得 2 残响。":
+				description.text = "付出 · 无\n得到 · 2 残响"
 	target.item_selected.connect(update)
 	target2.item_selected.connect(update)
 	skill_slot.item_selected.connect(update)
@@ -543,7 +443,6 @@ func _event_detail(panel: VBoxContainer, spec: Array, index: int) -> void:
 	seats.item_selected.connect(update)
 	replacement.item_selected.connect(update)
 	replacement2.item_selected.connect(update)
-	acceptance.toggled.connect(update)
 	update.call()
 
 

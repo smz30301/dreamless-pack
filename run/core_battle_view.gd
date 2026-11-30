@@ -199,7 +199,7 @@ func refresh(current_intents: Variant = null) -> void:
 		var skill := battle.skill_for(i)
 		var button := skill_buttons[i]
 		if waiting or skill == null:
-			button.text = "QWE"[i]
+			button.text = "QWE"[i] + "  未装备"
 			button.icon = null
 			button.disabled = true
 			button.focus_mode = Control.FOCUS_NONE

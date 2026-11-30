@@ -53,9 +53,9 @@ func _show(target: Page) -> void:
 	team_frames.clear()
 	var subtitle := [
 		"从犬舍选择 2 至 4 只不同的小狗。",
-		"从本局可用技能中为每只小狗装备三项，选择即可查看效果。",
+		"为每只小狗装备最多三项技能，三槽可以留空。",
 		"相同队伍、配装和 Seed 将复现开场的随机顺序。",
-		"核对出战队伍、各自三个技能和 Seed。",
+		"核对出战队伍、各自技能和 Seed。",
 	]
 	var header := HBoxContainer.new()
 	header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -252,7 +252,7 @@ func _build_skills(column: Control, index: int) -> OptionButton:
 			first = selector
 		var fixed := departure.fixed_loadout(selected[index])
 		if not fixed:
-			_choice(selector, "未选择", "")
+			_choice(selector, "未装备", "")
 		var options: Array = [kits[index][slot]] if fixed else departure.skills
 		for id: String in options:
 			_choice(selector, roster.title(id), id, "", roster.skill_detail(id))
@@ -276,7 +276,7 @@ func _show_skill(index: int, slot: int) -> void:
 	if not skill_details.has(index):
 		return
 	var id: String = kits[index][slot]
-	skill_details[index].text = "%s 槽尚未选择技能。" % "QWE"[slot] if id.is_empty() else roster.title(id) + "\n" + roster.skill_detail(id)
+	skill_details[index].text = "%s 槽未装备技能，可以留空。" % "QWE"[slot] if id.is_empty() else roster.title(id) + "\n" + roster.skill_detail(id)
 
 
 func _build_seed(parent: Control) -> Control:
@@ -308,7 +308,11 @@ func _reroll() -> void:
 func _build_summary(column: Control, index: int) -> void:
 	_label(column, departure.name_for(selected[index]))
 	for slot in 3:
-		var skill := roster.skills[String(kits[index][slot])]
+		var id := String(kits[index][slot]) if slot < kits[index].size() else ""
+		if id.is_empty():
+			_label(column, "%s  未装备" % "QWE"[slot])
+			continue
+		var skill := roster.skills[id]
 		_label(column, "%s  %s    %d AP · 冷却 %d" % ["QWE"[slot], roster.title(skill.id), skill.ap_cost, skill.cooldown])
 
 
@@ -328,8 +332,19 @@ func _validation() -> String:
 	if page == Page.TEAM:
 		return ""
 	for index in Roster.MAX_PARTY_SIZE:
-		if not selected[index].is_empty() and not departure.valid_loadout(selected[index], kits[index]):
-			return "队伍槽 %d 须有三个不同技能，至少一个输出和一个应对，且三个技能不能共用同一职责。" % (index + 1)
+		if selected[index].is_empty():
+			continue
+		var kit: Array = kits[index]
+		if kit.size() > 3:
+			return "队伍槽 %d 的技能槽超过三项。" % (index + 1)
+		var chosen: Array = kit.filter(func(id: Variant) -> bool: return id is String and not String(id).is_empty())
+		var seen_skills := {}
+		for id: Variant in chosen:
+			if seen_skills.has(id):
+				return "队伍槽 %d 的技能不能重复。" % (index + 1)
+			seen_skills[id] = true
+		if not departure.valid_loadout(selected[index], kit):
+			return "队伍槽 %d 的技能不在本局可用范围。" % (index + 1)
 	if page >= Page.SEED:
 		var value := seed_text.strip_edges()
 		if value.length() > 11 or not value.is_valid_int() or int(value) < 0 or int(value) > 2147483647:
@@ -361,7 +376,7 @@ func _hint_text() -> String:
 	var hints: Array[String] = [
 		"已选 %d / %d 只 · 至少选择 %d 只" % [selected.filter(func(id: String) -> bool: return not id.is_empty()).size(),
 			Roster.MAX_PARTY_SIZE, Roster.MIN_PARTY_SIZE],
-		"三项技能不能同职责 · 至少一项输出与一项应对",
+		"三槽可留空，已装备的技能不能重复",
 		"同队伍、配装与 Seed 可复现开局",
 		"Seed  " + seed_text + "   ·   开始后写入存档"]
 	return hints[page]

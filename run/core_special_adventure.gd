@@ -24,7 +24,7 @@ static func event_definition(data: Dictionary, node: Dictionary) -> Dictionary:
 	var key: String = node.recruit
 	var role: Dictionary = Specials.roster().roles[key]
 	var resource: Array = event.choices[1]
-	var offer := ["招募 " + String(role.name), "%s。需要 %d 残响及一个队伍席位。成功归返后可从开局选队。席位不满条件或费用不足时可选原事件方案或离开。" % [role.job, role.cost],
+	var offer := ["招募 " + String(role.name), "付出 · %d 残响\n得到 · %s 入队" % [role.cost, role.name],
 		"p3_recruit", key]
 	return {"name": role.name + " · " + String(event.name), "story": role.intro, "choices": [offer, resource]}
 
@@ -148,5 +148,9 @@ static func reroll(data: Dictionary, id: String) -> String:
 	else:
 		node.content = replacement
 	demo.p3.rerolls[chapter] = used
+	var carter_id := carter(data)
+	if int(demo.p3.growth.get(carter_id, 0)) == 1:
+		var target: int = data.departure.find_custom(func(member: Dictionary) -> bool: return member.id == carter_id)
+		Questions._set_pending(data, target, "guard", 3, "CARTER/" + id)
 	demo.notice = "卡特在图卷上找到另一处普通遭遇。"
 	return ""

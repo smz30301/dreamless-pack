@@ -7,16 +7,13 @@ const Art = preload("res://presentation/demo_art.gd")
 const REACHABLE := Color("9cb799")
 const COMPLETED := Color("718b71")
 const LINE_DIM := Color("615047")
-const TEXT_DIM := Art.MUTED
-const CURRENT_RING := Art.GOLD
 
 var graph: Dictionary
 var reach: Array
 var nodes := {}
-var legacy_buttons := {}
 var completed: Dictionary
 var current_id := ""
-var legacy := false
+var selected_id := ""
 
 
 func configure(demo: Dictionary) -> void:
@@ -24,11 +21,6 @@ func configure(demo: Dictionary) -> void:
 	reach = Route.reachable(demo)
 	completed = demo.completed
 	current_id = demo.current
-	legacy = graph.get("style", "") != "spire"
-	if legacy:
-		_configure_legacy()
-		return
-	add_theme_constant_override("separation", 0)
 	resized.connect(_fit)
 	for id: String in graph.nodes:
 		var node: Dictionary = graph.nodes[id]
@@ -40,8 +32,8 @@ func configure(demo: Dictionary) -> void:
 		if id == current_id:
 			status = "current"
 		var view := MapNode.new(id, str(node.kind), status, _tint(str(node.kind)))
-		view.tooltip_text = Route.describe(node) + " · " + String(Route.NAMES[node.kind])
-		view.activated.connect(_activate)
+		view.tooltip_text = String(Route.NAMES[node.kind])
+		view.activated.connect(select)
 		add_child(view)
 		nodes[id] = view
 	_fit()
@@ -55,23 +47,28 @@ func _tint(kind: String) -> Color:
 	return colors.get(kind, Color("8fa3ba"))
 
 
-func _activate(id: String) -> void:
-	if id in reach:
-		inspected.emit(id)
+func select(id: String) -> void:
+	if id not in reach:
+		return
+	if nodes.has(selected_id):
+		var previous: MapNode = nodes[selected_id]
+		previous.selected = false
+		previous.queue_redraw()
+	selected_id = id
+	var view: MapNode = nodes[id]
+	view.selected = true
+	view.queue_redraw()
+	inspected.emit(id)
 
 
 func _fit() -> void:
-	if legacy:
-		_fit_legacy()
-		return
 	if graph.is_empty() or nodes.is_empty():
 		return
 	var floors: int = graph.columns.size()
-	var row_height := 70.0
-	var top := 44.0
-	var minimum := 620.0 if int(graph.get("version", 1)) == Route.VERSION else 520.0
-	custom_minimum_size = Vector2(minimum, top * 2.0 + (floors - 1) * row_height)
-	var width := maxf(minimum, size.x)
+	var row_height := 84.0
+	var inset := 46.0
+	custom_minimum_size.y = inset * 2.0 + (floors - 1) * row_height
+	var span := maxf(0.0, minf(size.x - inset * 2.0, 1000.0))
 	for layer in floors:
 		var column: Array = graph.columns[layer]
 		for lane in column.size():
@@ -79,20 +76,15 @@ func _fit() -> void:
 			var view: MapNode = nodes[id]
 			var node: Dictionary = graph.nodes[id]
 			var fraction := (float(lane) + 0.5) / float(column.size())
-			var jitter := float(int(node.seed) % 25 - 12)
 			if node.has("col"):
 				fraction = float(node.col) / float(Route.GRID_WIDTH - 1)
-				jitter = 0.0
-			var x := 64.0 + (width - 128.0) * fraction + jitter
-			var y := top + float(layer) * row_height
+			var x := size.x / 2.0 + span * (fraction - 0.5)
+			var y := inset + float(floors - 1 - layer) * row_height
 			view.position = (Vector2(x, y) - view.size / 2.0).round()
 	queue_redraw()
 
 
 func _draw() -> void:
-	if legacy:
-		_draw_legacy()
-		return
 	draw_rect(Rect2(Vector2.ZERO, size), Color("272125"))
 	for y in range(12, int(size.y), 23):
 		for x in range(6 + (y * 7) % 17, int(size.x), 27):
@@ -116,17 +108,15 @@ func _reveal() -> void:
 	await get_tree().process_frame
 	if not is_inside_tree() or nodes.is_empty():
 		return
-	var focus_id := current_id if not current_id.is_empty() else str(Route.entries(graph)[0])
+	var focus_id := selected_id if not selected_id.is_empty() else current_id
 	if not nodes.has(focus_id):
 		return
 	var view: MapNode = nodes[focus_id]
-	if not is_instance_valid(view):
-		return
 	view.grab_focus()
 	var scroll := get_parent() as ScrollContainer
-	if scroll == null:
-		return
-	scroll.scroll_vertical = int(maxf(0.0, view.position.y - scroll.size.y * 0.55))
+	if scroll != null:
+		var current: MapNode = nodes.get(current_id, view)
+		scroll.scroll_vertical = int(current.position.y + current.size.y / 2.0 - scroll.size.y * 0.72)
 
 
 class MapNode extends Control:
@@ -142,16 +132,17 @@ class MapNode extends Control:
 	var status := "locked"
 	var tint := Color.WHITE
 	var hovered := false
+	var selected := false
 
 	func _init(p_id: String, p_kind: String, p_status: String, p_tint: Color) -> void:
 		id = p_id
 		kind = p_kind
 		status = p_status
 		tint = p_tint
-		custom_minimum_size = Vector2(62, 62)
+		custom_minimum_size = Vector2(76, 76)
 		size = custom_minimum_size
 		mouse_filter = MOUSE_FILTER_STOP
-		focus_mode = FOCUS_ALL
+		focus_mode = FOCUS_ALL if status in ["reachable", "current"] else FOCUS_NONE
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		mouse_default_cursor_shape = CURSOR_POINTING_HAND if status == "reachable" else CURSOR_ARROW
 		mouse_entered.connect(func() -> void:
@@ -164,6 +155,8 @@ class MapNode extends Control:
 		focus_exited.connect(queue_redraw)
 
 	func _gui_input(event: InputEvent) -> void:
+		if status != "reachable":
+			return
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			grab_focus()
 			activated.emit(id)
@@ -174,7 +167,7 @@ class MapNode extends Control:
 
 	func _draw() -> void:
 		var center := size / 2.0
-		var radius := 25.0
+		var radius := 29.0
 		var fill := tint.darkened(0.62)
 		var ink := tint
 		var border := tint
@@ -201,11 +194,13 @@ class MapNode extends Control:
 			draw_arc(center, radius + 6.0, 0.0, TAU, 48, CURRENT_RING_C, 2.6, true)
 			draw_arc(center, radius + 10.0, 0.0, TAU, 48, Color(CURRENT_RING_C.r, CURRENT_RING_C.g,
 				CURRENT_RING_C.b, 0.35), 1.4, true)
-		if has_focus() and status != "locked":
+		if selected:
+			draw_arc(center, radius + 10.0, 0.0, TAU, 48, CURRENT_RING_C, 2.3, true)
+		if has_focus():
 			draw_arc(center, radius + 9.0, 0.0, TAU, 48, Color(1, 1, 1, 0.4), 1.2, true)
 		var symbol := Art.icon(kind)
 		if symbol != null:
-			draw_texture_rect(symbol, Rect2(center - Vector2(18,18), Vector2(36,36)), false,
+			draw_texture_rect(symbol, Rect2(center - Vector2(22, 22), Vector2(44, 44)), false,
 				Color(1,1,1,0.45 if status == "locked" else 1.0))
 		else:
 			_draw_icon(center, ink, fill)
@@ -259,53 +254,3 @@ class MapNode extends Control:
 		draw_polyline(PackedVector2Array([at + Vector2(-4, 0), at + Vector2(-1, 3),
 			at + Vector2(4, -3)]), REACHABLE_C, 2.0, true)
 
-
-# ---- 旧存档的横向路线仍按原样式显示，避免读档后地图错位 ----
-
-func _configure_legacy() -> void:
-	custom_minimum_size = Vector2(780, 186)
-	resized.connect(_fit_legacy)
-	var selected := ButtonGroup.new()
-	for id: String in graph.nodes:
-		var node: Dictionary = graph.nodes[id]
-		var button := Button.new()
-		var name_text := Route.describe(node)
-		var detail := "已过" if completed.has(id) else String(Route.NAMES[node.kind])
-		button.text = name_text if name_text == detail else name_text + "\n" + detail
-		button.tooltip_text = "从当前位置可进入" if id in reach else ("已经完成" if completed.has(id) else "与当前位置尚未连接")
-		button.disabled = id not in reach
-		button.toggle_mode = true
-		button.button_group = selected
-		button.pressed.connect(func() -> void: inspected.emit(id))
-		if id in reach:
-			button.add_theme_color_override("font_color", REACHABLE)
-		add_child(button)
-		if not reach.is_empty() and id == reach[0]:
-			button.set_pressed_no_signal(true)
-		legacy_buttons[id] = button
-	_fit_legacy()
-
-
-func _fit_legacy() -> void:
-	if graph.is_empty():
-		return
-	var spacing := size.x / float(graph.columns.size())
-	var width := maxf(88.0, minf(124.0, spacing - 14))
-	for index in graph.columns.size():
-		var column: Array = graph.columns[index]
-		for lane in column.size():
-			var button: Button = legacy_buttons[column[lane]]
-			button.size = Vector2(width, 44)
-			button.position = Vector2(spacing * (index + 0.5) - width / 2.0,
-				size.y / 2.0 + (lane - (column.size() - 1) / 2.0) * 53.0 - 22)
-	queue_redraw()
-
-
-func _draw_legacy() -> void:
-	for id: String in legacy_buttons:
-		var source: Button = legacy_buttons[id]
-		for link: String in graph.nodes[id].next:
-			var target: Button = legacy_buttons[link]
-			var color := REACHABLE if completed.has(id) and link in reach else Color("3c4d63")
-			draw_line(source.position + Vector2(source.size.x, source.size.y / 2.0),
-				target.position + Vector2(0, target.size.y / 2.0), color, 2.0, true)

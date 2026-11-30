@@ -113,7 +113,11 @@ func _pulse() -> void:
 		changed = true
 	if changed:
 		count("mechanism")
-		battle._note("火线扫过标记区域。" if definition.fixture.get("heat", false) else "钟摆扫过预警区域。")
+		battle._note(_pulse_label() + "扫过预警区域。")
+
+
+func _pulse_label() -> String:
+	return str(definition.fixture.get("label", "火线" if definition.fixture.get("heat", false) else "钟摆"))
 
 
 func _pulse_off(id: String, round_number: int) -> bool:
@@ -169,8 +173,9 @@ func marks() -> Dictionary:
 			result[tile] = ["潮", "当前水面，不能进入与落地。下次换潮开放。"]
 	var lane := _lane(battle.round_number + 1)
 	if not lane.is_empty() and not _pulse_off(lane.id, battle.round_number + 1):
+		var marker := str(definition.fixture.get("label", "炉" if definition.fixture.get("heat", false) else "钟"))
 		for tile: Vector2i in cells(lane.cells):
-			result[tile] = ["!炉" if definition.fixture.get("heat", false) else "!钟", "下轮开场扫过此处，敌我均会受伤。"]
+			result[tile] = ["!" + marker.left(1), "下轮开场%s扫过此处，敌我均会受伤。" % _pulse_label()]
 	if definition.fixture.has("at"):
 		var site := Maps.point(definition.fixture.at)
 		var label: String = {"lantern": "灯", "clinic": "医", "tide": "阀"}.get(definition.fixture.kind, "")
@@ -214,6 +219,7 @@ func landed(unit: Node, distance: int, forced: bool) -> void:
 			if at in targets:
 				_complete("已关闭目标设施。")
 				count("mechanism")
+				battle.arena.mechanism_used(unit)
 		"relay":
 			if at == targets[0] and int(state.progress) == 0:
 				state.progress = battle.round_number

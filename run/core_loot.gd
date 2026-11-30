@@ -14,7 +14,7 @@ const CRATE_DROPS := {
 	"M01": {"name": "盐灯院", "offset": Vector2i(2, 4), "item": "ration"},
 	"M07": {"name": "雨针渡口", "offset": Vector2i(5, 6), "item": "needle_score"},
 }
-const ORDINARY_VICTORY_ECHOES := 6
+const ORDINARY_VICTORY_ECHOES := 10
 
 
 static func crate_hex(map_id: String) -> Vector2i:

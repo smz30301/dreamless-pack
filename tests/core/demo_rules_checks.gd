@@ -37,6 +37,7 @@ func run() -> void:
 	_persistence()
 	await _arenas()
 	await _relics()
+	_new_relics()
 	finish()
 
 
@@ -155,6 +156,14 @@ func _economy() -> void:
 		full.backpack[i] = {"id": "ration", "count": 5}
 	Economy.change(full, "echoes", "ready", "fixture", "测试余额", 10)
 	check(not String(Adventure.apply(full, "buy", {"id": "S01"}).error).is_empty() and full.run.echoes == 10, "满背包拒绝商品并保留余额")
+	var sparse := base.duplicate(true)
+	sparse.departure[0].skills = ["", "", ""]
+	var offers := Progress.offers(sparse, Progress.ordered_pool(sparse.run.profile, 2235, shelf), "offense", 0, 1)
+	check(offers.size() == 3 and Progress.learn(sparse, Progress.ordered_pool(sparse.run.profile, 2235, shelf),
+		"offense", 0, 1, offers[0]).is_empty() and sparse.departure[0].skills == ["", offers[0], ""],
+		"教习可给空的 W 槽装入技能")
+	check(Progress.upgrade_reason(sparse, "cooldown", 0, 0) == "该槽未装备技能。",
+		"铁匠明确拒绝强化空槽")
 
 
 func _events() -> void:
@@ -336,6 +345,13 @@ func _question_events() -> void:
 	var healed := Events.resolve(healing, {"id": "heat", "content": "CH2_02", "roll": 0}, {"choice": 0, "target": 0})
 	check(String(healed.error).is_empty() and healing.units[0].hp == 12 + ceili(int(healing.departure[0].stats.max_hp) * 0.35)
 		and healing.run.demo.pending_ap == 0, "CH2_02 回复 35% 并登记次战 AP")
+	for sighting: Array in [["E01", 1, 5], ["G04", 1, 8], ["CH1_02", 0, 5]]:
+		var prepared := base.duplicate(true)
+		var record := Events.resolve(prepared, {"id": "guard-" + sighting[0], "content": sighting[0], "roll": 0},
+			{"choice": sighting[1], "target": 0})
+		var effects: Dictionary = prepared.run.demo.get("pending_effects", {}).get(prepared.departure[0].id, {})
+		check(record.error.is_empty() and int(prepared.units[0].stress) == sighting[2] and effects.get("guard", {}).get("amount") == 3
+			and not prepared.run.demo.scout, "%s 保留压力交换并登记 3 点开场护盾" % sighting[0])
 	var masked := base.duplicate(true)
 	var mask := Events.resolve(masked, {"id": "mask", "content": "CH3_02", "roll": 0}, {"choice": 0, "confirmed": true})
 	check(String(mask.error).is_empty() and Relics.owns(masked, "R01") and masked.run.echoes == 14,
@@ -555,6 +571,9 @@ func _arenas() -> void:
 	for id: String in ["clock_boss", "furnace_boss"]:
 		var view := _mount(id)
 		var battle := view.battle
+		battle.outcome = "victory"
+		check(int(battle._demo_sources()[0].amount) == 40, "%s 首领胜利基础残响为 40" % id)
+		battle.outcome = ""
 		var enemy := battle.enemy_units[0]
 		check(not battle.arena.warning_cells().is_empty() and battle.arena.state.phase == 1, "%s 公开第一阶段危险格" % id)
 		enemy.take_damage(ceili(enemy.max_hp / 2.0))
@@ -573,6 +592,19 @@ func _arenas() -> void:
 		check(battle.arena.switch_off(map.switches[0].id), "%s 真实踏板关闭对应半侧" % id)
 		view.queue_free()
 		await process_frame
+	for entry: Array in [["salt", 10], ["chain_elite", 22]]:
+		var reward_view := _mount(entry[0])
+		var reward_battle := reward_view.battle
+		reward_battle.outcome = "victory"
+		check(int(reward_battle._demo_sources()[0].amount) == int(entry[1]), "%s 胜利基础残响" % entry[0])
+		reward_view.queue_free()
+		await process_frame
+	var ecology_view := _mount("ecology_08", [], -1, {}, true)
+	var ecology_battle := ecology_view.battle
+	ecology_battle.outcome = "victory"
+	check(int(ecology_battle._demo_sources()[0].amount) == 25, "生态精英使用 25 残响奖励")
+	ecology_view.queue_free()
+	await process_frame
 	var rescue_view := _mount("relay")
 	var battle := rescue_view.battle
 	var dog := battle.player_units[0]
@@ -622,17 +654,20 @@ func _place_near(battle: Battle, unit: Unit, center: Vector2i) -> void:
 			return
 
 
-func _mount(encounter_name: String, relics: Array[String] = [], bound: int = -1) -> View:
+func _mount(encounter_name: String, relics: Array[String] = [], bound: int = -1, saved: Dictionary = {},
+		ecology: bool = false) -> View:
 	var data := base.duplicate(true)
 	for id: String in relics:
 		var index := bound if Relics.definition(id)[1] == "赋能" else -1
 		check(Relics.grant(data, id, "规则核查", index).is_empty(), "有效获取 " + id)
 	var configuration := Catalog.encounter(encounter_name)
 	configuration.merge({"relics": data.run.demo.relics, "special": {}, "upgrades": {}, "debt": 0})
+	if ecology:
+		configuration.p4 = {}
 	var view := View.new()
 	view.demo_config = configuration
 	root.add_child(view)
-	check(view.start(app.roster, data.team, 2235, {}, data.departure, data.run.encounter, data).is_empty(), "实际战斗加载 " + encounter_name)
+	check(view.start(app.roster, data.team, 2235, saved, data.departure, data.run.encounter, data).is_empty(), "实际战斗加载 " + encounter_name)
 	return view
 
 
@@ -692,6 +727,75 @@ func _relics() -> void:
 	Relics.disable_owner(binding.run.demo.relics, binding.departure[0].id)
 	check(not Relics.enabled(binding.run.demo.relics, "R09", binding.departure[0].id), "绑定者死亡后的失效标记可保存")
 	await _bound_effects()
+
+
+func _new_relics() -> void:
+	check(Relics.definition("R13")[0] == "反牵铆钉" and Relics.definition("R18")[0] == "退房押金牌",
+		"R13–R18 六件新遗物已登记")
+	var relics: Array[String] = ["R13", "R14", "R15", "R16", "R17", "R18"]
+	var view := _mount("terrace", relics, 0)
+	var battle := view.battle
+	var owner := battle.player_units[0]
+	var other := battle.player_units[1]
+	var enemy := battle.enemy_units[0]
+	check(owner.relic_anchor and not other.relic_anchor, "R13 仅绑定队员启用")
+	var before := owner.hex_coordinate
+	for origin: Vector2i in battle.grid.cells:
+		if battle.grid.hex_distance(origin, before) != 1:
+			continue
+		var goal: Vector2i = before + (before - origin)
+		if not battle.grid.cells.has(goal) or battle.grid.is_hazard(goal) or battle.grid.is_blocked(goal):
+			continue
+		if battle.grid.elevation(goal) != battle.grid.elevation(before):
+			continue
+		if battle.apply_forced_move(enemy, owner, 1, false, origin) and owner.hex_coordinate != before:
+			break
+	check(owner.hex_coordinate != before and owner.statuses.has("braced"), "R13 实际被推后立即锚定")
+	check(int(owner.statuses.entries.get("braced", {}).get("expires_after", -1)) == owner.statuses.own_turns_started + 1,
+		"R13 锚定在下个自身回合结束时过期")
+	other.ap = 1
+	other.stress = 50
+	battle.arena.end_player(other)
+	var snapshot := battle.snapshot()
+	view.queue_free()
+	view = _mount("terrace", relics, 0, snapshot)
+	battle = view.battle
+	owner = battle.player_units[0]
+	other = battle.player_units[1]
+	enemy = battle.enemy_units[0]
+	check(owner.relic_anchor_used and owner.statuses.remove("braced"), "R13 续档保留锚定和触发次数")
+	battle.arena.anchor_after_displacement(owner)
+	check(not owner.statuses.has("braced"), "R13 每场只能触发一次")
+	battle.arena.begin_player(other)
+	check(other.stress == 40, "R17 高压留 AP 结束回合后下回合减压")
+	other.stress = 30
+	battle.arena.mechanism_used(other)
+	check(other.stress == 20, "R15 首次关闭机关减压")
+	battle.arena.mechanism_used(other)
+	check(other.stress == 20, "R15 每场只触发一次")
+	other.stress = 40
+	other.max_hp = 100
+	other.hp = 45
+	battle.arena.heal_item_used(other, other, 5)
+	check(other.stress == 40, "R16 治疗自身不消耗限次")
+	battle.arena.heal_item_used(owner, other, 5)
+	check(other.stress == 35, "R16 半血以下治疗道具减压")
+	battle.arena.heal_item_used(owner, other, 5)
+	check(other.stress == 35, "R16 每场只能触发一次")
+	battle.grid.heights[owner.hex_coordinate] = 2
+	battle.grid.heights[enemy.hex_coordinate] = 0
+	battle.arena.combat_event("EFFECT", {"effect": Effect.Type.DAMAGE, "actual": 2,
+		"source_type": "ATTACK", "unit": battle._unit_data(owner), "target": String(enemy.name)})
+	check(enemy.statuses.has("vulnerable") and battle.arena.state.relic_flags.get("high_attack_used", false),
+		"R14 高地普攻低地后施加易伤")
+	view.queue_free()
+	var leave := base.duplicate(true)
+	Relics.grant(leave, "R18", "规则核查")
+	var before_echo: int = leave.run.echoes
+	var first := Questions.resolve(leave, {"id": "Q1", "content": "G01"}, {"choice": -1})
+	var second := Questions.resolve(leave, {"id": "Q2", "content": "G01"}, {"choice": -1})
+	check(first.error.is_empty() and leave.run.echoes == before_echo + 6 and second.error.is_empty(),
+		"R18 每章首次离开问号房返还 6 残响且不重复")
 
 
 func _bound_effects() -> void:

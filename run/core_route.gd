@@ -89,16 +89,51 @@ static func _event_pool(seed_value: int, chapter: int, chapter_count: int, defin
 	return Catalog.shuffle(common + exclusive, seed_value, "event-order", str(chapter))
 
 
-static func _event_depths(nodes: Dictionary, paths: Array) -> Dictionary:
+static func _room_depths(nodes: Dictionary, paths: Array, kind: String) -> Dictionary:
 	var depths := {}
-	# A later event on any playable path always has a strictly greater maximum prefix count.
+	# A later room of the same kind always has a strictly greater maximum prefix count.
 	for path: Array in paths:
 		var depth := 0
 		for id: String in path:
-			if nodes[id].kind == "event":
+			if nodes[id].kind == kind:
 				depths[id] = maxi(int(depths.get(id, 0)), depth)
 				depth += 1
 	return depths
+
+
+static func assign_normal_battlefields(graph: Dictionary, seed_value: int) -> void:
+	var pool: Array = Catalog.Maps.data().normal_pools[str(int(graph.chapter))]
+	var nodes: Dictionary = graph.nodes
+	var paths: Array = graph.paths
+	var blocked := {}
+	var ordered := Catalog.shuffle(pool, seed_value, "normal-battlefield-depth", str(int(graph.chapter)))
+	var depths := _room_depths(nodes, paths, "battle")
+	for id: String in depths:
+		nodes[id].battlefield = ordered[depths[id]]
+		blocked[id] = {}
+	for path: Array in paths:
+		var previous: Array = []
+		for id: String in path:
+			if not blocked.has(id):
+				continue
+			for earlier: String in previous:
+				blocked[id][earlier] = true
+				blocked[earlier][id] = true
+			previous.append(id)
+	# Depth gives every route distinct maps. Change individual assignments only when
+	# they stay distinct from every other battle that shares a playable route.
+	for column: Array in graph.columns:
+		var at_layer := {}
+		for id: String in column:
+			if not blocked.has(id):
+				continue
+			var options := Catalog.shuffle(pool, seed_value, "normal-battlefield", id)
+			for other: String in blocked[id]:
+				options.erase(nodes[other].battlefield)
+			var fresh := options.filter(func(map_id: String) -> bool: return not at_layer.has(map_id))
+			var map_id: String = options[0] if fresh.is_empty() else fresh[0]
+			at_layer[map_id] = true
+			nodes[id].battlefield = map_id
 
 
 static func _build_shape(chapter: int, name: String, rng: RandomNumberGenerator) -> Dictionary:
@@ -326,7 +361,7 @@ static func _decorate(graph: Dictionary, seed_value: int, spec: Dictionary, pool
 			seen_elite = true
 	var battle_cursor := 0
 	var event_cursor := 0
-	var event_depths := _event_depths(nodes, paths) if scoped_events else {}
+	var event_depths := _room_depths(nodes, paths, "event") if scoped_events else {}
 	for rank in columns.size():
 		for id: String in columns[rank]:
 			var node: Dictionary = nodes[id]
@@ -529,6 +564,13 @@ static func encounter_id(node: Dictionary) -> String:
 	return str(node.get("content", ""))
 
 
+static func battle_encounter(node: Dictionary) -> Dictionary:
+	var row := Catalog.encounter(encounter_id(node))
+	if not row.is_empty() and node.has("battlefield"):
+		row.map = node.battlefield
+	return row
+
+
 static func entry_kind(node: Dictionary) -> String:
 	var sub := str(node.get("sub", ""))
 	if node.get("kind", "") == "event" and sub in ["battle", "shop"]:
@@ -538,7 +580,7 @@ static func entry_kind(node: Dictionary) -> String:
 
 static func describe(node: Dictionary) -> String:
 	if node.get("kind", "") in ["battle", "elite", "boss"]:
-		var row := Catalog.encounter(node.content)
+		var row := battle_encounter(node)
 		if not row.is_empty():
 			return Catalog.map_name(row.map)
 	if node.get("kind", "") == "event":

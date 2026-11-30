@@ -504,7 +504,13 @@ func skill_for(slot: int) -> Skill:
 
 
 func skill_at(index: int, slot: int) -> Skill:
-	return configured_skills.get("%d/%d" % [index, slot], roster.skills[skill_ids(index)[slot]])
+	var key := "%d/%d" % [index, slot]
+	if configured_skills.has(key):
+		return configured_skills[key]
+	var ids := skill_ids(index)
+	if slot < 0 or slot >= ids.size() or String(ids[slot]).is_empty():
+		return null
+	return roster.skills.get(String(ids[slot])) as Skill
 
 
 func _configure_skills(index: int) -> void:
@@ -514,9 +520,12 @@ func _configure_skills(index: int) -> void:
 		if not upgrades.has(kind):
 			continue
 		var row: Dictionary = upgrades[kind]
-		if member.skills[int(row.slot)] != row.skill:
+		var upgraded_slot := int(row.slot)
+		if upgraded_slot < 0 or upgraded_slot >= member.skills.size():
 			continue
-		var slot := "%d/%d" % [index, row.slot]
+		if member.skills[upgraded_slot] != row.skill:
+			continue
+		var slot := "%d/%d" % [index, upgraded_slot]
 		var skill: Skill = configured_skills.get(slot)
 		if skill == null:
 			skill = roster.skills[row.skill].duplicate(true)
@@ -535,7 +544,7 @@ func skill_reason(slot: int) -> String:
 	var unit := active()
 	var skill := skill_for(slot)
 	if skill == null:
-		return "没有可行动角色。"
+		return "该槽未装备技能。"
 	if unit.panic_slot == slot:
 		return "恐慌封锁此槽。"
 	if unit.statuses.has("disrupted"):
@@ -711,6 +720,8 @@ func use_item(index: int, target: Unit, cleanse_id: String = "") -> String:
 		"sedative": target.remove_stress(15)
 	if special != null and healing > 0:
 		special.record_healing(actor, healing)
+	if arena != null and healing > 0 and item.id in ["ration", "bandage"]:
+		arena.heal_item_used(actor, target, healing)
 	_note("%s使用%s。" % [target.display_name, ITEM_NAMES[item.id]])
 	context.used_items[item.id] = int(context.used_items.get(item.id, 0)) + 1
 	item.count -= 1
@@ -765,6 +776,8 @@ func _landing(unit: Unit, protected_landing: bool = false, forced: bool = false)
 		arena.ecology.landed(unit, distance)
 	if arena != null and unit.is_alive() and unit.auxiliary.is_empty():
 		arena.landed(unit)
+		if forced and distance > 0 and not unit.enemy:
+			arena.anchor_after_displacement(unit)
 
 
 func resolve_core_landing(unit: Unit, movement_type: int, protected_landing: bool = false) -> void:

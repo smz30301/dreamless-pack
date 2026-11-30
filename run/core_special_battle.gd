@@ -415,7 +415,8 @@ func _throw(source: Unit, skill: Resource, at: Vector2i, chosen: Vector2i, force
 
 
 func _move(unit: Unit, at: Vector2i, forced: bool = false) -> void:
-	battle._move_actor(unit, at, [], forced)
+	var path: Array[Vector2i] = []
+	battle._move_actor(unit, at, path, forced)
 	battle._landing(unit, false, forced)
 
 
@@ -698,16 +699,15 @@ func landed(unit: Unit) -> void:
 	if not unit.is_alive():
 		return
 	var key := _mine_key(unit.hex_coordinate)
-	if battle.arena.config.map == "M07":
-		var spatial: Variant = battle.arena.spatial
-		if spatial != null:
-			if spatial.damp(unit.hex_coordinate):
+	var spatial: Variant = battle.arena.spatial
+	if spatial != null:
+		if spatial.damp(unit.hex_coordinate):
+			flags(unit).wet = maxi(2, _flag(unit, "wet"))
+	elif battle.arena.config.map == "M07":
+		for group: Array in battle.arena.map.get("cycles", []):
+			if unit.hex_coordinate in Catalog.points(group):
 				flags(unit).wet = maxi(2, _flag(unit, "wet"))
-		else:
-			for group: Array in battle.arena.map.get("cycles", []):
-				if unit.hex_coordinate in Catalog.points(group):
-					flags(unit).wet = maxi(2, _flag(unit, "wet"))
-					break
+				break
 	var mine: Dictionary = state.mines.get(key, {})
 	if not mine.is_empty() and unit.enemy and int(mine.armed) <= battle.round_number:
 		var owner := _unit(mine.owner)

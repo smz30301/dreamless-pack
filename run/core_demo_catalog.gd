@@ -5,6 +5,7 @@ const Layouts = preload("res://battlefields/battlefield_layout_catalog.gd")
 const ARENAS := "res://data/core_demo/arenas.json"
 const FIXED_ARENAS := "res://data/core_demo/fixed_arenas.json"
 const BOSS_IDS := ["B01", "B02", "B03"]
+const G09_BONUS_ECHOES := 14
 const FixedMechanism = preload("res://run/core_fixed_map_mechanism.gd")
 const LabMap = preload("res://battlefield_lab/map_definition.gd")
 const CONTENT := "res://data/core_demo/content.json"
@@ -129,7 +130,8 @@ static func field(map_id: String, spatial: Dictionary = {}) -> Field:
 	if map.has("gate"):
 		result.mechanisms.append({"id": map.gate.id, "kind": "gate", "plate": axial(map.gate.plate),
 			"targets": points(map.gate.targets)})
-	var cycles: Array = [] if not spatial.is_empty() and map_id == "M07" else map.get("cycles", [])
+	var has_tide: bool = not spatial.is_empty() and Maps.data().maps[map_id].has("bridge")
+	var cycles: Array = [] if has_tide else map.get("cycles", [])
 	for slot in cycles.size():
 		result.mechanisms.append({"id": "cycle_%d" % slot, "kind": "cycle", "cells": points(cycles[slot]), "phase": slot})
 	if map.has("rescue"):

@@ -25,6 +25,14 @@ PALETTES = {
     'bone': ('#53413e', '#856655', '#bd9a71', '#e1c298', '#ffe5b2'),
     'ember': ('#653735', '#984939', '#cc6442', '#eea059', '#ffe090'),
 }
+NEW_RELIC_ICONS = {
+    'R13': ('bones', 'blue'),
+    'R14': ('eye', 'gold'),
+    'R15': ('bell', 'ash'),
+    'R16': ('bread', 'moss'),
+    'R17': ('book', 'plum'),
+    'R18': ('coin', 'russet'),
+}
 
 
 def stable(value):
@@ -240,16 +248,6 @@ def equipment(direction, item, breed):
             p.dot(lens-1,-5, '#fff6d0')
     image = outline(image)
     return image.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if direction == 'right' else image
-
-
-# Each entry ties an encounter ID to a silhouette and material. All shapes are drawn on the pixel grid.
-LEGACY = '''EN01 hound bone EN02 bug bone EN03 spider plum EN04 fungus moss EN05 egg ash EN06 beast bone
-EN07 moth plum EN08 knight ash EN09 beast ember EN10 beetle blue EN11 spider gold EN12 scribe plum
-EN13 egg plum EN14 scribe ember EN15 eel plum EN16 knight ember B01 clock gold B02 furnace ember BROOD bug ash'''
-ECOLOGY = '''hound bone beast russet knight ash hound gold hound ash beast moss eel plum bug ash rodent bone rodent gold
-moth blue bird plum bug gold rodent moss hound blue snail gold clock plum worm blue knight plum fish blue
-lizard moss moth moss bird bone bird gold frog gold beast moss snail ash hound ember lizard plum knight gold
-egg plum snail blue rodent russet spider ember crab ember eel blue crab gold moth ember fish bone furnace ember'''
 
 
 def enemy(kind, material, key, size=64):
@@ -619,7 +617,16 @@ def read(path):
     return json.loads((ROOT / 'data' / path).read_text(encoding='utf-8-sig'))
 
 
+def redrawn_enemy_ids():
+    ecology = read('core_ecology/ecology.json')
+    return read('core_demo/arenas.json')['enemies'].keys() | ecology['enemies'].keys() | ecology['summons'].keys()
+
+
 def main():
+    foes = redrawn_enemy_ids()
+    missing = sorted(id for id in foes if not (ART / 'enemies' / f'{id}.png').is_file())
+    if missing:
+        raise FileNotFoundError(f'Restore the production enemy artwork for: {", ".join(missing)}')
     for direction in ('front','back','left','right'):
         for breed in DOG_ANCHORS:
             for coat in ('gold','russet','ash','bone'):
@@ -628,15 +635,8 @@ def main():
             for part in PARTS:
                 suffix = '' if breed == 'corgi' else f'_{breed}'
                 save(equipment(direction,part,breed),'parts',f'{part}_{direction}{suffix}')
-    ecology = read('core_ecology/ecology.json')
-    entries = LEGACY.split()
-    guides = {entries[i]: tuple(entries[i+1:i+3]) for i in range(0,len(entries),3)}
-    words = ECOLOGY.split()
-    guides.update({f'EC{i//2+1:02d}':tuple(words[i:i+2]) for i in range(0,len(words),2)})
-    guides.update({'EC_WISP': ('bug','ash'), 'EC_SHELL': ('snail','blue'), 'rock': ('beast','moss'), 'bone': ('knight','bone')})
-    for id, (kind, material) in guides.items():
-        size = ecology['enemies'].get(id, {}).get('size', 3 if id.startswith('B0') else 1)
-        save(enemy(kind,material,id,32+32*size),'enemies',id)
+    for id, (kind, material) in {'rock': ('beast','moss'), 'bone': ('knight','bone')}.items():
+        save(enemy(kind,material,id),'enemies',id)
     fixed = {
         'ration': ('bread','gold'), 'cleanser': ('flask','blue'), 'bandage': ('bandage','bone'), 'sedative': ('flask','plum'),
         'needle_score': ('book','bone'), 'well_imprint': ('coin','moss'), 'reverse_eye': ('eye','plum'),
@@ -660,15 +660,22 @@ def main():
     for id, (kind, material) in fixed.items():
         if id not in SKILL_SYMBOLS:
             save(icon(kind,material,id),'icons',id)
+    write_new_relic_icons()
     for id, design in SKILL_SYMBOLS.items():
         save(skill_icon(*design),'icons',id)
     save(backdrop(),'scenery','gate')
     save(camp_art(),'scenery','camp')
     write_registry()
-    print(f'{len(guides)} encounter sprites, {len(skills)} skill icons, 128 dog frames, {8 * len(PARTS)} equipment layers, 2 backdrops')
+    print(f'{len(foes)} production enemy sprites preserved, 2 ally sprites, {len(skills)} skill icons, 128 dog frames, {8 * len(PARTS)} equipment layers, 2 backdrops')
+
+
+def write_new_relic_icons():
+    for id, (kind, material) in NEW_RELIC_ICONS.items():
+        save(icon(kind, material, id), 'icons', id)
 
 
 def write_registry():
+    foes = redrawn_enemy_ids()
     references = [
         ('Flare', 'Flare contributors', 'https://github.com/flareteam/flare-game',
          'CC BY-SA 3.0（美术与数据）', '石墙和地砖'),
@@ -689,6 +696,10 @@ def write_registry():
         for path in sorted(ART.rglob('*.png')):
             relative = path.relative_to(ROOT).as_posix()
             id = path.relative_to(ART).with_suffix('').as_posix()
+            if path.parent == ART / 'enemies' and path.stem in foes:
+                rows.writerow((id, '群犬无梦 / The Dreamless Pack 项目', 'OpenAI 图像生成 · 正式敌方棋子',
+                               '生成素材', '项目使用', '无外部参考图', relative, '裁切、透明度处理、等比缩放及脚底对齐'))
+                continue
             source = 'tools/build_demo_art.py'
             if path.parent.name == 'battlefields':
                 source = 'tools/build_battlefield_art.py'

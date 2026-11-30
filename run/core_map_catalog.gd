@@ -69,6 +69,18 @@ static func validate(maps: Dictionary) -> String:
 	var rows: Dictionary = data().get("maps", {})
 	if data().get("version") != 1 or rows.size() != maps.size():
 		return "P5 地图配置无法读取。"
+	var pools: Dictionary = data().get("normal_pools", {})
+	var assigned := {}
+	for chapter: String in ["1", "2", "3"]:
+		var pool: Array = pools.get(chapter, [])
+		if pool.size() < 6:
+			return "普通战场数量错误：第 " + chapter + " 章"
+		for map_id: String in pool:
+			if not rows.has(map_id) or assigned.has(map_id):
+				return "普通战场未定义或重复：" + map_id
+			assigned[map_id] = true
+	if assigned.size() != maps.size():
+		return "存在未加入章节池的普通战场。"
 	for id: String in maps:
 		if not rows.has(id) or rows[id].variants.size() != 3:
 			return "P5 地图缺少遭遇布局：" + id

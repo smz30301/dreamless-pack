@@ -24,6 +24,11 @@ static func valid(data: Dictionary) -> bool:
 		var route: Variant = demo.routes.get(str(chapter))
 		if not route is Dictionary or not Route.graph_valid(route):
 			return false
+		var pool: Array = Catalog.Maps.data().normal_pools[str(chapter)]
+		for room: Dictionary in route.nodes.values():
+			if room.has("battlefield") and (not demo.has("p5") or room.kind != "battle"
+					or not room.battlefield is String or room.battlefield not in pool):
+				return false
 	var graph: Dictionary = demo.routes[str(int(demo.chapter))].nodes
 	if not demo.current is String or not demo.active is String:
 		return false
@@ -81,10 +86,10 @@ static func valid(data: Dictionary) -> bool:
 	match run.status:
 		"starting", "route": return demo.active.is_empty()
 		"battle_pending", "battle":
-			return (graph.has(demo.active) and not Catalog.encounter(Route.encounter_id(graph[demo.active])).is_empty()
+			return (graph.has(demo.active) and not Route.battle_encounter(graph[demo.active]).is_empty()
 				and data.outcome == "" and data.seed == (int(graph[demo.active].seed) & 0x7fffffff)
 				and (run.status == "battle_pending" or (_runtime(data.get("arena"))
-					and _valid_fixed_battle(data, Catalog.encounter(Route.encounter_id(graph[demo.active]))))))
+					and _valid_fixed_battle(data, Route.battle_encounter(graph[demo.active])))))
 		"chest":
 			return graph.has(demo.active) and graph[demo.active].kind == "chest" and not demo.completed.has(demo.active) \
 				and demo.active in Route.reachable(demo)
@@ -136,7 +141,7 @@ static func _valid_spatial(data: Dictionary, demo: Dictionary, graph: Dictionary
 	if not graph.has(demo.active) or not data.get("arena") is Dictionary:
 		return false
 	var node: Dictionary = graph[demo.active]
-	var selected := Catalog.encounter(Route.encounter_id(node))
+	var selected := Route.battle_encounter(node)
 	if selected.is_empty():
 		return false
 	if Catalog.is_fixed_map(selected.map):

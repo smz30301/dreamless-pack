@@ -138,12 +138,10 @@ func initial_loadout(id: String) -> Array[String]:
 	for skill: String in preferred + skills:
 		if skill in skills and skill not in ordered:
 			ordered.append(skill)
-	for first: String in ordered:
-		for second: String in ordered:
-			for third: String in ordered:
-				if Roster.meets_contract([first, second, third]):
-					return [first, second, third]
-	return ["", "", ""]
+	var result: Array[String] = ["", "", ""]
+	for slot in mini(3, ordered.size()):
+		result[slot] = ordered[slot]
+	return result
 
 
 func fixed_loadout(id: String) -> bool:
@@ -154,7 +152,7 @@ func fixed_loadout(id: String) -> bool:
 func valid_loadout(id: String, kit: Array) -> bool:
 	if fixed_loadout(id):
 		return kit == Specials.kit(Specials.role(id))
-	return Roster.meets_contract(kit) and kit.all(func(skill: String) -> bool: return skill in skills)
+	return Roster.meets_contract(kit) and kit.all(func(skill: String) -> bool: return skill.is_empty() or skill in skills)
 
 
 func build_members(ids_to_use: Array, kits: Array) -> Dictionary:

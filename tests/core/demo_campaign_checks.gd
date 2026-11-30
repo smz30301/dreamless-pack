@@ -55,9 +55,10 @@ func _opening() -> void:
 		_choose(setup, "Dog3", remaining[0])
 		_choose(setup, "Dog4", remaining[1])
 	setup.next_button.pressed.emit()
+	var kits := [["", "", ""], ["", "mend", ""]] if "sparse" in OS.get_cmdline_user_args() else KITS
 	for index in 2:
 		for slot in 3:
-			_choose(setup, "Skill%d_%d" % [index + 1, slot + 1], KITS[index][slot])
+			_choose(setup, "Skill%d_%d" % [index + 1, slot + 1], kits[index][slot])
 	setup.next_button.pressed.emit()
 	setup.seed_input.text = str(run_seed)
 	setup.seed_input.text_changed.emit(str(run_seed))
@@ -70,7 +71,7 @@ func _opening() -> void:
 	if data.is_empty():
 		return
 	check(data.departure.size() == (4 if four else 2), "存档保留全部参战席位")
-	check(data.departure[0].skills == KITS[0] and data.departure[1].skills == KITS[1], "实际开局技能进入统一存档")
+	check(data.departure[0].skills == kits[0] and data.departure[1].skills == kits[1], "实际开局技能和空槽进入统一存档")
 	var chooser := app.adventure_view.relic_choice
 	var first := chooser.find_child("R06", true, false) as Button
 	var second_choice := chooser.find_child("R08", true, false) as Button
@@ -106,7 +107,7 @@ func _smoke() -> void:
 	var battle := app.battle_view.battle
 	var expected := battle.snapshot()
 	var first_room := Adventure.node(_data())
-	var expected_map: String = Catalog.encounter(Route.encounter_id(first_room)).map
+	var expected_map: String = Route.battle_encounter(first_room).map
 	check(battle.arena != null and battle.grid.battlefield_data.battlefield_id == expected_map, "加载节点真正的地图与敌人")
 	check(app.battle_view.queue_label.text.begins_with("冒险 Seed %d" % SEED), "战斗 HUD 显示路线相同的冒险 Seed")
 	check(_data().run.status == "battle", "实际战场与行动队列写入独立核心档")
@@ -118,8 +119,8 @@ func _smoke() -> void:
 
 
 func _select_last_entry(data: Dictionary) -> void:
-	await process_frame
-	await process_frame
+	for frame in 3:
+		await process_frame
 	var reach := Route.reachable(data.run.demo)
 	var canvas := app.adventure_view.find_children("*", "", true, false).filter(
 		func(view: Node) -> bool: return view is Canvas)[0] as Canvas
@@ -136,19 +137,27 @@ func _select_last_entry(data: Dictionary) -> void:
 			aligned = false
 		columns[col] = x
 	check(aligned and columns.size() == 7, "同列节点对齐，七列使用固定横坐标")
+	var top: Control = symbols[canvas.graph.columns.back()[0]]
+	var bottom: Control = symbols[reach[0]]
+	check(bottom.position.y > top.position.y and scroll.get_global_rect().has_point(bottom.get_global_rect().get_center()),
+		"入口在最下方且初次打开处于可见区域")
+	check(not scroll.get_h_scroll_bar().visible and scroll.size.x > 0.92 * app.adventure_view.size.x,
+		"路线居中占满页面且无需横向滚动")
+	check(symbols.values().all(func(node: Control) -> bool: return node.tooltip_text == Route.NAMES[node.kind])
+		and app.adventure_view.node_cta.text == "进入普通战斗",
+		"所有路线提示只显示房型，入口按钮无实际战场名称")
 	await _capture_route("entries")
 	var last: String = reach.back()
-	if scroll.get_h_scroll_bar().visible:
-		scroll.scroll_horizontal = int(scroll.get_h_scroll_bar().max_value)
-		await process_frame
 	var node_button: Control = symbols[last]
 	check(scroll.get_global_rect().has_point(node_button.get_global_rect().get_center()),
-		"最右入口在可点击区域或可横向滚动到达")
+		"最右入口无需横向滚动即可点击")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
 	node_button._gui_input(click)
-	check(app.adventure_view.node_cta_id == last, "点击最右入口更新右栏进入目标")
+	check(app.adventure_view.node_cta_id == last and symbols[last].selected, "点击最右入口只选中节点")
+	canvas.select(canvas.graph.columns.back()[0])
+	check(app.adventure_view.node_cta_id == last, "不可达节点不改变当前选择")
 	await _capture_route("entries-right")
 
 

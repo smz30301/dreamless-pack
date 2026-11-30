@@ -15,7 +15,9 @@ const RISER := 7
 const TERRACE_RISER := 13
 const COATS := ["gold", "russet", "ash", "bone"]
 const MAP_STONE := [Color("775b43"), Color("6e5b56"), Color("62516b"), Color("5c5946"),
-	Color("817461"), Color("53605d"), Color("4c6470"), Color("925a40")]
+	Color("817461"), Color("53605d"), Color("4c6470"), Color("925a40"),
+	Color("80705a"), Color("76604f"), Color("596d72"), Color("a06342"),
+	Color("695d87"), Color("4f5c76")]
 
 static var textures := {}
 static var sprite_bounds := {}

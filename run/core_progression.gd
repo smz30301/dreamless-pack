@@ -74,7 +74,10 @@ static func upgrade_reason(data: Dictionary, kind: String, target: int, slot: in
 	var owns := upgrades_for(data, target)
 	if owns.size() >= 2 or owns.has(kind):
 		return "该队员的维度或强化次数已达上限。"
-	var selected := skill(data.departure[target].skills[slot])
+	var id: String = data.departure[target].skills[slot]
+	if id.is_empty():
+		return "该槽未装备技能。"
+	var selected := skill(id)
 	if kind == "cooldown" and selected.cooldown <= 1:
 		return "该技能冷却已经是 1。"
 	if kind == "range" and (selected.range < 1 or selected.target_type == Skill.TargetType.SELF):

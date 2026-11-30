@@ -57,6 +57,9 @@ func _ready() -> void:
 	fixed_map = Catalog.is_fixed_map(demo_map)
 	if fixed_map:
 		palette_index = int(Catalog.fixed_arenas()[demo_map].palette)
+	else:
+		var map_art: Dictionary = Catalog.arenas().maps.get(demo_map, {})
+		palette_index = int(map_art.get("palette", palette_index))
 	grid.hex_size = TILE_RADIUS
 	add_child(grid)
 	feedback.board = self

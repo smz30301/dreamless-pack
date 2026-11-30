@@ -7,6 +7,9 @@ const ENEMY_COMPARISONS := [
 	["ecology_01", "EC01", "EC04"],
 	["ecology_03", "EC02", "EC06"],
 	["ecology_04", "EC08", "EC13"],
+	["ecology_04", "EN02", "EN11"],
+	["folded_theatre", "EC19"],
+	["brain_chamber_circuit", "B03"],
 ]
 
 var captures := OS.get_environment("DOGDUNGEON_ART_CAPTURES")
@@ -55,12 +58,15 @@ func run() -> void:
 	await _layout_settle()
 
 	var foes: Array = Catalog.arenas().enemies.keys() + Catalog.Ecology.data().enemies.keys()
-	foes.erase("B03")
-	foes.append_array(Catalog.Ecology.data().summons.keys() + ["rock", "bone"])
-	check(foes.size() == 63 and foes.all(func(id: String) -> bool: return Art.texture("enemies", id) != null),
-		"63 张现有敌方及召唤物像素图可用，B03 暂用变色剪影")
-	var foe_shapes := _count_shapes("enemies", foes)
-	check(foe_shapes >= 40, "敌方轮廓 %d 个，排除仅换色的图片" % foe_shapes)
+	foes.append_array(Catalog.Ecology.data().summons.keys())
+	check(foes.size() == 62 and _count_shapes("enemies", foes) == foes.size(), "62 张正式敌方贴图均有独立剪影")
+	for id: String in foes:
+		var sprite := Art.texture("enemies", id)
+		var bounds := Rect2i() if sprite == null else Art.bounds(sprite)
+		check(sprite != null and sprite.get_size() == Vector2(96, 96) and bounds.end.y == 84
+			and bounds.position.x > 0 and bounds.position.y > 0 and bounds.end.x < 96,
+			"敌方 %s 可在正式战斗中加载，透明边缘与脚底锚点正确" % id)
+	check(Art.texture("enemies", "rock") != null and Art.texture("enemies", "bone") != null, "友方召唤物贴图可加载")
 	var core_skills: Array = []
 	for entry: String in DirAccess.get_files_at("res://skills/data"):
 		if entry.ends_with(".tres"):
@@ -123,7 +129,7 @@ func run() -> void:
 			for layout in 3:
 				await _check_map(map, layout, window)
 		for comparison in ENEMY_COMPARISONS:
-			await _check_enemy_pair(comparison[0], [comparison[1], comparison[2]], window)
+			await _check_enemy_group(comparison[0], comparison.slice(1), window)
 	finish()
 
 
@@ -417,8 +423,7 @@ func _check_west_stair(battle: Battle, prefix: String) -> void:
 	await capture(prefix + "-west-stairs")
 
 
-func _check_enemy_pair(encounter_id: String, enemies: Array, window: Vector2i) -> void:
-	# These pairs are compared in the battle view with a test-only deployment.
+func _check_enemy_group(encounter_id: String, enemies: Array, window: Vector2i) -> void:
 	var view := Controller.BattleView.new()
 	var config := Catalog.encounter(encounter_id)
 	config.enemies = enemies
@@ -428,23 +433,24 @@ func _check_enemy_pair(encounter_id: String, enemies: Array, window: Vector2i) -
 	config.upgrades = {}
 	config.debt = 0
 	config.p4 = {}
-	config.p5 = Maps.profile(config.map, 2235)
+	if not Catalog.is_fixed_map(config.map):
+		config.p5 = Maps.profile(config.map, 2235)
 	view.demo_config = config
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	app._page().add_child(view)
 	var members := party([])
 	var breeds := members.map(func(member: Dictionary) -> String: return member.breed)
 	var error := view.start(app.roster, breeds, 2235, {}, members)
-	var key := "%s-%s" % enemies
+	var key := "-".join(PackedStringArray(enemies))
 	check(error.is_empty(), key + " 同屏夹具进入正式战斗界面")
 	if not error.is_empty():
 		return
 	await process_frame
 	var deployed := view.battle.enemy_units.filter(func(enemy: Unit) -> bool: return enemy.is_visible_in_tree())
 	var shown := deployed.map(func(enemy: Unit) -> String: return enemy.template_id)
-	check(shown == enemies and _count_shapes("enemies", shown) == 2,
-		"%s %s 两种轮廓同时出现在棋盘上" % [key, window])
-	await capture("pair-%s-%d" % [key, window.x])
+	check(shown == enemies and _count_shapes("enemies", shown) == enemies.size(),
+		"%s %s 可在棋盘上识别各自剪影" % [key, window])
+	await capture("enemies-%s-%d" % [key, window.x])
 
 
 func capture(label: String) -> void:

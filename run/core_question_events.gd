@@ -20,6 +20,16 @@ static func resolve(data: Dictionary, node: Dictionary, args: Dictionary) -> Dic
 	var receipt := {"event": id, "choice": choice, "roll": -1, "text": "事件已结算。"}
 	if choice == -1:
 		receipt.text = "队伍直接离开。"
+		if Relics.enabled(data.run.demo.relics, "R18"):
+			var chapter := str(data.run.demo.chapter)
+			var used: Dictionary = data.run.demo.get("relic_leave_chapters", {})
+			if not bool(used.get(chapter, false)):
+				var error := Economy.change(data, "echoes", "relic/R18/" + chapter, "退房押金牌", "遗物", 6)
+				if not error.is_empty():
+					return {"error": error, "receipt": receipt}
+				used[chapter] = true
+				data.run.demo.relic_leave_chapters = used
+				receipt.text = "队伍直接离开，退房押金牌返还 6 残响。"
 		return {"error": "", "receipt": receipt}
 	if choice not in [0, 1]:
 		return {"error": "事件选项无效。"}
@@ -64,7 +74,7 @@ static func resolve(data: Dictionary, node: Dictionary, args: Dictionary) -> Dic
 					Inventory.calm(data, target, 14)
 					error = _echo(data, node, 5)
 			else:
-				error = _scout(data, node, target, 8)
+				error = prepare_guard(data, node, target, 8)
 				if error == "no_targets": error = _fallback(data, node, receipt)
 		"G05":
 			if choice == 0:
@@ -122,7 +132,9 @@ static func resolve(data: Dictionary, node: Dictionary, args: Dictionary) -> Dic
 			if choice == 0: error = _hurt_reward(data, node, target, 6, 14)
 			else: error = _item_base(data, node, receipt, {"bandage": 1}, args)
 		"CH1_02":
-			if choice == 0: error = _scout(data, node, target, 5)
+			if choice == 0:
+				error = prepare_guard(data, node, target, 5)
+				if error == "no_targets": error = _fallback(data, node, receipt)
 			else:
 				error = _calm(data, target, 10)
 				if not _has_calm_target(data): error = _fallback(data, node, receipt)
@@ -409,17 +421,23 @@ static func _any_pending_target(data: Dictionary, kind: String, pressure: int) -
 	return false
 
 
-static func _scout(data: Dictionary, node: Dictionary, target: int, pressure: int) -> String:
-	var graph: Dictionary = Route.current(data.run.demo)
-	var has_battle := false
-	for id: String in node.get("next", []):
-		var row: Dictionary = graph.nodes.get(id, {})
-		if row.get("kind", "") in ["battle", "elite"]: has_battle = true
-	if not has_battle or not _any_pressure_target(data, pressure) or bool(data.run.demo.scout): return "no_targets"
-	if not _can_pressure(data, target, pressure): return "请选择能承担完整压力的队员。"
+static func prepare_guard(data: Dictionary, node: Dictionary, target: int, pressure: int) -> String:
+	var has_recipient := false
+	for index in data.departure.size():
+		if _can_guard(data, index, pressure):
+			has_recipient = true
+			break
+	if not has_recipient:
+		return "no_targets"
+	if not _can_guard(data, target, pressure):
+		return "请选择能承担压力并获得护盾的队员。"
 	Inventory.raise_pressure(data, target, node.id, pressure)
-	data.run.demo.scout = true
+	_set_pending(data, target, "guard", 3, node.id)
 	return ""
+
+
+static func _can_guard(data: Dictionary, target: int, pressure: int) -> bool:
+	return _can_pressure(data, target, pressure) and Inventory.special(data, target) != "MAGNET" and not _pending(data, target, "guard")
 
 
 static func _recruit_decoy(data: Dictionary, node: Dictionary, args: Dictionary) -> String:

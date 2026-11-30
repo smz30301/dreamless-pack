@@ -102,10 +102,10 @@ func _win(open_rewards: bool) -> void:
 	_press("查看并选择奖励")
 	var first := app.settlement_view
 	_press("确认领取")
-	check(app.settlement_data.run.echoes == 6, "通过奖励详情确认领取 6 残响")
+	check(app.settlement_data.run.echoes == 10, "通过奖励详情确认领取 10 残响")
 	var revision: String = Save.read().revision
 	first.action_requested.emit("claim", {"id": data.settlement.rewards[0].id})
-	check(Save.read().revision == revision and app.settlement_data.run.echoes == 6, "旧界面事件和重复点击不能再写或增发")
+	check(Save.read().revision == revision and app.settlement_data.run.echoes == 10, "旧界面事件和重复点击不能再写或增发")
 	_load_step("rewards")
 
 
@@ -165,7 +165,7 @@ func _resume_rewards() -> void:
 		return
 	var reward: Dictionary = data.settlement.rewards[0]
 	var revision: String = Save.read().revision
-	check(app.settlement_view.result.id == data.settlement.id and reward.state == "claimed" and data.run.echoes == 6, "进程重启后恢复奖励页及残响收据")
+	check(app.settlement_view.result.id == data.settlement.id and reward.state == "claimed" and data.run.echoes == 10, "进程重启后恢复奖励页及残响收据")
 	app.settlement_view.action_requested.emit("claim", {"id": reward.id})
 	check(Save.read().revision == revision and app.settlement_view.notice.visible, "重启后重复请求被拒绝且文件无变化")
 	check(Save.commit(data, "stale-revision") == ERR_BUSY and Save.read().revision == revision, "陈旧写入被拒绝且保留最新存档")
@@ -231,7 +231,7 @@ func _resume_adventure() -> void:
 	var target := int(data.settlement.recovery.ap_target)
 	check(next.run.id == data.run.id and next.run.index == 2 and next.run.encounter.id != data.settlement.id,
 		"同一 Run 的下一场拥有独立 Battle ID")
-	check(next.run.last_settlement.id == data.settlement.id and next.run.echoes == 6 and next.backpack == data.backpack,
+	check(next.run.last_settlement.id == data.settlement.id and next.run.echoes == 10 and next.backpack == data.backpack,
 		"上一场结算收据、已领奖励和背包跨战保留")
 	for index in 2:
 		var unit := battle.player_units[index]

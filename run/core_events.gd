@@ -27,10 +27,9 @@ static func resolve(data: Dictionary, node: Dictionary, args: Dictionary) -> Dic
 	receipt.text = spec[0]
 	match spec[2]:
 		"scout":
-			if not Inventory.living(data, target):
-				return {"error": "请选择存活队员探查。"}
-			Inventory.raise_pressure(data, target, node.content)
-			data.run.demo.scout = true
+			error = Questions.prepare_guard(data, node, target, 5)
+			if error == "no_targets":
+				error = "队伍没有可获得开场护盾的队员。"
 		"buy_cleanser":
 			error = _cost(data, node, -8)
 			if error.is_empty():

@@ -67,7 +67,6 @@ func open_map(key: String, ids: Array = [], movable: bool = false) -> Battle:
 	for previous: Dictionary in graph.nodes.values():
 		if target.id in previous.next:
 			demo.current = previous.id
-			demo.completed[previous.id] = true
 			break
 	var entered := Adventure.apply(data, "enter", {"id": target.id})
 	if not entered.error.is_empty() or Save.commit(entered.payload) != OK:

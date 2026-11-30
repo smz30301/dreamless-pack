@@ -42,6 +42,7 @@ func legacy_routes(data: Dictionary) -> Dictionary:
 	for chapter: String in demo.routes:
 		var spec: Dictionary = catalog.arenas().chapters[int(chapter) - 1]
 		for row: Dictionary in demo.routes[chapter].nodes.values():
+			row.erase("battlefield")
 			if row.kind in ["elite", "boss"]:
 				row.content = spec[row.kind]
 			elif row.has("p4_base"):

@@ -52,6 +52,8 @@ static func create(seed_value: int, members: Array, fallen: Dictionary, previous
 		Catalog.Ecology.populate(demo, seed_value, Catalog.arenas())
 		if p5:
 			demo.p5 = {"version": 1}
+			for graph: Dictionary in demo.routes.values():
+				Route.assign_normal_battlefields(graph, seed_value)
 	for id_value: String in profile.dogs:
 		if int(profile.dogs[id_value].rest) > 0:
 			demo.resting_at_start.append(id_value)
@@ -75,7 +77,7 @@ static func node(data: Dictionary) -> Dictionary:
 static func battle_config(data: Dictionary) -> Dictionary:
 	var demo: Dictionary = data.run.demo
 	var room := node(data)
-	var encounter := Catalog.encounter(Route.encounter_id(room))
+	var encounter := Route.battle_encounter(room)
 	encounter["chapter"] = int(demo.chapter)
 	encounter["relics"] = demo.relics
 	encounter["special"] = demo.special
